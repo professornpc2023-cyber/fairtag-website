@@ -124,3 +124,9 @@ footer a{text-decoration:none;padding:8px 0}footer a:hover{text-decoration:under
 @media(max-width:900px){.hero .wrap,.promise .wrap{grid-template-columns:minmax(0,1fr)}.hero-copy{padding-bottom:8px}.grid3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.nav a:not(.btn){display:none}.screen{min-height:470px}}
 @media(prefers-reduced-motion:reduce){.hero h1 .word{transition:none}}
+
+.hero-search{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;max-width:560px}
+.hero-search input{flex:1 1 260px;min-height:52px;border:0;border-radius:14px;padding:0 18px;font:inherit;font-size:17px;color:#111;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.hero-search input:focus{outline:3px solid #FFE27A;outline-offset:2px}
+.hero-search .btn{min-height:52px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

@@ -22,7 +22,8 @@
     <a href="index.html#how">How it works</a>
     <a href="business.html">For business</a>
     <a href="support.html">Support</a>
-    <a class="btn btn-light" href="index.html#beta">Get early access</a>
+    <a href="index.html#beta">Get the app</a>
+    <a class="btn btn-light" href="app/">Search deals</a>
   </nav>
 </div></header>
 <main id="main">
@@ -31,11 +32,16 @@
     <div class="hero-copy">
       <h1 id="hero-title" aria-label="Looking for the best deal and not sure where to look?">Looking for the best deal on <span class="word" id="word">iPhones</span>?</h1>
       <p class="lede">Not sure where to look? We've got you. FairTag is your go-to place to find the best deals and compare prices — every store's price for the same product, side by side, with shipping and tax included.</p>
+      <form class="hero-search" action="/app/results" method="get" role="search">
+        <label class="sr-only" for="hero-q">What are you looking for?</label>
+        <input id="hero-q" name="q" type="search" placeholder="Try “PS5 Slim” or “iPhone 15 128GB”" required minlength="2" maxlength="120" autocomplete="off" enterkeyhint="search">
+        <button class="btn btn-light" type="submit">Compare prices</button>
+      </form>
       <div class="ctas">
-        <a class="btn btn-light" href="#beta">Get early access</a>
+        <a class="btn btn-ghost" href="/app/">Open FairTag</a>
         <a class="btn btn-ghost" href="#how">See how it works</a>
       </div>
-      <p class="note">Free for shoppers. Launching in Canada, starting in BC.</p>
+      <p class="note">Free for shoppers in Canada. Live prices from eBay Canada today, with one-tap links to 25 Canadian stores. More stores are joining soon.</p>
     </div>
     <div class="phone" role="img" aria-label="The FairTag app comparing six prices for an Apple iPhone 16 Pro 256GB, lowest total 1,099 dollars, highlighted on top.">
       <div class="screen">

@@ -48,6 +48,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,label:focus-within{outl
 .hero .lede{font-size:clamp(17px,1.6vw,20px);line-height:1.55;margin-top:20px;max-width:34ch;opacity:.95}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .hero .note{margin-top:18px;font-size:14px;opacity:.85}
+.hero .popular{margin-top:14px;font-size:14px}
+.hero .popular a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 
 /* Phone picture */
 .phone{justify-self:center;width:min(360px,100%);background:#0B0F1F;border-radius:44px 44px 0 0;padding:14px 14px 0;box-shadow:0 30px 80px rgba(6,12,60,.45),inset 0 0 0 2px rgba(255,255,255,.08)}

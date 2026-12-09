@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@800&display=swap">
 <link rel="stylesheet" href="site.css">
 
+
 </head>
 <body>
 <a href="#main" class="small" style="position:absolute;left:-9999px" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to content</a>
@@ -35,7 +36,7 @@
 <footer><div class="wrap">
   <span>© 2026 FairTag · Vancouver, BC</span>
   <nav aria-label="Footer">
-    <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="affiliate-disclosure.html">Affiliate disclosure</a><a href="business.html">For business</a><a href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="affiliate-disclosure.html">Affiliate disclosure</a><a href="business.html">For business</a><a href="support.html">Support</a><a href="#" id="ft-analytics">Turn off analytics</a><script>(function(){var a=document.getElementById('ft-analytics');function off(){try{return localStorage.getItem('ft-analytics')==='off';}catch(e){return false;}}a.textContent=off()?'Turn on analytics':'Turn off analytics';a.addEventListener('click',function(e){e.preventDefault();try{if(off())localStorage.removeItem('ft-analytics');else localStorage.setItem('ft-analytics','off');}catch(x){}location.reload();});})();</script>
   </nav>
   <span>FairTag is independent and not affiliated with the stores it lists. We may earn a commission when you buy through our links.</span>
 </div></footer>

@@ -14,6 +14,17 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@800&display=swap">
 <link rel="stylesheet" href="site.css">
 
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){var off=false;try{off=localStorage.getItem('ft-analytics')==='off';}catch(e){}
+if(off)return;
+var ads={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
+gtag('consent','default',Object.assign({analytics_storage:'denied',region:['CA-QC']},ads));
+gtag('consent','default',Object.assign({analytics_storage:'granted'},ads));
+gtag('set','ads_data_redaction',true);
+gtag('js',new Date());
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-WJ2M3DW3';document.head.appendChild(s);})();
+</script>
 </head>
 <body>
 <a href="#main" class="small" style="position:absolute;left:-9999px" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to content</a>
@@ -41,11 +52,12 @@
 <li><strong>Push notification token</strong> — to send alerts you created.</li>
 <li><strong>Clicks to stores</strong> — to measure which stores are useful and to receive affiliate commissions. Stores may set their own cookies when you visit them; their policies apply.</li>
 <li><strong>Aggregated, anonymous search statistics</strong> (no account link) — to improve search.</li>
+<li><strong>Website and web-app visits (Google Analytics):</strong> pages viewed, searches typed on the site, links clicked, approximate region, and device and browser type — to count visitors and improve FairTag. Google Analytics uses cookies. We turned off Google&#39;s advertising features and sharing of this data for Google&#39;s own purposes. Visitors in Quebec start with analytics cookies off. You can turn analytics off at any time with the &quot;Turn off analytics&quot; link at the bottom of every page of fairtag.ca.</li>
 <li><strong>Support messages and listing reports</strong> you send us.</li>
 <li><strong>Beta waitlist</strong> (website): your email and phone type, only if you tick the consent box — to invite you to the beta. You can unsubscribe from any email, and we delete the list after launch.</li>
 </ul>
 <p>We do <strong>not</strong> collect marketplace passwords or payment card details, and we do not sell personal information.</p>
-<p><strong>Service providers</strong> (process data on our behalf): hosting and database (Fly.io, Toronto data centre, Canada), email delivery (Resend), push notifications (Expo), AI query interpretation (Anthropic — receives only the text of unclear searches, without your identity). Some providers may process data outside Canada; we assess and contract for appropriate protection.</p>
+<p><strong>Service providers</strong> (process data on our behalf): hosting and database (Fly.io, Toronto data centre, Canada), email delivery (Resend), push notifications (Expo), AI query interpretation (Anthropic — receives only the text of unclear searches, without your identity), website analytics (Google Analytics, Google LLC). Some providers may process data outside Canada; we assess and contract for appropriate protection.</p>
 <p><strong>Your choices and rights.</strong> Access and download your data (Settings → Download my data), correct it, delete your account (Settings → Delete my account), turn off personalization, search history, push or email notifications, and withdraw consent at any time. Contact the Privacy Officer for any request or complaint; you may also contact the Office of the Privacy Commissioner of Canada or the Office of the Information and Privacy Commissioner for British Columbia.</p>
 <p><strong>Retention.</strong> Account data until you delete your account. Search history max 180 days. Security logs up to 12 months. Breach records 24 months (legal requirement).</p>
 <p><strong>Security.</strong> Encryption in transit, hashed passwords, access controls, audit logs, regular testing. No system is perfectly secure; we will notify you and regulators of breaches as required by law.</p>
@@ -56,7 +68,7 @@
 <footer><div class="wrap">
   <span>© 2026 FairTag · Vancouver, BC</span>
   <nav aria-label="Footer">
-    <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="affiliate-disclosure.html">Affiliate disclosure</a><a href="business.html">For business</a><a href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="affiliate-disclosure.html">Affiliate disclosure</a><a href="business.html">For business</a><a href="support.html">Support</a><a href="#" id="ft-analytics">Turn off analytics</a><script>(function(){var a=document.getElementById('ft-analytics');function off(){try{return localStorage.getItem('ft-analytics')==='off';}catch(e){return false;}}a.textContent=off()?'Turn on analytics':'Turn off analytics';a.addEventListener('click',function(e){e.preventDefault();try{if(off())localStorage.removeItem('ft-analytics');else localStorage.setItem('ft-analytics','off');}catch(x){}location.reload();});})();</script>
   </nav>
   <span>FairTag is independent and not affiliated with the stores it lists. We may earn a commission when you buy through our links.</span>
 </div></footer>

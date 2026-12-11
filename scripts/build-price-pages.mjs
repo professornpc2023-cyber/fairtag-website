@@ -81,6 +81,16 @@ function render({ file, title, description, body }) {
     .replaceAll('{{DESCRIPTION}}', esc(description)).replace('{{BODY}}', body);
 }
 
+// Plain (non-affiliate) store search links, so readers can compare new prices at retail stores.
+function storeLinks(query) {
+  const q = encodeURIComponent(query);
+  return [
+    ['Best Buy', `https://www.bestbuy.ca/en-ca/search?search=${q}`],
+    ['Walmart', `https://www.walmart.ca/en/search?q=${q}`],
+    ['Amazon.ca', `https://www.amazon.ca/s?k=${q}`],
+  ].map(([name, url]) => `<a href="${esc(url)}" rel="nofollow noopener" target="_blank">Search ${name} ↗</a>`).join(' · ');
+}
+
 function guidePage(g, a, history, others) {
   const lowest = a.offers[0];
   const shipTax = lowest.price?.currency === 'CAD' ? total(lowest) - lowest.price.amountMinor : 0;
@@ -100,14 +110,16 @@ ${past.slice().reverse().slice(0, 14).map((r) => `<tr><td>${esc(day(r.date + 'T1
 
   const body = `<section class="band"><div class="guide">
 <nav class="crumbs small" aria-label="Breadcrumb"><a href="prices.html">Price guides</a> › ${esc(g.short)}</nav>
-<h1>${esc(g.name)} price in Canada</h1>
+<h1>${esc(g.name)} prices on eBay Canada</h1>
 <p class="muted">Updated daily · last checked ${esc(when(a.checked))}</p>
 <div class="pricebox">
-  <div class="best"><span class="label">Lowest total today</span><strong>${money(total(lowest))}</strong><span class="small muted">${esc(lowest.conditionLabel ?? lowest.condition)} · ${esc(lowest.source?.name ?? '')}</span></div>
-  <div><span class="label">New from</span><strong>${a.newMin ? money(a.newMin) : '—'}</strong>${a.newMin ? '' : '<span class="small muted">No new listings today</span>'}</div>
-  <div><span class="label">Used or refurbished from</span><strong>${a.usedMin ? money(a.usedMin) : '—'}</strong>${a.usedMin ? '' : '<span class="small muted">No used listings today</span>'}</div>
+  <div class="best"><span class="label">Lowest on eBay Canada today</span><strong>${money(total(lowest))}</strong><span class="small muted">${esc(lowest.conditionLabel ?? lowest.condition)} · ${esc(lowest.source?.name ?? '')}</span></div>
+  <div><span class="label">New on eBay from</span><strong>${a.newMin ? money(a.newMin) : '—'}</strong>${a.newMin ? '' : '<span class="small muted">No new listings today</span>'}</div>
+  <div><span class="label">Used or refurbished on eBay from</span><strong>${a.usedMin ? money(a.usedMin) : '—'}</strong>${a.usedMin ? '' : '<span class="small muted">No used listings today</span>'}</div>
 </div>
 <p class="small muted">Totals include shipping and estimated BC sales tax. Based on ${a.offers.length} current listings from ${a.sellers} sellers on eBay Canada. Listings priced far below similar ones, listings for parts, and listings with unknown shipping are left out.</p>
+<div class="store-note"><p><strong>This page covers eBay Canada only for now.</strong> Retail stores can sell new units for less than eBay sellers, so check them before you buy new:</p>
+<p class="store-links">${storeLinks(g.query)}</p></div>
 <p style="margin-top:18px"><a class="btn btn-brand" href="${appLink(g.query)}">Compare every ${esc(g.short)} price live</a></p>
 
 <h2>Cheapest ${esc(g.short)} listings right now</h2>
@@ -120,7 +132,7 @@ ${historyHtml}
 
 <h2>Tips for buying ${article(g.short)} ${esc(g.short)} in Canada</h2>
 <ul class="tips">
-${saving !== null && saving > 0 ? `<li>Buying used or refurbished saves about ${saving}% right now: ${money(a.usedMin)} versus ${money(a.newMin)} for the cheapest new one.</li>` : ''}
+${saving !== null && saving > 0 ? `<li>Buying used or refurbished saves about ${saving}% right now: ${money(a.usedMin)} versus ${money(a.newMin)} for the cheapest new one on eBay.</li>` : ''}
 ${shipTax > 0 ? `<li>Compare the total, not the sticker price. Shipping and estimated tax add ${money(shipTax)} to today's cheapest listing.</li>` : ''}
 <li>Check the seller's rating and return policy before you buy, especially for open-box and used units.</li>
 <li>Be careful with prices far below the rest. They are often deposits, parts or scams, which is why FairTag leaves them out of the lowest price.</li>
@@ -128,7 +140,7 @@ ${shipTax > 0 ? `<li>Compare the total, not the sticker price. Shipping and esti
 
 <h2>Other price guides</h2>
 <ul class="guide-list">
-${others.map((o) => `<li><a href="${fileFor(o)}"><strong>${esc(o.short)}</strong><span class="small muted">Price in Canada today</span></a></li>`).join('\n')}
+${others.map((o) => `<li><a href="${fileFor(o)}"><strong>${esc(o.short)}</strong><span class="small muted">eBay Canada prices today</span></a></li>`).join('\n')}
 </ul>
 <p class="small muted" style="margin-top:28px">Prices come from eBay Canada sellers and change often, so always confirm the final price on the seller's page. FairTag is independent and not affiliated with the brands or sellers shown, and may earn a commission when you buy through links. <a href="affiliate-disclosure.html">How FairTag makes money</a>.</p>
 </div></section>`;
@@ -136,8 +148,8 @@ ${others.map((o) => `<li><a href="${fileFor(o)}"><strong>${esc(o.short)}</strong
   const lowestText = `${money(total(lowest))} (${(lowest.conditionLabel ?? lowest.condition).toLowerCase()})`;
   return render({
     file: fileFor(g),
-    title: `${g.short} price in Canada today | FairTag`,
-    description: `Lowest ${g.short} price in Canada today: ${lowestText}, with shipping and estimated tax included. ${a.newMin ? `New from ${money(a.newMin)}. ` : ''}${a.usedMin ? `Used from ${money(a.usedMin)}. ` : ''}Compare ${a.offers.length} listings, updated daily.`,
+    title: `${g.short} prices on eBay Canada today | FairTag`,
+    description: `Lowest ${g.short} price on eBay Canada today: ${lowestText}, with shipping and estimated tax included. ${a.newMin ? `New from ${money(a.newMin)}. ` : ''}${a.usedMin ? `Used from ${money(a.usedMin)}. ` : ''}Compare ${a.offers.length} listings and check store prices, updated daily.`,
     body,
   });
 }
@@ -145,13 +157,15 @@ ${others.map((o) => `<li><a href="${fileFor(o)}"><strong>${esc(o.short)}</strong
 function thinPage(g, others) {
   const body = `<section class="band"><div class="guide">
 <nav class="crumbs small" aria-label="Breadcrumb"><a href="prices.html">Price guides</a> › ${esc(g.short)}</nav>
-<h1>${esc(g.name)} price in Canada</h1>
+<h1>${esc(g.name)} prices on eBay Canada</h1>
 <p class="muted">There aren't enough reliable listings to show a lowest price today. Check again tomorrow, or search live for the latest offers.</p>
 <p style="margin-top:18px"><a class="btn btn-brand" href="${appLink(g.query)}">Search ${esc(g.short)} prices live</a></p>
+<div class="store-note"><p>You can also check new prices at retail stores:</p>
+<p class="store-links">${storeLinks(g.query)}</p></div>
 <h2>Other price guides</h2>
-<ul class="guide-list">${others.map((o) => `<li><a href="${fileFor(o)}"><strong>${esc(o.short)}</strong><span class="small muted">Price in Canada today</span></a></li>`).join('\n')}</ul>
+<ul class="guide-list">${others.map((o) => `<li><a href="${fileFor(o)}"><strong>${esc(o.short)}</strong><span class="small muted">eBay Canada prices today</span></a></li>`).join('\n')}</ul>
 </div></section>`;
-  return render({ file: fileFor(g), title: `${g.short} price in Canada today | FairTag`, description: `Compare ${g.short} prices in Canada with shipping and estimated tax included. Updated daily.`, body });
+  return render({ file: fileFor(g), title: `${g.short} prices on eBay Canada today | FairTag`, description: `Compare ${g.short} prices on eBay Canada with shipping and estimated tax included. Updated daily.`, body });
 }
 
 const summary = [];
@@ -184,13 +198,13 @@ if (ok === 0) { console.error('No price guide could be updated today.'); process
 const updated = when(new Date().toISOString());
 writeFileSync(join(root, 'prices.html'), render({
   file: 'prices.html',
-  title: 'Price guides: what popular products cost in Canada today | FairTag',
-  description: 'Daily price guides for popular consoles, phones and headphones in Canada, with shipping and estimated tax included.',
+  title: 'Price guides: what popular products cost on eBay Canada today | FairTag',
+  description: 'Daily eBay Canada price guides for popular consoles, phones and headphones, with shipping and estimated tax included.',
   body: `<section class="band"><div class="guide">
-<h1>What popular products cost in Canada today</h1>
-<p class="muted">Lowest total prices with shipping and estimated BC tax included, checked every morning. Updated ${esc(updated)}.</p>
+<h1>What popular products cost on eBay Canada today</h1>
+<p class="muted">Lowest eBay Canada prices with shipping and estimated BC tax included, checked every morning. Updated ${esc(updated)}. We cover eBay only for now, and retail stores can be cheaper for new items.</p>
 <ul class="guide-list">
-${summary.map(({ g, lowest }) => `<li><a href="${fileFor(g)}"><strong>${esc(g.short)}</strong><span class="small muted">${lowest ? `From ${money(lowest)} today` : 'See today\'s prices'}</span></a></li>`).join('\n')}
+${summary.map(({ g, lowest }) => `<li><a href="${fileFor(g)}"><strong>${esc(g.short)}</strong><span class="small muted">${lowest ? `From ${money(lowest)} on eBay today` : 'See today\'s prices'}</span></a></li>`).join('\n')}
 </ul>
 <p class="small muted" style="margin-top:28px">Want something else? <a href="app/">Search any product on FairTag</a>.</p>
 </div></section>`,

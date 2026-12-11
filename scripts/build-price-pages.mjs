@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const conf = JSON.parse(readFileSync(join(root, '_templates', 'price-guides.json'), 'utf8'));
 const { siteUrl, guides } = conf;
-const apiUrl = (process.env.FAIRTAG_API_URL || conf.apiUrl).replace(/\/$/, '');
+const apiUrl = (process.env.FAIRTAG_API_URL || conf.apiUrl || 'https://api.fairtag.ca').replace(/\/$/, '');
 const outLink = (o) => new URL(o.outUrl, `${apiUrl}/`).href;
 const template = readFileSync(join(root, '_templates', 'price-page.html'), 'utf8').replace('<meta name="robots" content="noindex">\n', '');
 const historyDir = join(root, '_data', 'price-history');

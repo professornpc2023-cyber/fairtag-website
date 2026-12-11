@@ -1,0 +1,203 @@
+{
+  "apiUrl": null,
+  "siteUrl": "https://fairtag.ca",
+  "guides": [
+    {
+      "slug": "ps5-slim",
+      "short": "PS5 Slim",
+      "name": "Sony PlayStation 5 Slim",
+      "query": "ps5 slim",
+      "match": [
+        "playstation 5",
+        "slim"
+      ],
+      "exclude": [
+        "pro"
+      ]
+    },
+    {
+      "slug": "ps5-pro",
+      "short": "PS5 Pro",
+      "name": "Sony PlayStation 5 Pro",
+      "query": "ps5 pro",
+      "match": [
+        "playstation 5",
+        "pro"
+      ],
+      "exclude": []
+    },
+    {
+      "slug": "nintendo-switch-2",
+      "short": "Nintendo Switch 2",
+      "name": "Nintendo Switch 2",
+      "query": "nintendo switch 2",
+      "match": [
+        "switch 2"
+      ],
+      "exclude": []
+    },
+    {
+      "slug": "nintendo-switch-oled",
+      "short": "Nintendo Switch OLED",
+      "name": "Nintendo Switch OLED",
+      "query": "nintendo switch oled",
+      "match": [
+        "switch",
+        "oled"
+      ],
+      "exclude": [
+        "switch 2"
+      ]
+    },
+    {
+      "slug": "xbox-series-x",
+      "short": "Xbox Series X",
+      "name": "Microsoft Xbox Series X",
+      "query": "xbox series x",
+      "match": [
+        "series x"
+      ],
+      "exclude": []
+    },
+    {
+      "slug": "xbox-series-s",
+      "short": "Xbox Series S",
+      "name": "Microsoft Xbox Series S",
+      "query": "xbox series s",
+      "match": [
+        "series s"
+      ],
+      "exclude": []
+    },
+    {
+      "slug": "steam-deck-oled",
+      "short": "Steam Deck OLED",
+      "name": "Valve Steam Deck OLED",
+      "query": "steam deck oled",
+      "match": [
+        "steam deck",
+        "oled"
+      ],
+      "exclude": []
+    },
+    {
+      "slug": "iphone-17-256gb",
+      "short": "iPhone 17 256GB",
+      "name": "Apple iPhone 17 256GB",
+      "query": "iphone 17 256gb",
+      "match": [
+        "iphone 17",
+        "256"
+      ],
+      "exclude": [
+        "pro",
+        "max",
+        "air",
+        "plus"
+      ]
+    },
+    {
+      "slug": "iphone-16-128gb",
+      "short": "iPhone 16 128GB",
+      "name": "Apple iPhone 16 128GB",
+      "query": "iphone 16 128gb",
+      "match": [
+        "iphone 16",
+        "128"
+      ],
+      "exclude": [
+        "pro",
+        "plus",
+        "max",
+        "16e"
+      ]
+    },
+    {
+      "slug": "iphone-16-pro-256gb",
+      "short": "iPhone 16 Pro 256GB",
+      "name": "Apple iPhone 16 Pro 256GB",
+      "query": "iphone 16 pro 256gb",
+      "match": [
+        "iphone 16 pro",
+        "256"
+      ],
+      "exclude": [
+        "max"
+      ]
+    },
+    {
+      "slug": "iphone-16-pro-max-256gb",
+      "short": "iPhone 16 Pro Max 256GB",
+      "name": "Apple iPhone 16 Pro Max 256GB",
+      "query": "iphone 16 pro max 256gb",
+      "match": [
+        "iphone 16 pro max",
+        "256"
+      ],
+      "exclude": []
+    },
+    {
+      "slug": "iphone-15-128gb",
+      "short": "iPhone 15 128GB",
+      "name": "Apple iPhone 15 128GB",
+      "query": "iphone 15 128gb",
+      "match": [
+        "iphone 15",
+        "128"
+      ],
+      "exclude": [
+        "pro",
+        "plus",
+        "max"
+      ]
+    },
+    {
+      "slug": "samsung-galaxy-s25",
+      "short": "Galaxy S25",
+      "name": "Samsung Galaxy S25",
+      "query": "samsung galaxy s25",
+      "match": [
+        "galaxy s25"
+      ],
+      "exclude": [
+        "ultra",
+        "plus",
+        "edge",
+        " fe"
+      ]
+    },
+    {
+      "slug": "samsung-galaxy-s25-ultra",
+      "short": "Galaxy S25 Ultra",
+      "name": "Samsung Galaxy S25 Ultra",
+      "query": "samsung galaxy s25 ultra",
+      "match": [
+        "galaxy s25 ultra"
+      ],
+      "exclude": []
+    },
+    {
+      "slug": "google-pixel-9",
+      "short": "Pixel 9",
+      "name": "Google Pixel 9",
+      "query": "google pixel 9",
+      "match": [
+        "pixel 9"
+      ],
+      "exclude": [
+        "pro",
+        "9a"
+      ]
+    },
+    {
+      "slug": "sony-wh-1000xm5",
+      "short": "Sony WH-1000XM5",
+      "name": "Sony WH-1000XM5 headphones",
+      "query": "sony wh-1000xm5",
+      "match": [
+        "wh-1000xm5"
+      ],
+      "exclude": []
+    }
+  ]
+}

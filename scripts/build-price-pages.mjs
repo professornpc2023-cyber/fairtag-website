@@ -84,6 +84,7 @@ const STORES = {
   newegg: ['Newegg', (q) => `https://www.newegg.ca/p/pl?d=${q}`],
   canadacomputers: ['Canada Computers', (q) => `https://www.canadacomputers.com/en/search?s=${q}`],
   memoryexpress: ['Memory Express', (q) => `https://www.memoryexpress.com/Search/Products?Search=${q}`],
+  visions: ['Visions', (q) => `https://www.visions.ca/catalogsearch/result/?q=${q}`],
 };
 // Products people usually buy new, where store prices are often lower than eBay sellers' asking prices.
 const STORE_FIRST = new Set(['Consoles and gaming', 'Graphics cards', 'Computer memory (RAM)']);

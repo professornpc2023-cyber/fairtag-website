@@ -25,7 +25,13 @@
         "controller only"
       ],
       "category": "Consoles and gaming",
-      "mode": "listings"
+      "mode": "listings",
+      "stores": [
+        "bestbuy",
+        "walmart",
+        "visions",
+        "amazon"
+      ]
     },
     {
       "slug": "ps5-pro",
@@ -48,7 +54,13 @@
         "faceplate"
       ],
       "category": "Consoles and gaming",
-      "mode": "listings"
+      "mode": "listings",
+      "stores": [
+        "bestbuy",
+        "walmart",
+        "visions",
+        "amazon"
+      ]
     },
     {
       "slug": "nintendo-switch-2",
@@ -70,7 +82,13 @@
         "cartridge"
       ],
       "category": "Consoles and gaming",
-      "mode": "listings"
+      "mode": "listings",
+      "stores": [
+        "bestbuy",
+        "walmart",
+        "visions",
+        "amazon"
+      ]
     },
     {
       "slug": "nintendo-switch-oled",
@@ -90,7 +108,13 @@
         "carrying case"
       ],
       "category": "Consoles and gaming",
-      "mode": "listings"
+      "mode": "listings",
+      "stores": [
+        "bestbuy",
+        "walmart",
+        "visions",
+        "amazon"
+      ]
     },
     {
       "slug": "xbox-series-x",
@@ -116,7 +140,13 @@
         "external"
       ],
       "category": "Consoles and gaming",
-      "mode": "listings"
+      "mode": "listings",
+      "stores": [
+        "bestbuy",
+        "walmart",
+        "visions",
+        "amazon"
+      ]
     },
     {
       "slug": "xbox-series-s",
@@ -142,7 +172,13 @@
         "external"
       ],
       "category": "Consoles and gaming",
-      "mode": "listings"
+      "mode": "listings",
+      "stores": [
+        "bestbuy",
+        "walmart",
+        "visions",
+        "amazon"
+      ]
     },
     {
       "slug": "steam-deck-oled",
@@ -160,7 +196,13 @@
         "skin"
       ],
       "category": "Consoles and gaming",
-      "mode": "listings"
+      "mode": "listings",
+      "stores": [
+        "bestbuy",
+        "walmart",
+        "visions",
+        "amazon"
+      ]
     },
     {
       "slug": "dualsense-controller",
@@ -195,7 +237,13 @@
         "stand only"
       ],
       "category": "Consoles and gaming",
-      "note": "Covers the standard DualSense in every colour, new and used. The DualSense Edge, charging docks and repair parts are left out."
+      "note": "Covers the standard DualSense in every colour, new and used. The DualSense Edge, charging docks and repair parts are left out.",
+      "stores": [
+        "bestbuy",
+        "walmart",
+        "visions",
+        "amazon"
+      ]
     },
     {
       "slug": "rog-ally",
@@ -223,7 +271,13 @@
         "stand only"
       ],
       "category": "Consoles and gaming",
-      "note": "Covers the original ROG Ally with the Z1 Extreme chip. The ROG Ally X and the ROG Xbox Ally are left out."
+      "note": "Covers the original ROG Ally with the Z1 Extreme chip. The ROG Ally X and the ROG Xbox Ally are left out.",
+      "stores": [
+        "bestbuy",
+        "walmart",
+        "visions",
+        "amazon"
+      ]
     },
     {
       "slug": "meta-quest-3s",
@@ -252,7 +306,13 @@
         "stand only"
       ],
       "category": "Consoles and gaming",
-      "note": "Covers complete Quest 3S sets (headset and controllers). Headset-only listings and accessories are left out."
+      "note": "Covers complete Quest 3S sets (headset and controllers). Headset-only listings and accessories are left out.",
+      "stores": [
+        "bestbuy",
+        "walmart",
+        "visions",
+        "amazon"
+      ]
     },
     {
       "slug": "iphone-17-256gb",
@@ -789,7 +849,13 @@
         "stand only"
       ],
       "category": "Headphones",
-      "mode": "listings"
+      "mode": "listings",
+      "stores": [
+        "bestbuy",
+        "walmart",
+        "visions",
+        "amazon"
+      ]
     },
     {
       "slug": "sony-wh-1000xm4",
@@ -815,7 +881,13 @@
         "strap only",
         "stand only"
       ],
-      "category": "Headphones"
+      "category": "Headphones",
+      "stores": [
+        "bestbuy",
+        "walmart",
+        "visions",
+        "amazon"
+      ]
     },
     {
       "slug": "bose-quietcomfort-ultra",
@@ -844,7 +916,13 @@
         "stand only"
       ],
       "category": "Headphones",
-      "note": "Covers the over-ear QuietComfort Ultra Headphones. The QuietComfort Ultra Earbuds are left out."
+      "note": "Covers the over-ear QuietComfort Ultra Headphones. The QuietComfort Ultra Earbuds are left out.",
+      "stores": [
+        "bestbuy",
+        "walmart",
+        "visions",
+        "amazon"
+      ]
     },
     {
       "slug": "rtx-5080",

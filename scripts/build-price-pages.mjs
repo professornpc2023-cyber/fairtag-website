@@ -85,6 +85,24 @@ const STORES = {
   canadacomputers: ['Canada Computers', (q) => `https://www.canadacomputers.com/en/search?s=${q}`],
   memoryexpress: ['Memory Express', (q) => `https://www.memoryexpress.com/Search/Products?Search=${q}`],
 };
+// Products people usually buy new, where store prices are often lower than eBay sellers' asking prices.
+const STORE_FIRST = new Set(['Consoles and gaming', 'Graphics cards', 'Computer memory (RAM)']);
+const storeFirst = (g) => g.storeFirst ?? STORE_FIRST.has(g.category);
+function storeButtons(g) {
+  const q = encodeURIComponent(g.storeQuery ?? g.query);
+  return (g.stores ?? ['bestbuy', 'walmart', 'amazon']).filter((id) => STORES[id]).map((id) => {
+    const [name, url] = STORES[id];
+    return `<a href="${esc(url(q))}" rel="nofollow noopener" target="_blank">${name} ↗</a>`;
+  }).join('\n');
+}
+function storeFirstBox(g) {
+  return `<div class="store-first">
+<h2>Buying new? Check store prices first</h2>
+<p>New ${esc(g.short)} units can cost less at stores than from eBay sellers. FairTag doesn't compare store prices yet, so these buttons open each store's own search:</p>
+<p class="store-buttons">${storeButtons(g)}</p>
+</div>`;
+}
+
 function storeLinks(g) {
   const q = encodeURIComponent(g.storeQuery ?? g.query);
   return (g.stores ?? ['bestbuy', 'walmart', 'amazon']).filter((id) => STORES[id]).map((id) => {
@@ -120,6 +138,7 @@ ${past.slice().reverse().slice(0, 14).map((r) => `<tr><td>${esc(day(r.date + 'T1
 <nav class="crumbs small" aria-label="Breadcrumb"><a href="prices.html">Price guides</a> › ${esc(g.short)}</nav>
 <h1>${esc(g.name)} prices on eBay Canada</h1>
 <p class="muted">Updated daily · last checked ${esc(when(a.checked))}</p>
+${storeFirst(g) ? storeFirstBox(g) : ''}
 <div class="pricebox">
   <div class="best"><span class="label">Lowest on eBay Canada today</span><strong>${money(total(lowest))}</strong><span class="small muted">${esc(lowest.conditionLabel ?? lowest.condition)} · ${esc(lowest.source?.name ?? '')}</span></div>
   <div><span class="label">New on eBay from</span><strong>${a.newMin ? money(a.newMin) : '—'}</strong>${a.newMin ? '' : '<span class="small muted">No new listings today</span>'}</div>
@@ -127,8 +146,8 @@ ${past.slice().reverse().slice(0, 14).map((r) => `<tr><td>${esc(day(r.date + 'T1
 </div>
 <p class="small muted">Totals include shipping and estimated BC sales tax. Based on ${a.offers.length} current listings from ${a.sellers} sellers on eBay Canada. Listings priced far below similar ones, listings for parts, and listings with unknown shipping are left out.</p>
 ${g.note ? `<p class="small muted">${esc(g.note)}</p>` : ''}
-<div class="store-note"><p><strong>This page covers eBay Canada only for now.</strong> Retail stores can sell new units for less than eBay sellers, so check them before you buy new:</p>
-<p class="store-links">${storeLinks(g)}</p></div>
+${storeFirst(g) ? '' : `<div class="store-note"><p><strong>This page covers eBay Canada only for now.</strong> Retail stores can sell new units for less than eBay sellers, so check them before you buy new:</p>
+<p class="store-links">${storeLinks(g)}</p></div>`}
 <p style="margin-top:18px"><a class="btn btn-brand" href="${appLink(g.query)}">Compare every ${esc(g.short)} price live</a></p>
 
 <h2>Cheapest ${esc(g.short)} listings right now</h2>

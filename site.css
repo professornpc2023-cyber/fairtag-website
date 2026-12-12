@@ -148,6 +148,10 @@ footer a{text-decoration:none;padding:8px 0}footer a:hover{text-decoration:under
 .store-note{margin:16px 0 0;padding:14px 18px;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;background:var(--soft)}
 .store-note p{margin:0}.store-note p+p{margin-top:8px}
 .store-links a{color:var(--brand);font-weight:600;text-decoration:none;white-space:nowrap}.store-links a:hover{text-decoration:underline}
+.store-first{margin:18px 0 20px;padding:16px 18px;border:2px solid var(--brand);border-radius:14px;background:var(--card)}
+.store-first h2{font-size:19px;margin:0 0 6px}.store-first p{margin:0}
+.store-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px!important}
+.store-buttons a{display:inline-block;padding:9px 16px;border-radius:999px;background:var(--brand);color:var(--brand-ink);font-weight:700;text-decoration:none;white-space:nowrap}.store-buttons a:hover{filter:brightness(1.08)}
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px}
 table.offers{width:100%;border-collapse:collapse;font-size:15px}
 table.offers th,table.offers td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}

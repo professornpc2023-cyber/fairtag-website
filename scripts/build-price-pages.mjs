@@ -3,12 +3,14 @@
 //
 // Rules this script keeps:
 // - Every price shown comes from today's live search, with the time it was checked.
-// - Only the matched product group is used (no accessories or other models), and listings that FairTag flags as
-//   priced far below similar ones, listings for parts, and listings with unknown shipping are left out.
+// - Only listings that are really this product are used (see guide-select.mjs: no accessories, other models, laptops
+//   or pre-built PCs), and listings that FairTag flags as priced far below similar ones, listings for parts, and
+//   listings with unknown shipping are left out.
 // - If a search fails, the previous page stays as it was rather than being blanked or filled with guesses.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { selectOffers } from './guide-select.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const conf = JSON.parse(readFileSync(join(root, '_templates', 'price-guides.json'), 'utf8'));
@@ -25,10 +27,10 @@ const when = (iso) => new Intl.DateTimeFormat('en-CA', { dateStyle: 'long', time
 const day = (iso) => new Intl.DateTimeFormat('en-CA', { month: 'short', day: 'numeric', timeZone: 'America/Vancouver' }).format(new Date(iso));
 const today = new Date().toISOString().slice(0, 10);
 const fileFor = (g) => `${g.slug}-price-canada.html`;
-const article = (w) => (/^[aeiou]/i.test(w) ? 'an' : 'a');
+// "an RTX", "an 8GB", "an iPhone", "a PS5".
+const article = (w) => (/^([aeiou]|rtx|rx |ram|8|11|18)/i.test(w) ? 'an' : 'a');
 const appLink = (q) => `app/results?q=${encodeURIComponent(q)}`;
 
-const SUSPICIOUS = ['Price is far below', 'Price is less than half'];
 const isNew = (o) => o.condition === 'new';
 const isUsed = (o) => !isNew(o) && o.condition !== 'for_parts' && o.condition !== 'unknown';
 const total = (o) => o.total.total.amountMinor;
@@ -41,23 +43,15 @@ async function search(q) {
   return res.json();
 }
 
-/** Picks the product group that is really this product, then the listings we can stand behind. */
+/** Picks the listings that are really this product, then works out the figures for the page. */
 function analyse(g, data) {
-  const group = (data.groups ?? []).find((gr) => {
-    const t = ` ${gr.title.toLowerCase()} `;
-    return g.match.every((m) => t.includes(m)) && !g.exclude.some((x) => t.includes(x));
-  });
-  if (!group) return null;
-  const byId = new Map(data.offers.map((o) => [o.id, o]));
-  const offers = group.offerIds.map((id) => byId.get(id)).filter(Boolean)
-    .filter((o) => o.total?.complete && o.total.currency === 'CAD' && o.condition !== 'for_parts')
-    .filter((o) => !(o.deal?.warnings ?? []).some((w) => SUSPICIOUS.some((s) => w.startsWith(s))))
-    .sort((a, b) => total(a) - total(b));
-  if (offers.length < 3) return { group, offers, thin: true };
+  const offers = selectOffers(g, data);
+  if (!offers) return null;
+  if (offers.length < 3) return { offers, thin: true };
   const minOf = (list) => (list.length ? total(list[0]) : null);
   const checked = offers.map((o) => o.lastCheckedAt).filter(Boolean).sort().at(-1) ?? new Date().toISOString();
   return {
-    group, offers, thin: false, checked,
+    offers, thin: false, checked,
     newMin: minOf(offers.filter(isNew)), usedMin: minOf(offers.filter(isUsed)),
     sellers: new Set(offers.map((o) => `${o.source?.id}|${o.seller?.name ?? ''}`)).size,
   };
@@ -82,13 +76,27 @@ function render({ file, title, description, body }) {
 }
 
 // Plain (non-affiliate) store search links, so readers can compare new prices at retail stores.
-function storeLinks(query) {
-  const q = encodeURIComponent(query);
-  return [
-    ['Best Buy', `https://www.bestbuy.ca/en-ca/search?search=${q}`],
-    ['Walmart', `https://www.walmart.ca/en/search?q=${q}`],
-    ['Amazon.ca', `https://www.amazon.ca/s?k=${q}`],
-  ].map(([name, url]) => `<a href="${esc(url)}" rel="nofollow noopener" target="_blank">Search ${name} ↗</a>`).join(' · ');
+// Search address formats are the ones FairTag's app uses (backend/src/connectors/retailers.ts).
+const STORES = {
+  bestbuy: ['Best Buy', (q) => `https://www.bestbuy.ca/en-ca/search?search=${q}`],
+  walmart: ['Walmart', (q) => `https://www.walmart.ca/en/search?q=${q}`],
+  amazon: ['Amazon.ca', (q) => `https://www.amazon.ca/s?k=${q}`],
+  newegg: ['Newegg', (q) => `https://www.newegg.ca/p/pl?d=${q}`],
+  canadacomputers: ['Canada Computers', (q) => `https://www.canadacomputers.com/en/search?s=${q}`],
+  memoryexpress: ['Memory Express', (q) => `https://www.memoryexpress.com/Search/Products?Search=${q}`],
+};
+function storeLinks(g) {
+  const q = encodeURIComponent(g.storeQuery ?? g.query);
+  return (g.stores ?? ['bestbuy', 'walmart', 'amazon']).filter((id) => STORES[id]).map((id) => {
+    const [name, url] = STORES[id];
+    return `<a href="${esc(url(q))}" rel="nofollow noopener" target="_blank">Search ${name} ↗</a>`;
+  }).join(' · ');
+}
+
+/** Up to eight other guides, same category first, for the links at the bottom of a page. */
+function relatedGuides(g) {
+  const rest = guides.filter((x) => x.slug !== g.slug);
+  return [...rest.filter((x) => x.category === g.category), ...rest.filter((x) => x.category !== g.category)].slice(0, 8);
 }
 
 function guidePage(g, a, history, others) {
@@ -118,8 +126,9 @@ ${past.slice().reverse().slice(0, 14).map((r) => `<tr><td>${esc(day(r.date + 'T1
   <div><span class="label">Used or refurbished on eBay from</span><strong>${a.usedMin ? money(a.usedMin) : '—'}</strong>${a.usedMin ? '' : '<span class="small muted">No used listings today</span>'}</div>
 </div>
 <p class="small muted">Totals include shipping and estimated BC sales tax. Based on ${a.offers.length} current listings from ${a.sellers} sellers on eBay Canada. Listings priced far below similar ones, listings for parts, and listings with unknown shipping are left out.</p>
+${g.note ? `<p class="small muted">${esc(g.note)}</p>` : ''}
 <div class="store-note"><p><strong>This page covers eBay Canada only for now.</strong> Retail stores can sell new units for less than eBay sellers, so check them before you buy new:</p>
-<p class="store-links">${storeLinks(g.query)}</p></div>
+<p class="store-links">${storeLinks(g)}</p></div>
 <p style="margin-top:18px"><a class="btn btn-brand" href="${appLink(g.query)}">Compare every ${esc(g.short)} price live</a></p>
 
 <h2>Cheapest ${esc(g.short)} listings right now</h2>
@@ -161,7 +170,7 @@ function thinPage(g, others) {
 <p class="muted">There aren't enough reliable listings to show a lowest price today. Check again tomorrow, or search live for the latest offers.</p>
 <p style="margin-top:18px"><a class="btn btn-brand" href="${appLink(g.query)}">Search ${esc(g.short)} prices live</a></p>
 <div class="store-note"><p>You can also check new prices at retail stores:</p>
-<p class="store-links">${storeLinks(g.query)}</p></div>
+<p class="store-links">${storeLinks(g)}</p></div>
 <h2>Other price guides</h2>
 <ul class="guide-list">${others.map((o) => `<li><a href="${fileFor(o)}"><strong>${esc(o.short)}</strong><span class="small muted">eBay Canada prices today</span></a></li>`).join('\n')}</ul>
 </div></section>`;
@@ -171,7 +180,7 @@ function thinPage(g, others) {
 const summary = [];
 let ok = 0;
 for (const g of guides) {
-  const others = guides.filter((x) => x.slug !== g.slug);
+  const others = relatedGuides(g);
   try {
     const a = analyse(g, await search(g.query));
     if (!a || a.thin) {
@@ -194,18 +203,23 @@ for (const g of guides) {
 }
 if (ok === 0) { console.error('No price guide could be updated today.'); process.exit(1); }
 
-// Index page.
+// Index page, with one section per category in the order the guides are listed.
+function sections(items) {
+  const cats = [...new Set(items.map(({ g }) => g.category ?? 'Popular products'))];
+  return cats.map((c) => `<h2>${esc(c)}</h2>
+<ul class="guide-list">
+${items.filter(({ g }) => (g.category ?? 'Popular products') === c).map(({ g, lowest }) => `<li><a href="${fileFor(g)}"><strong>${esc(g.short)}</strong><span class="small muted">${lowest ? `From ${money(lowest)} on eBay today` : 'See today\'s prices'}</span></a></li>`).join('\n')}
+</ul>`).join('\n');
+}
 const updated = when(new Date().toISOString());
 writeFileSync(join(root, 'prices.html'), render({
   file: 'prices.html',
   title: 'Price guides: what popular products cost on eBay Canada today | FairTag',
-  description: 'Daily eBay Canada price guides for popular consoles, phones and headphones, with shipping and estimated tax included.',
+  description: 'Daily eBay Canada price guides for popular consoles, phones, headphones, graphics cards and RAM, with shipping and estimated tax included.',
   body: `<section class="band"><div class="guide">
 <h1>What popular products cost on eBay Canada today</h1>
 <p class="muted">Lowest eBay Canada prices with shipping and estimated BC tax included, checked every morning. Updated ${esc(updated)}. We cover eBay only for now, and retail stores can be cheaper for new items.</p>
-<ul class="guide-list">
-${summary.map(({ g, lowest }) => `<li><a href="${fileFor(g)}"><strong>${esc(g.short)}</strong><span class="small muted">${lowest ? `From ${money(lowest)} on eBay today` : 'See today\'s prices'}</span></a></li>`).join('\n')}
-</ul>
+${sections(summary)}
 <p class="small muted" style="margin-top:28px">Want something else? <a href="app/">Search any product on FairTag</a>.</p>
 </div></section>`,
 }));

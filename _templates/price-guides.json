@@ -8,12 +8,24 @@
       "name": "Sony PlayStation 5 Slim",
       "query": "ps5 slim",
       "match": [
-        "playstation 5",
+        [
+          "playstation 5",
+          "ps5",
+          "playstation5",
+          "ps-5"
+        ],
         "slim"
       ],
       "exclude": [
-        "pro"
-      ]
+        "pro",
+        "disc drive",
+        "faceplate",
+        "cover plate",
+        "skin",
+        "controller only"
+      ],
+      "category": "Consoles and gaming",
+      "mode": "listings"
     },
     {
       "slug": "ps5-pro",
@@ -21,10 +33,22 @@
       "name": "Sony PlayStation 5 Pro",
       "query": "ps5 pro",
       "match": [
-        "playstation 5",
-        "pro"
+        [
+          "playstation 5 pro",
+          "ps5 pro",
+          "playstation5 pro",
+          "ps-5 pro",
+          "ps5pro"
+        ]
       ],
-      "exclude": []
+      "exclude": [
+        "slim",
+        "controller only",
+        "skin",
+        "faceplate"
+      ],
+      "category": "Consoles and gaming",
+      "mode": "listings"
     },
     {
       "slug": "nintendo-switch-2",
@@ -32,9 +56,21 @@
       "name": "Nintendo Switch 2",
       "query": "nintendo switch 2",
       "match": [
-        "switch 2"
+        [
+          "switch 2",
+          "switch2"
+        ]
       ],
-      "exclude": []
+      "exclude": [
+        "tablet only",
+        "dock only",
+        "screen protector",
+        "carrying case",
+        "game card",
+        "cartridge"
+      ],
+      "category": "Consoles and gaming",
+      "mode": "listings"
     },
     {
       "slug": "nintendo-switch-oled",
@@ -46,8 +82,15 @@
         "oled"
       ],
       "exclude": [
-        "switch 2"
-      ]
+        "switch 2",
+        "switch2",
+        "lite",
+        "tablet only",
+        "screen protector",
+        "carrying case"
+      ],
+      "category": "Consoles and gaming",
+      "mode": "listings"
     },
     {
       "slug": "xbox-series-x",
@@ -55,9 +98,25 @@
       "name": "Microsoft Xbox Series X",
       "query": "xbox series x",
       "match": [
-        "series x"
+        [
+          "series x",
+          "seriesx"
+        ]
       ],
-      "exclude": []
+      "exclude": [
+        "series s",
+        "controller only",
+        "headset",
+        "stand only",
+        "expansion card",
+        "storage expansion",
+        "seagate",
+        "wd_black",
+        "wd black",
+        "external"
+      ],
+      "category": "Consoles and gaming",
+      "mode": "listings"
     },
     {
       "slug": "xbox-series-s",
@@ -65,9 +124,25 @@
       "name": "Microsoft Xbox Series S",
       "query": "xbox series s",
       "match": [
-        "series s"
+        [
+          "series s",
+          "seriess"
+        ]
       ],
-      "exclude": []
+      "exclude": [
+        "series x",
+        "controller only",
+        "headset",
+        "stand only",
+        "expansion card",
+        "storage expansion",
+        "seagate",
+        "wd_black",
+        "wd black",
+        "external"
+      ],
+      "category": "Consoles and gaming",
+      "mode": "listings"
     },
     {
       "slug": "steam-deck-oled",
@@ -78,7 +153,106 @@
         "steam deck",
         "oled"
       ],
-      "exclude": []
+      "exclude": [
+        "dock only",
+        "screen protector",
+        "carrying case",
+        "skin"
+      ],
+      "category": "Consoles and gaming",
+      "mode": "listings"
+    },
+    {
+      "slug": "dualsense-controller",
+      "short": "DualSense controller",
+      "name": "Sony PS5 DualSense controller",
+      "query": "dualsense controller",
+      "mode": "listings",
+      "match": [
+        "dualsense"
+      ],
+      "exclude": [
+        "edge",
+        "charging",
+        "charger",
+        "dock",
+        "thumb",
+        "grip",
+        "shell",
+        "faceplate",
+        "skin",
+        "stick",
+        "joystick",
+        "repair",
+        "bundle",
+        "console",
+        "case only",
+        "cover only",
+        "screen protector",
+        "charger only",
+        "cable only",
+        "strap only",
+        "stand only"
+      ],
+      "category": "Consoles and gaming",
+      "note": "Covers the standard DualSense in every colour, new and used. The DualSense Edge, charging docks and repair parts are left out."
+    },
+    {
+      "slug": "rog-ally",
+      "short": "ROG Ally",
+      "name": "ASUS ROG Ally (Z1 Extreme)",
+      "query": "rog ally z1 extreme",
+      "mode": "listings",
+      "match": [
+        "rog ally",
+        [
+          "z1 extreme",
+          "z1e"
+        ]
+      ],
+      "exclude": [
+        "ally x",
+        "xbox ally",
+        "z2",
+        "case only",
+        "cover only",
+        "screen protector",
+        "charger only",
+        "cable only",
+        "strap only",
+        "stand only"
+      ],
+      "category": "Consoles and gaming",
+      "note": "Covers the original ROG Ally with the Z1 Extreme chip. The ROG Ally X and the ROG Xbox Ally are left out."
+    },
+    {
+      "slug": "meta-quest-3s",
+      "short": "Meta Quest 3S",
+      "name": "Meta Quest 3S",
+      "query": "meta quest 3s",
+      "mode": "listings",
+      "match": [
+        "quest 3s"
+      ],
+      "exclude": [
+        "headset only",
+        "no controller",
+        "without controller",
+        "controller only",
+        "facial",
+        "lens",
+        "head strap",
+        "battery strap",
+        "case only",
+        "cover only",
+        "screen protector",
+        "charger only",
+        "cable only",
+        "strap only",
+        "stand only"
+      ],
+      "category": "Consoles and gaming",
+      "note": "Covers complete Quest 3S sets (headset and controllers). Headset-only listings and accessories are left out."
     },
     {
       "slug": "iphone-17-256gb",
@@ -87,14 +261,48 @@
       "query": "iphone 17 256gb",
       "match": [
         "iphone 17",
-        "256"
+        [
+          "256gb",
+          "256 gb"
+        ]
       ],
       "exclude": [
         "pro",
         "max",
         "air",
-        "plus"
-      ]
+        "plus",
+        "17e",
+        "128gb/",
+        "256gb/",
+        "512gb/",
+        "/128",
+        "/256",
+        "/512",
+        "/1tb",
+        "128/256",
+        "256/512",
+        "service pack",
+        "chassis",
+        "screen assembly",
+        "lcd",
+        "display assembly",
+        "housing",
+        "back glass",
+        "back cover",
+        "frame only",
+        "camera lens",
+        "charging port",
+        "sim tray",
+        "logic board",
+        "motherboard",
+        "no face id",
+        "face id not",
+        "faceid not"
+      ],
+      "category": "Phones",
+      "mode": "listings",
+      "note": "Covers the standard iPhone 17 with 256GB. The iPhone Air, 17 Pro and Pro Max are left out.",
+      "singleCapacity": true
     },
     {
       "slug": "iphone-16-128gb",
@@ -103,14 +311,47 @@
       "query": "iphone 16 128gb",
       "match": [
         "iphone 16",
-        "128"
+        [
+          "128gb",
+          "128 gb"
+        ]
       ],
       "exclude": [
         "pro",
         "plus",
         "max",
-        "16e"
-      ]
+        "16e",
+        "128gb/",
+        "256gb/",
+        "512gb/",
+        "/128",
+        "/256",
+        "/512",
+        "/1tb",
+        "128/256",
+        "256/512",
+        "service pack",
+        "chassis",
+        "screen assembly",
+        "lcd",
+        "display assembly",
+        "housing",
+        "back glass",
+        "back cover",
+        "frame only",
+        "camera lens",
+        "charging port",
+        "sim tray",
+        "logic board",
+        "motherboard",
+        "no face id",
+        "face id not",
+        "faceid not"
+      ],
+      "category": "Phones",
+      "mode": "listings",
+      "note": "Covers the standard iPhone 16 with 128GB. The iPhone 16 Plus, 16e, Pro and Pro Max are left out.",
+      "singleCapacity": true
     },
     {
       "slug": "iphone-16-pro-256gb",
@@ -119,11 +360,43 @@
       "query": "iphone 16 pro 256gb",
       "match": [
         "iphone 16 pro",
-        "256"
+        [
+          "256gb",
+          "256 gb"
+        ]
       ],
       "exclude": [
-        "max"
-      ]
+        "max",
+        "128gb/",
+        "256gb/",
+        "512gb/",
+        "/128",
+        "/256",
+        "/512",
+        "/1tb",
+        "128/256",
+        "256/512",
+        "service pack",
+        "chassis",
+        "screen assembly",
+        "lcd",
+        "display assembly",
+        "housing",
+        "back glass",
+        "back cover",
+        "frame only",
+        "camera lens",
+        "charging port",
+        "sim tray",
+        "logic board",
+        "motherboard",
+        "no face id",
+        "face id not",
+        "faceid not"
+      ],
+      "category": "Phones",
+      "mode": "listings",
+      "singleCapacity": true
     },
     {
       "slug": "iphone-16-pro-max-256gb",
@@ -132,9 +405,42 @@
       "query": "iphone 16 pro max 256gb",
       "match": [
         "iphone 16 pro max",
-        "256"
+        [
+          "256gb",
+          "256 gb"
+        ]
       ],
-      "exclude": []
+      "exclude": [
+        "128gb/",
+        "256gb/",
+        "512gb/",
+        "/128",
+        "/256",
+        "/512",
+        "/1tb",
+        "128/256",
+        "256/512",
+        "service pack",
+        "chassis",
+        "screen assembly",
+        "lcd",
+        "display assembly",
+        "housing",
+        "back glass",
+        "back cover",
+        "frame only",
+        "camera lens",
+        "charging port",
+        "sim tray",
+        "logic board",
+        "motherboard",
+        "no face id",
+        "face id not",
+        "faceid not"
+      ],
+      "category": "Phones",
+      "mode": "listings",
+      "singleCapacity": true
     },
     {
       "slug": "iphone-15-128gb",
@@ -143,13 +449,46 @@
       "query": "iphone 15 128gb",
       "match": [
         "iphone 15",
-        "128"
+        [
+          "128gb",
+          "128 gb"
+        ]
       ],
       "exclude": [
         "pro",
         "plus",
-        "max"
-      ]
+        "max",
+        "128gb/",
+        "256gb/",
+        "512gb/",
+        "/128",
+        "/256",
+        "/512",
+        "/1tb",
+        "128/256",
+        "256/512",
+        "service pack",
+        "chassis",
+        "screen assembly",
+        "lcd",
+        "display assembly",
+        "housing",
+        "back glass",
+        "back cover",
+        "frame only",
+        "camera lens",
+        "charging port",
+        "sim tray",
+        "logic board",
+        "motherboard",
+        "no face id",
+        "face id not",
+        "faceid not"
+      ],
+      "category": "Phones",
+      "mode": "listings",
+      "note": "Covers the standard iPhone 15 with 128GB. The iPhone 15 Plus, Pro and Pro Max are left out.",
+      "singleCapacity": true
     },
     {
       "slug": "samsung-galaxy-s25",
@@ -162,9 +501,41 @@
       "exclude": [
         "ultra",
         "plus",
+        "s25+",
+        "s25 +",
         "edge",
-        " fe"
-      ]
+        " fe ",
+        "s25fe",
+        "s25 fe",
+        "case only",
+        "cover only",
+        "screen protector",
+        "charger only",
+        "cable only",
+        "strap only",
+        "stand only",
+        "service pack",
+        "chassis",
+        "screen assembly",
+        "lcd",
+        "display assembly",
+        "housing",
+        "back glass",
+        "back cover",
+        "frame only",
+        "camera lens",
+        "charging port",
+        "sim tray",
+        "logic board",
+        "motherboard",
+        "no face id",
+        "face id not",
+        "faceid not"
+      ],
+      "category": "Phones",
+      "mode": "listings",
+      "note": "Covers the standard Galaxy S25. The S25+, S25 Ultra, S25 Edge and S25 FE are left out.",
+      "singleCapacity": true
     },
     {
       "slug": "samsung-galaxy-s25-ultra",
@@ -172,9 +543,40 @@
       "name": "Samsung Galaxy S25 Ultra",
       "query": "samsung galaxy s25 ultra",
       "match": [
-        "galaxy s25 ultra"
+        [
+          "s25 ultra",
+          "s25ultra"
+        ]
       ],
-      "exclude": []
+      "exclude": [
+        "case only",
+        "cover only",
+        "screen protector",
+        "charger only",
+        "cable only",
+        "strap only",
+        "stand only",
+        "service pack",
+        "chassis",
+        "screen assembly",
+        "lcd",
+        "display assembly",
+        "housing",
+        "back glass",
+        "back cover",
+        "frame only",
+        "camera lens",
+        "charging port",
+        "sim tray",
+        "logic board",
+        "motherboard",
+        "no face id",
+        "face id not",
+        "faceid not"
+      ],
+      "category": "Phones",
+      "mode": "listings",
+      "singleCapacity": true
     },
     {
       "slug": "google-pixel-9",
@@ -186,8 +588,181 @@
       ],
       "exclude": [
         "pro",
-        "9a"
-      ]
+        "xl",
+        "9a",
+        "fold",
+        "case only",
+        "cover only",
+        "screen protector",
+        "charger only",
+        "cable only",
+        "strap only",
+        "stand only",
+        "service pack",
+        "chassis",
+        "screen assembly",
+        "lcd",
+        "display assembly",
+        "housing",
+        "back glass",
+        "back cover",
+        "frame only",
+        "camera lens",
+        "charging port",
+        "sim tray",
+        "logic board",
+        "motherboard",
+        "no face id",
+        "face id not",
+        "faceid not"
+      ],
+      "category": "Phones",
+      "mode": "listings",
+      "note": "Covers the standard Pixel 9. The Pixel 9 Pro, Pro XL, Pro Fold and 9a are left out.",
+      "singleCapacity": true
+    },
+    {
+      "slug": "iphone-14-128gb",
+      "short": "iPhone 14 128GB",
+      "name": "Apple iPhone 14 (128GB)",
+      "query": "iphone 14 128gb",
+      "match": [
+        "iphone 14",
+        [
+          "128gb",
+          "128 gb"
+        ]
+      ],
+      "exclude": [
+        "pro",
+        "plus",
+        "max",
+        "128gb/",
+        "256gb/",
+        "512gb/",
+        "/128",
+        "/256",
+        "/512",
+        "/1tb",
+        "128/256",
+        "256/512",
+        "service pack",
+        "chassis",
+        "screen assembly",
+        "lcd",
+        "display assembly",
+        "housing",
+        "back glass",
+        "back cover",
+        "frame only",
+        "camera lens",
+        "charging port",
+        "sim tray",
+        "logic board",
+        "motherboard",
+        "no face id",
+        "face id not",
+        "faceid not"
+      ],
+      "category": "Phones",
+      "mode": "listings",
+      "note": "Covers the standard iPhone 14 with 128GB. The iPhone 14 Plus, Pro and Pro Max are left out.",
+      "singleCapacity": true
+    },
+    {
+      "slug": "iphone-13-128gb",
+      "short": "iPhone 13 128GB",
+      "name": "Apple iPhone 13 (128GB)",
+      "query": "iphone 13 128gb",
+      "match": [
+        "iphone 13",
+        [
+          "128gb",
+          "128 gb"
+        ]
+      ],
+      "exclude": [
+        "pro",
+        "mini",
+        "max",
+        "128gb/",
+        "256gb/",
+        "512gb/",
+        "/128",
+        "/256",
+        "/512",
+        "/1tb",
+        "128/256",
+        "256/512",
+        "service pack",
+        "chassis",
+        "screen assembly",
+        "lcd",
+        "display assembly",
+        "housing",
+        "back glass",
+        "back cover",
+        "frame only",
+        "camera lens",
+        "charging port",
+        "sim tray",
+        "logic board",
+        "motherboard",
+        "no face id",
+        "face id not",
+        "faceid not"
+      ],
+      "category": "Phones",
+      "mode": "listings",
+      "note": "Covers the standard iPhone 13 with 128GB. The iPhone 13 mini, Pro and Pro Max are left out.",
+      "singleCapacity": true
+    },
+    {
+      "slug": "samsung-galaxy-s24",
+      "short": "Galaxy S24",
+      "name": "Samsung Galaxy S24 (128GB)",
+      "query": "galaxy s24 128gb",
+      "mode": "listings",
+      "match": [
+        "galaxy s24",
+        "128gb"
+      ],
+      "exclude": [
+        "s24+",
+        "s24 +",
+        "plus",
+        "ultra",
+        "s24 fe",
+        "s24fe",
+        " fe ",
+        "case only",
+        "cover only",
+        "screen protector",
+        "charger only",
+        "cable only",
+        "strap only",
+        "stand only",
+        "service pack",
+        "chassis",
+        "screen assembly",
+        "lcd",
+        "display assembly",
+        "housing",
+        "back glass",
+        "back cover",
+        "frame only",
+        "camera lens",
+        "charging port",
+        "sim tray",
+        "logic board",
+        "motherboard",
+        "no face id",
+        "face id not",
+        "faceid not"
+      ],
+      "category": "Phones",
+      "note": "Covers the standard Galaxy S24 with 128GB. The S24+, S24 Ultra and S24 FE are left out.",
+      "singleCapacity": true
     },
     {
       "slug": "sony-wh-1000xm5",
@@ -195,9 +770,863 @@
       "name": "Sony WH-1000XM5 headphones",
       "query": "sony wh-1000xm5",
       "match": [
-        "wh-1000xm5"
+        [
+          "1000xm5",
+          "1000 xm5"
+        ]
       ],
-      "exclude": []
+      "exclude": [
+        "xm4",
+        "pad",
+        "cushion",
+        "headband",
+        "case only",
+        "cover only",
+        "screen protector",
+        "charger only",
+        "cable only",
+        "strap only",
+        "stand only"
+      ],
+      "category": "Headphones",
+      "mode": "listings"
+    },
+    {
+      "slug": "sony-wh-1000xm4",
+      "short": "Sony WH-1000XM4",
+      "name": "Sony WH-1000XM4 headphones",
+      "query": "sony wh-1000xm4",
+      "mode": "listings",
+      "match": [
+        [
+          "1000xm4",
+          "1000 xm4"
+        ]
+      ],
+      "exclude": [
+        "pad",
+        "cushion",
+        "headband",
+        "case only",
+        "cover only",
+        "screen protector",
+        "charger only",
+        "cable only",
+        "strap only",
+        "stand only"
+      ],
+      "category": "Headphones"
+    },
+    {
+      "slug": "bose-quietcomfort-ultra",
+      "short": "Bose QuietComfort Ultra",
+      "name": "Bose QuietComfort Ultra Headphones",
+      "query": "bose quietcomfort ultra headphones",
+      "mode": "listings",
+      "match": [
+        "quietcomfort ultra",
+        [
+          "headphone",
+          "over-ear",
+          "over ear"
+        ]
+      ],
+      "exclude": [
+        "earbuds",
+        "cushion",
+        "pads",
+        "case only",
+        "cover only",
+        "screen protector",
+        "charger only",
+        "cable only",
+        "strap only",
+        "stand only"
+      ],
+      "category": "Headphones",
+      "note": "Covers the over-ear QuietComfort Ultra Headphones. The QuietComfort Ultra Earbuds are left out."
+    },
+    {
+      "slug": "rtx-5080",
+      "short": "RTX 5080",
+      "name": "NVIDIA GeForce RTX 5080",
+      "query": "rtx 5080",
+      "mode": "listings",
+      "match": [
+        [
+          "5080"
+        ],
+        [
+          "rtx",
+          "geforce",
+          "radeon",
+          "gpu",
+          "graphics"
+        ]
+      ],
+      "exclude": [
+        "laptop",
+        "notebook",
+        "gaming pc",
+        "pc build",
+        "prebuilt",
+        "pre-built",
+        "ryzen",
+        "core i",
+        "legion",
+        "alienware",
+        "tower",
+        "backplate",
+        "bracket",
+        "cooler",
+        "waterblock",
+        "water block",
+        "cable",
+        "sticker",
+        "fan only",
+        "heatsink",
+        "shroud",
+        "riser",
+        "gaming computer",
+        "desktop computer",
+        "desktop pc",
+        "motherboard",
+        "mainboard",
+        "hx_",
+        "suitable for",
+        "compatible with",
+        "combo",
+        "x870",
+        "b850",
+        "b650",
+        "x670",
+        "z790",
+        "z890"
+      ],
+      "category": "Graphics cards",
+      "stores": [
+        "newegg",
+        "canadacomputers",
+        "memoryexpress",
+        "amazon"
+      ],
+      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out."
+    },
+    {
+      "slug": "rtx-5070-ti",
+      "short": "RTX 5070 Ti",
+      "name": "NVIDIA GeForce RTX 5070 Ti",
+      "query": "rtx 5070 ti",
+      "mode": "listings",
+      "match": [
+        [
+          "5070 ti",
+          "5070ti"
+        ],
+        [
+          "rtx",
+          "geforce",
+          "radeon",
+          "gpu",
+          "graphics"
+        ]
+      ],
+      "exclude": [
+        "laptop",
+        "notebook",
+        "gaming pc",
+        "pc build",
+        "prebuilt",
+        "pre-built",
+        "ryzen",
+        "core i",
+        "legion",
+        "alienware",
+        "tower",
+        "backplate",
+        "bracket",
+        "cooler",
+        "waterblock",
+        "water block",
+        "cable",
+        "sticker",
+        "fan only",
+        "heatsink",
+        "shroud",
+        "riser",
+        "gaming computer",
+        "desktop computer",
+        "desktop pc",
+        "motherboard",
+        "mainboard",
+        "hx_",
+        "suitable for",
+        "compatible with",
+        "combo",
+        "x870",
+        "b850",
+        "b650",
+        "x670",
+        "z790",
+        "z890"
+      ],
+      "category": "Graphics cards",
+      "stores": [
+        "newegg",
+        "canadacomputers",
+        "memoryexpress",
+        "amazon"
+      ],
+      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out."
+    },
+    {
+      "slug": "rtx-5070",
+      "short": "RTX 5070",
+      "name": "NVIDIA GeForce RTX 5070",
+      "query": "rtx 5070",
+      "mode": "listings",
+      "match": [
+        [
+          "5070"
+        ],
+        [
+          "rtx",
+          "geforce",
+          "radeon",
+          "gpu",
+          "graphics"
+        ]
+      ],
+      "exclude": [
+        "5070 ti",
+        "5070ti",
+        "laptop",
+        "notebook",
+        "gaming pc",
+        "pc build",
+        "prebuilt",
+        "pre-built",
+        "ryzen",
+        "core i",
+        "legion",
+        "alienware",
+        "tower",
+        "backplate",
+        "bracket",
+        "cooler",
+        "waterblock",
+        "water block",
+        "cable",
+        "sticker",
+        "fan only",
+        "heatsink",
+        "shroud",
+        "riser",
+        "gaming computer",
+        "desktop computer",
+        "desktop pc",
+        "motherboard",
+        "mainboard",
+        "hx_",
+        "suitable for",
+        "compatible with",
+        "combo",
+        "x870",
+        "b850",
+        "b650",
+        "x670",
+        "z790",
+        "z890"
+      ],
+      "category": "Graphics cards",
+      "stores": [
+        "newegg",
+        "canadacomputers",
+        "memoryexpress",
+        "amazon"
+      ],
+      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out."
+    },
+    {
+      "slug": "rtx-4070-super",
+      "short": "RTX 4070 Super",
+      "name": "NVIDIA GeForce RTX 4070 Super",
+      "query": "rtx 4070 super",
+      "mode": "listings",
+      "match": [
+        [
+          "4070 super",
+          "4070super",
+          "4070s"
+        ],
+        [
+          "rtx",
+          "geforce",
+          "radeon",
+          "gpu",
+          "graphics"
+        ]
+      ],
+      "exclude": [
+        "ti super",
+        "4070 ti",
+        "4070ti",
+        "laptop",
+        "notebook",
+        "gaming pc",
+        "pc build",
+        "prebuilt",
+        "pre-built",
+        "ryzen",
+        "core i",
+        "legion",
+        "alienware",
+        "tower",
+        "backplate",
+        "bracket",
+        "cooler",
+        "waterblock",
+        "water block",
+        "cable",
+        "sticker",
+        "fan only",
+        "heatsink",
+        "shroud",
+        "riser",
+        "gaming computer",
+        "desktop computer",
+        "desktop pc",
+        "motherboard",
+        "mainboard",
+        "hx_",
+        "suitable for",
+        "compatible with",
+        "combo",
+        "x870",
+        "b850",
+        "b650",
+        "x670",
+        "z790",
+        "z890"
+      ],
+      "category": "Graphics cards",
+      "stores": [
+        "newegg",
+        "canadacomputers",
+        "memoryexpress",
+        "amazon"
+      ],
+      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out."
+    },
+    {
+      "slug": "rtx-4060-ti",
+      "short": "RTX 4060 Ti",
+      "name": "NVIDIA GeForce RTX 4060 Ti",
+      "query": "rtx 4060 ti",
+      "mode": "listings",
+      "match": [
+        [
+          "4060 ti",
+          "4060ti"
+        ],
+        [
+          "rtx",
+          "geforce",
+          "radeon",
+          "gpu",
+          "graphics"
+        ]
+      ],
+      "exclude": [
+        "laptop",
+        "notebook",
+        "gaming pc",
+        "pc build",
+        "prebuilt",
+        "pre-built",
+        "ryzen",
+        "core i",
+        "legion",
+        "alienware",
+        "tower",
+        "backplate",
+        "bracket",
+        "cooler",
+        "waterblock",
+        "water block",
+        "cable",
+        "sticker",
+        "fan only",
+        "heatsink",
+        "shroud",
+        "riser",
+        "gaming computer",
+        "desktop computer",
+        "desktop pc",
+        "motherboard",
+        "mainboard",
+        "hx_",
+        "suitable for",
+        "compatible with",
+        "combo",
+        "x870",
+        "b850",
+        "b650",
+        "x670",
+        "z790",
+        "z890"
+      ],
+      "category": "Graphics cards",
+      "stores": [
+        "newegg",
+        "canadacomputers",
+        "memoryexpress",
+        "amazon"
+      ],
+      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out."
+    },
+    {
+      "slug": "rtx-4060",
+      "short": "RTX 4060",
+      "name": "NVIDIA GeForce RTX 4060",
+      "query": "rtx 4060",
+      "mode": "listings",
+      "match": [
+        [
+          "4060"
+        ],
+        [
+          "rtx",
+          "geforce",
+          "radeon",
+          "gpu",
+          "graphics"
+        ]
+      ],
+      "exclude": [
+        "4060 ti",
+        "4060ti",
+        "laptop",
+        "notebook",
+        "gaming pc",
+        "pc build",
+        "prebuilt",
+        "pre-built",
+        "ryzen",
+        "core i",
+        "legion",
+        "alienware",
+        "tower",
+        "backplate",
+        "bracket",
+        "cooler",
+        "waterblock",
+        "water block",
+        "cable",
+        "sticker",
+        "fan only",
+        "heatsink",
+        "shroud",
+        "riser",
+        "gaming computer",
+        "desktop computer",
+        "desktop pc",
+        "motherboard",
+        "mainboard",
+        "hx_",
+        "suitable for",
+        "compatible with",
+        "combo",
+        "x870",
+        "b850",
+        "b650",
+        "x670",
+        "z790",
+        "z890"
+      ],
+      "category": "Graphics cards",
+      "stores": [
+        "newegg",
+        "canadacomputers",
+        "memoryexpress",
+        "amazon"
+      ],
+      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out."
+    },
+    {
+      "slug": "rtx-3060",
+      "short": "RTX 3060",
+      "name": "NVIDIA GeForce RTX 3060",
+      "query": "rtx 3060",
+      "mode": "listings",
+      "match": [
+        [
+          "3060"
+        ],
+        [
+          "rtx",
+          "geforce",
+          "radeon",
+          "gpu",
+          "graphics"
+        ]
+      ],
+      "exclude": [
+        "3060 ti",
+        "3060ti",
+        "laptop",
+        "notebook",
+        "gaming pc",
+        "pc build",
+        "prebuilt",
+        "pre-built",
+        "ryzen",
+        "core i",
+        "legion",
+        "alienware",
+        "tower",
+        "backplate",
+        "bracket",
+        "cooler",
+        "waterblock",
+        "water block",
+        "cable",
+        "sticker",
+        "fan only",
+        "heatsink",
+        "shroud",
+        "riser",
+        "gaming computer",
+        "desktop computer",
+        "desktop pc",
+        "motherboard",
+        "mainboard",
+        "hx_",
+        "suitable for",
+        "compatible with",
+        "combo",
+        "x870",
+        "b850",
+        "b650",
+        "x670",
+        "z790",
+        "z890"
+      ],
+      "category": "Graphics cards",
+      "stores": [
+        "newegg",
+        "canadacomputers",
+        "memoryexpress",
+        "amazon"
+      ],
+      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out."
+    },
+    {
+      "slug": "rx-9070-xt",
+      "short": "RX 9070 XT",
+      "name": "AMD Radeon RX 9070 XT",
+      "query": "rx 9070 xt",
+      "mode": "listings",
+      "match": [
+        [
+          "9070 xt",
+          "9070xt"
+        ],
+        [
+          "rtx",
+          "geforce",
+          "radeon",
+          "gpu",
+          "graphics"
+        ]
+      ],
+      "exclude": [
+        "laptop",
+        "notebook",
+        "gaming pc",
+        "pc build",
+        "prebuilt",
+        "pre-built",
+        "ryzen",
+        "core i",
+        "legion",
+        "alienware",
+        "tower",
+        "backplate",
+        "bracket",
+        "cooler",
+        "waterblock",
+        "water block",
+        "cable",
+        "sticker",
+        "fan only",
+        "heatsink",
+        "shroud",
+        "riser",
+        "gaming computer",
+        "desktop computer",
+        "desktop pc",
+        "motherboard",
+        "mainboard",
+        "hx_",
+        "suitable for",
+        "compatible with",
+        "combo",
+        "x870",
+        "b850",
+        "b650",
+        "x670",
+        "z790",
+        "z890"
+      ],
+      "category": "Graphics cards",
+      "stores": [
+        "newegg",
+        "canadacomputers",
+        "memoryexpress",
+        "amazon"
+      ],
+      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out."
+    },
+    {
+      "slug": "rx-7800-xt",
+      "short": "RX 7800 XT",
+      "name": "AMD Radeon RX 7800 XT",
+      "query": "rx 7800 xt",
+      "mode": "listings",
+      "match": [
+        [
+          "7800 xt",
+          "7800xt"
+        ],
+        [
+          "rtx",
+          "geforce",
+          "radeon",
+          "gpu",
+          "graphics"
+        ]
+      ],
+      "exclude": [
+        "laptop",
+        "notebook",
+        "gaming pc",
+        "pc build",
+        "prebuilt",
+        "pre-built",
+        "ryzen",
+        "core i",
+        "legion",
+        "alienware",
+        "tower",
+        "backplate",
+        "bracket",
+        "cooler",
+        "waterblock",
+        "water block",
+        "cable",
+        "sticker",
+        "fan only",
+        "heatsink",
+        "shroud",
+        "riser",
+        "gaming computer",
+        "desktop computer",
+        "desktop pc",
+        "motherboard",
+        "mainboard",
+        "hx_",
+        "suitable for",
+        "compatible with",
+        "combo",
+        "x870",
+        "b850",
+        "b650",
+        "x670",
+        "z790",
+        "z890"
+      ],
+      "category": "Graphics cards",
+      "stores": [
+        "newegg",
+        "canadacomputers",
+        "memoryexpress",
+        "amazon"
+      ],
+      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out."
+    },
+    {
+      "slug": "ddr5-32gb",
+      "short": "32GB DDR5 RAM",
+      "name": "32GB DDR5 desktop RAM",
+      "query": "ddr5 32gb ram",
+      "mode": "listings",
+      "match": [
+        "ddr5",
+        [
+          "32gb",
+          "32 gb"
+        ]
+      ],
+      "exclude": [
+        "64gb",
+        "2x32",
+        "2 x 32",
+        "96gb",
+        "128gb",
+        "laptop",
+        "notebook",
+        "sodimm",
+        "so-dimm",
+        "so dimm",
+        "server",
+        "rdimm",
+        "registered",
+        "motherboard",
+        "cpu",
+        "combo",
+        "bundle",
+        "8/16",
+        "16/32",
+        "32/64",
+        "/64gb",
+        "/32gb",
+        "/16gb",
+        "m393",
+        "m386",
+        "lrdimm",
+        "8gb 16gb",
+        "8gb/16gb",
+        "16gb 32gb",
+        "16gb/32gb",
+        "8gb, 16gb",
+        "16gb, 32gb",
+        "32gb 64gb",
+        "32gb/64gb"
+      ],
+      "category": "Computer memory (RAM)",
+      "stores": [
+        "newegg",
+        "canadacomputers",
+        "memoryexpress",
+        "amazon"
+      ],
+      "note": "Covers desktop RAM from every brand (Corsair, G.Skill, Kingston, Crucial, TeamGroup and others), as single sticks or kits that add up to this size. Laptop (SO-DIMM) and server memory are left out."
+    },
+    {
+      "slug": "ddr4-32gb",
+      "short": "32GB DDR4 RAM",
+      "name": "32GB DDR4 desktop RAM",
+      "query": "ddr4 32gb ram",
+      "mode": "listings",
+      "match": [
+        "ddr4",
+        [
+          "32gb",
+          "32 gb"
+        ]
+      ],
+      "exclude": [
+        "64gb",
+        "2x32",
+        "2 x 32",
+        "128gb",
+        "laptop",
+        "notebook",
+        "sodimm",
+        "so-dimm",
+        "so dimm",
+        "server",
+        "rdimm",
+        "registered",
+        "motherboard",
+        "cpu",
+        "combo",
+        "bundle",
+        "8/16",
+        "16/32",
+        "32/64",
+        "/64gb",
+        "/32gb",
+        "/16gb",
+        "m393",
+        "m386",
+        "lrdimm",
+        "8gb 16gb",
+        "8gb/16gb",
+        "16gb 32gb",
+        "16gb/32gb",
+        "8gb, 16gb",
+        "16gb, 32gb",
+        "32gb 64gb",
+        "32gb/64gb"
+      ],
+      "category": "Computer memory (RAM)",
+      "stores": [
+        "newegg",
+        "canadacomputers",
+        "memoryexpress",
+        "amazon"
+      ],
+      "note": "Covers desktop RAM from every brand (Corsair, G.Skill, Kingston, Crucial, TeamGroup and others), as single sticks or kits that add up to this size. Laptop (SO-DIMM) and server memory are left out."
+    },
+    {
+      "slug": "ddr4-16gb",
+      "short": "16GB DDR4 RAM",
+      "name": "16GB DDR4 desktop RAM",
+      "query": "ddr4 16gb ram",
+      "mode": "listings",
+      "match": [
+        "ddr4",
+        [
+          "16gb",
+          "16 gb"
+        ]
+      ],
+      "exclude": [
+        "32gb",
+        "64gb",
+        "2x16",
+        "2 x 16",
+        "128gb",
+        "laptop",
+        "notebook",
+        "sodimm",
+        "so-dimm",
+        "so dimm",
+        "server",
+        "rdimm",
+        "registered",
+        "motherboard",
+        "cpu",
+        "combo",
+        "bundle",
+        "8/16",
+        "16/32",
+        "32/64",
+        "/64gb",
+        "/32gb",
+        "/16gb",
+        "m393",
+        "m386",
+        "lrdimm",
+        "8gb 16gb",
+        "8gb/16gb",
+        "16gb 32gb",
+        "16gb/32gb",
+        "8gb, 16gb",
+        "16gb, 32gb",
+        "32gb 64gb",
+        "32gb/64gb"
+      ],
+      "category": "Computer memory (RAM)",
+      "stores": [
+        "newegg",
+        "canadacomputers",
+        "memoryexpress",
+        "amazon"
+      ],
+      "note": "Covers desktop RAM from every brand (Corsair, G.Skill, Kingston, Crucial, TeamGroup and others), as single sticks or kits that add up to this size. Laptop (SO-DIMM) and server memory are left out."
     }
   ]
 }

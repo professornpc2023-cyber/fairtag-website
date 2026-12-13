@@ -5,23 +5,21 @@
   html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
   body{background:linear-gradient(135deg,#4462FF 0%,#2438E0 100%);color:#fff;display:flex;align-items:center;justify-content:center}
   .avatar img{height:100vh;width:100vh;display:block}
-  .cover{display:none;width:100%;align-items:center;justify-content:center;gap:4vw;padding:0 6vw;box-sizing:border-box}
-  .cover img{width:15vw;height:15vw;border-radius:22%;box-shadow:0 1.2vw 3vw rgba(10,20,90,.35)}
-  .cover h1{margin:0;font-size:6.4vw;letter-spacing:-.03em;line-height:1}
-  .cover p{margin:1.2vw 0 0;font-size:2.15vw;line-height:1.3;color:#DCE2FF;max-width:52vw}
-  .cover .pills{margin-top:1.6vw;display:flex;gap:.8vw;flex-wrap:wrap}
-  .cover .pills span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:.45vw 1.2vw;font-size:1.35vw;font-weight:600}
+  .cover{display:none;position:fixed;inset:0;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:26vh;text-align:center}
+  .cover h1{margin:0;font-size:4.6vw;letter-spacing:-.03em;line-height:1}
+  .cover p{margin:1vw 0 0;font-size:1.9vw;line-height:1.3;color:#DCE2FF}
+  .cover .left,.cover .right{position:absolute;top:56vh;font-size:1.45vw;font-weight:600;display:flex;flex-direction:column;gap:.7vw}
+  .cover .left{left:6vw;align-items:flex-start} .cover .right{right:6vw;align-items:flex-end}
+  .cover .left span,.cover .right span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:.45vw 1.2vw}
   body.is-cover .avatar{display:none} body.is-cover .cover{display:flex}
 </style></head>
 <body>
   <div class="avatar"><img src="icon.png" alt=""></div>
   <div class="cover">
-    <img src="icon.png" alt="">
-    <div>
-      <h1>FairTag</h1>
-      <p>Compare real prices across Canadian stores and marketplaces. The lowest total, shipping and tax included, is always on top.</p>
-      <div class="pills"><span>Tech</span><span>Home &amp; furniture</span><span>Fashion</span><span>Beauty</span><span>Cars</span><span>fairtag.ca</span></div>
-    </div>
+    <h1>Find the real lowest price in Canada</h1>
+    <p>Stores and marketplaces compared. Shipping and tax included. Lowest total always on top.</p>
+    <div class="left"><span>Tech</span><span>Home &amp; furniture</span><span>Fashion</span></div>
+    <div class="right"><span>Beauty</span><span>Cars</span><span>fairtag.ca</span></div>
   </div>
   <script>if (location.hash === '#cover') document.body.classList.add('is-cover');</script>
 </body></html>

@@ -1,5 +1,5 @@
 {
-  "apiUrl": null,
+  "apiUrl": "https://api.fairtag.ca",
   "siteUrl": "https://fairtag.ca",
   "guides": [
     {

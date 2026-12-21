@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@800&display=swap">
 <link rel="stylesheet" href="site.css">
-
+<script>window.FAIRTAG_API="https://api.fairtag.ca";</script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 (function(){var off=false;try{off=localStorage.getItem('ft-analytics')==='off';}catch(e){}
@@ -24,7 +24,13 @@ gtag('consent','default',Object.assign({analytics_storage:'denied',region:['CA-Q
 gtag('consent','default',Object.assign({analytics_storage:'granted'},ads));
 gtag('set','ads_data_redaction',true);
 gtag('js',new Date());
-var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-WJ2M3DW3';document.head.appendChild(s);})();
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-WJ2M3DW3';document.head.appendChild(s);
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'1028563483085288');fbq('init','1028563483085288');fbq('track','PageView');
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="amazon.ca"]');if(!a)return;
+try{fbq('trackCustom','AmazonClick');}catch(x){}
+if(location.pathname.indexOf('/app')!==0){try{gtag('event','amazon_search_click',{link_domain:'amazon.ca',page_type:'price_page'});}catch(x){}}},true);
+})();
 </script>
 </head>
 <body>

@@ -303,7 +303,9 @@
         "charger only",
         "cable only",
         "strap only",
-        "stand only"
+        "stand only",
+        "only headset",
+        "vr only"
       ],
       "category": "Consoles and gaming",
       "note": "Covers complete Quest 3S sets (headset and controllers). Headset-only listings and accessories are left out.",
@@ -1905,7 +1907,9 @@
         "housing",
         "lcd",
         "screen only",
-        "battery only"
+        "battery only",
+        "only headset",
+        "vr only"
       ],
       "category": "Consoles and gaming",
       "note": "Covers complete Meta Quest 3 sets (headset and controllers). The cheaper Quest 3S has its own page. Headset-only listings and accessories are left out.",
@@ -1971,49 +1975,6 @@
         "bestbuy",
         "walmart",
         "visions",
-        "amazon"
-      ]
-    },
-    {
-      "slug": "fire-tv-stick-4k",
-      "short": "Fire TV Stick 4K",
-      "name": "Amazon Fire TV Stick 4K",
-      "query": "fire tv stick 4k",
-      "mode": "listings",
-      "match": [
-        "fire tv stick",
-        "4k"
-      ],
-      "exclude": [
-        "remote",
-        "plus",
-        "max",
-        "select",
-        "lite",
-        "cover",
-        "case only",
-        "cover only",
-        "screen protector",
-        "charger only",
-        "cable only",
-        "strap only",
-        "stand only",
-        "box only",
-        "skin",
-        "sticker",
-        "palmrest",
-        "motherboard",
-        "logic board",
-        "housing",
-        "lcd",
-        "screen only",
-        "battery only"
-      ],
-      "category": "TV and streaming",
-      "note": "Covers the standard Fire TV Stick 4K. The 4K Plus, 4K Max, 4K Select and Lite, and remote-only listings are left out.",
-      "stores": [
-        "bestbuy",
-        "walmart",
         "amazon"
       ]
     },

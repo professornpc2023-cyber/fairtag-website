@@ -14,7 +14,7 @@ export const SUSPICIOUS = ['Price is far below', 'Price is less than half'];
 export const DEFECT_WORDS = [
   'broken', 'cracked', 'damage', 'not working', 'as is', 'as-is', 'faulty', 'for parts', 'parts only', 'read description',
   'blacklist', 'bad esn', 'icloud lock', 'activation lock', 'box only', 'empty box', 'dummy', 'display model', 'replacement',
-  'repair', 'issues', 'not charging', 'no power', 'locked to owner',
+  'repair', 'issue', 'not charging', 'no power', 'locked to owner',
 ];
 
 const has = (t, token) => (Array.isArray(token) ? token.some((x) => t.includes(x)) : t.includes(token));

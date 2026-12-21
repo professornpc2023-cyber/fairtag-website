@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@800&display=swap">
 <link rel="stylesheet" href="site.css">
-
+<script>window.FAIRTAG_API="https://api.fairtag.ca";</script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 (function(){var off=false;try{off=localStorage.getItem('ft-analytics')==='off';}catch(e){}
@@ -24,7 +24,13 @@ gtag('consent','default',Object.assign({analytics_storage:'denied',region:['CA-Q
 gtag('consent','default',Object.assign({analytics_storage:'granted'},ads));
 gtag('set','ads_data_redaction',true);
 gtag('js',new Date());
-var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-WJ2M3DW3';document.head.appendChild(s);})();
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-WJ2M3DW3';document.head.appendChild(s);
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'1028563483085288');fbq('init','1028563483085288');fbq('track','PageView');
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="amazon.ca"]');if(!a)return;
+try{fbq('trackCustom','AmazonClick');}catch(x){}
+if(location.pathname.indexOf('/app')!==0){try{gtag('event','amazon_search_click',{link_domain:'amazon.ca',page_type:'price_page'});}catch(x){}}},true);
+})();
 </script>
 </head>
 <body>
@@ -43,7 +49,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
 <main id="main">
 <section class="band"><div class="guide">
 <h1>What popular products cost on eBay Canada today</h1>
-<p class="muted">Lowest eBay Canada prices with shipping and estimated BC tax included, checked every morning. Updated December 20, 2026 at 9:50 p.m. PT. We cover eBay only for now, and retail stores can be cheaper for new items.</p>
+<p class="muted">Lowest eBay Canada prices with shipping and estimated BC tax included, checked every morning. Updated December 20, 2026 at 10:50 p.m. PT. We cover eBay only for now, and retail stores can be cheaper for new items.</p>
 <h2>Consoles and gaming</h2>
 <ul class="guide-list">
 <li><a href="ps5-slim-price-canada.html"><strong>PS5 Slim</strong><span class="small muted">From $1,052.74 on eBay today</span></a></li>
@@ -51,9 +57,9 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
 <li><a href="nintendo-switch-2-price-canada.html"><strong>Nintendo Switch 2</strong><span class="small muted">From $610.39 on eBay today</span></a></li>
 <li><a href="nintendo-switch-oled-price-canada.html"><strong>Nintendo Switch OLED</strong><span class="small muted">From $269.56 on eBay today</span></a></li>
 <li><a href="xbox-series-x-price-canada.html"><strong>Xbox Series X</strong><span class="small muted">From $1,159.19 on eBay today</span></a></li>
-<li><a href="xbox-series-s-price-canada.html"><strong>Xbox Series S</strong><span class="small muted">From $858.11 on eBay today</span></a></li>
+<li><a href="xbox-series-s-price-canada.html"><strong>Xbox Series S</strong><span class="small muted">From $767.74 on eBay today</span></a></li>
 <li><a href="steam-deck-oled-price-canada.html"><strong>Steam Deck OLED</strong><span class="small muted">From $1,333.83 on eBay today</span></a></li>
-<li><a href="dualsense-controller-price-canada.html"><strong>DualSense controller</strong><span class="small muted">From $89.59 on eBay today</span></a></li>
+<li><a href="dualsense-controller-price-canada.html"><strong>DualSense controller</strong><span class="small muted">From $64.96 on eBay today</span></a></li>
 <li><a href="rog-ally-price-canada.html"><strong>ROG Ally</strong><span class="small muted">See today's prices</span></a></li>
 <li><a href="meta-quest-3s-price-canada.html"><strong>Meta Quest 3S</strong><span class="small muted">From $513.50 on eBay today</span></a></li>
 </ul>

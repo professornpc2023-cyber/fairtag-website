@@ -75,16 +75,12 @@ function render({ file, title, description, body }) {
     .replaceAll('{{DESCRIPTION}}', esc(description)).replace('{{BODY}}', body);
 }
 
-// Store search links, so readers can compare new prices at retail stores. Amazon.ca carries FairTag's Amazon
-// Associates tag (joined 2026-12-14); the others are plain links. Search address formats are the ones FairTag's
-// app uses (backend/src/connectors/retailers.ts).
-const AMAZON_TAG = 'fairtag-20';
-const AFFILIATE_STORES = new Set(['amazon']);
-const rel = (id) => (AFFILIATE_STORES.has(id) ? 'sponsored nofollow noopener' : 'nofollow noopener');
+// Plain (non-affiliate) store search links, so readers can compare new prices at retail stores.
+// Search address formats are the ones FairTag's app uses (backend/src/connectors/retailers.ts).
 const STORES = {
   bestbuy: ['Best Buy', (q) => `https://www.bestbuy.ca/en-ca/search?search=${q}`],
   walmart: ['Walmart', (q) => `https://www.walmart.ca/en/search?q=${q}`],
-  amazon: ['Amazon.ca', (q) => `https://www.amazon.ca/s?k=${q}&tag=${AMAZON_TAG}`],
+  amazon: ['Amazon.ca', (q) => `https://www.amazon.ca/s?k=${q}`],
   newegg: ['Newegg', (q) => `https://www.newegg.ca/p/pl?d=${q}`],
   canadacomputers: ['Canada Computers', (q) => `https://www.canadacomputers.com/en/search?s=${q}`],
   memoryexpress: ['Memory Express', (q) => `https://www.memoryexpress.com/Search/Products?Search=${q}`],
@@ -97,7 +93,7 @@ function storeButtons(g) {
   const q = encodeURIComponent(g.storeQuery ?? g.query);
   return (g.stores ?? ['bestbuy', 'walmart', 'amazon']).filter((id) => STORES[id]).map((id) => {
     const [name, url] = STORES[id];
-    return `<a href="${esc(url(q))}" rel="${rel(id)}" target="_blank">${name} ↗</a>`;
+    return `<a href="${esc(url(q))}" rel="nofollow noopener" target="_blank">${name} ↗</a>`;
   }).join('\n');
 }
 function storeFirstBox(g) {
@@ -112,7 +108,7 @@ function storeLinks(g) {
   const q = encodeURIComponent(g.storeQuery ?? g.query);
   return (g.stores ?? ['bestbuy', 'walmart', 'amazon']).filter((id) => STORES[id]).map((id) => {
     const [name, url] = STORES[id];
-    return `<a href="${esc(url(q))}" rel="${rel(id)}" target="_blank">Search ${name} ↗</a>`;
+    return `<a href="${esc(url(q))}" rel="nofollow noopener" target="_blank">Search ${name} ↗</a>`;
   }).join(' · ');
 }
 
@@ -175,7 +171,7 @@ ${shipTax > 0 ? `<li>Compare the total, not the sticker price. Shipping and esti
 <ul class="guide-list">
 ${others.map((o) => `<li><a href="${fileFor(o)}"><strong>${esc(o.short)}</strong><span class="small muted">eBay Canada prices today</span></a></li>`).join('\n')}
 </ul>
-<p class="small muted" style="margin-top:28px">Prices come from eBay Canada sellers and change often, so always confirm the final price on the seller's page. FairTag is independent and not affiliated with the brands or sellers shown, and may earn a commission when you buy through links. As an Amazon Associate, FairTag earns from qualifying purchases. <a href="affiliate-disclosure.html">How FairTag makes money</a>.</p>
+<p class="small muted" style="margin-top:28px">Prices come from eBay Canada sellers and change often, so always confirm the final price on the seller's page. FairTag is independent and not affiliated with the brands or sellers shown, and may earn a commission when you buy through links. <a href="affiliate-disclosure.html">How FairTag makes money</a>.</p>
 </div></section>`;
 
   const lowestText = `${money(total(lowest))} (${(lowest.conditionLabel ?? lowest.condition).toLowerCase()})`;

@@ -2,9 +2,9 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
+<meta name="fo-verify" content="eb02b151-1554-4fd9-aeba-5f8172fa687b">
 <meta name="impact-site-verification" value="92e7e1ba-7c26-4a8f-9a7d-a45e74b356bc">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="fo-verify" content="eb02b151-1554-4fd9-aeba-5f8172fa687b" />
 <title>FairTag — compare prices, find the best deal</title>
 <meta name="description" content="Looking for the best deal and not sure where to look? FairTag puts every store&#39;s price for the same product side by side, with shipping and tax included.">
 <meta name="theme-color" content="#2238E0">
@@ -132,11 +132,12 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
     <form id="beta-form" novalidate>
       <label for="email">Email<input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
       <fieldset><legend>Your phone</legend>
-        <label class="radio"><input type="radio" name="platform" value="ios" checked> iPhone</label>
-        <label class="radio"><input type="radio" name="platform" value="android"> Android</label>
+        <label class="radio"><input type="radio" name="platform" value="android" checked> Android</label>
+        <label class="radio"><input type="radio" name="platform" value="ios"> iPhone (we'll tell you when it's ready)</label>
       </fieldset>
-      <label class="consent"><input type="checkbox" id="consent" required> Yes, FairTag may email me about the beta. I can unsubscribe at any time.</label>
-      <button class="btn btn-brand" type="submit">Join the beta</button>
+      <p class="muted small" style="margin:0">Android testers: use the Google account email on your phone. Google Play needs it to add you to the test.</p>
+      <label class="consent"><input type="checkbox" id="consent" required> Yes, FairTag may email me about the app test. I can unsubscribe at any time.</label>
+      <button class="btn btn-brand" type="submit">Join the closed beta</button>
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
     </form>
   </div>

@@ -168,9 +168,9 @@ table.offers a{color:var(--brand);font-weight:600;white-space:nowrap}
 .cond-inline{display:none}
 @media (max-width:600px){table.offers .cond{display:none}.cond-inline{display:inline}table.offers td.t{min-width:0}table.offers th,table.offers td{padding:10px}}
 
-/* Home page: second button on the search box, opens the same search on Amazon.ca */
-.amz{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}
+/* Home page: opens the search box's text on Amazon.ca */
 .btn-amz{background:#FFE27A;color:#0B1437}
 .btn-amz:hover{background:#FFD84D}
-.amz-note{margin:0;font-size:14px;color:#fff;max-width:300px;line-height:1.4}
-@media(max-width:600px){.hero-search .btn,.btn-amz{width:100%}.amz-note{max-width:none}}
+.hero .ctas:has(.btn-amz){margin-top:14px}
+.amz-note{margin:12px 0 0;font-size:14px;color:#fff;line-height:1.4}
+@media(max-width:600px){.hero-search .btn{width:100%}.hero .ctas .btn-amz{order:-1;width:100%}.hero .ctas:has(.btn-amz){margin-top:10px}}

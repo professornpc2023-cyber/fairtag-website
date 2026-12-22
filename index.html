@@ -29,7 +29,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
 fbq('set','autoConfig',false,'1028563483085288');fbq('init','1028563483085288');fbq('track','PageView');
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="amazon.ca"]');if(!a)return;
 try{fbq('trackCustom','AmazonClick');}catch(x){}
-if(location.pathname.indexOf('/app')!==0){try{gtag('event','amazon_search_click',{link_domain:'amazon.ca',page_type:'price_page'});}catch(x){}}},true);
+if(location.pathname.indexOf('/app')!==0){try{gtag('event','amazon_search_click',{link_domain:'amazon.ca',page_type:location.pathname==='/'||location.pathname==='/index.html'?'home':'price_page'});}catch(x){}}},true);
 })();
 </script>
 </head>
@@ -57,6 +57,10 @@ if(location.pathname.indexOf('/app')!==0){try{gtag('event','amazon_search_click'
         <input id="hero-q" name="q" type="search" placeholder="Try “PS5 Slim” or “iPhone 15 128GB”" required minlength="2" maxlength="120" autocomplete="off" enterkeyhint="search">
         <button class="btn btn-light" type="submit">Compare prices</button>
       </form>
+      <div class="amz">
+        <a class="btn btn-amz" id="hero-amz" href="#hero-q" target="_self" rel="noopener noreferrer sponsored">Search Amazon.ca</a>
+        <p class="amz-note" id="amz-note" role="status" aria-live="polite">Uses the same search box and opens Amazon.ca. FairTag may earn a commission.</p>
+      </div>
       <div class="ctas">
         <a class="btn btn-ghost" href="/app/">Open FairTag</a>
         <a class="btn btn-ghost" href="#how">See how it works</a>
@@ -148,6 +152,24 @@ if(location.pathname.indexOf('/app')!==0){try{gtag('event','amazon_search_click'
     </form>
   </div>
 </section>
+
+<script>{
+  // "Search Amazon.ca" sends whatever is in the search box to Amazon.ca. With an empty box it just points back to the box.
+  const q = document.getElementById('hero-q'), a = document.getElementById('hero-amz'), note = document.getElementById('amz-note');
+  const text = note.textContent;
+  const sync = () => {
+    const v = q.value.trim();
+    if (v.length > 1) { a.href = 'https://www.amazon.ca/s?k=' + encodeURIComponent(v) + '&tag=fairtag-20'; a.target = '_blank'; note.textContent = text; }
+    else { a.href = '#hero-q'; a.target = '_self'; }
+  };
+  q.addEventListener('input', sync);
+  window.addEventListener('pageshow', sync);
+  a.addEventListener('click', (e) => {
+    if (q.value.trim().length > 1) return;
+    e.preventDefault(); note.textContent = 'Type a product in the box above first, then tap Search Amazon.ca.'; q.focus();
+  });
+  sync();
+}</script>
 
 <script>{
   const words = ['iPhones', 'laptops', 'TVs', 'a used car', 'a winter parka', 'a gold necklace', 'a new watch', 'a new fridge'];

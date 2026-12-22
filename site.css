@@ -167,3 +167,10 @@ table.offers a{color:var(--brand);font-weight:600;white-space:nowrap}
 .guide ul.tips{padding-left:22px}.guide ul.tips li{margin-top:8px}
 .cond-inline{display:none}
 @media (max-width:600px){table.offers .cond{display:none}.cond-inline{display:inline}table.offers td.t{min-width:0}table.offers th,table.offers td{padding:10px}}
+
+/* Home page: second button on the search box, opens the same search on Amazon.ca */
+.amz{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}
+.btn-amz{background:#FFE27A;color:#0B1437}
+.btn-amz:hover{background:#FFD84D}
+.amz-note{margin:0;font-size:14px;color:#fff;max-width:300px;line-height:1.4}
+@media(max-width:600px){.hero-search .btn,.btn-amz{width:100%}.amz-note{max-width:none}}

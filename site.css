@@ -180,3 +180,6 @@ table.offers a{color:var(--brand);font-weight:600;white-space:nowrap}
 .amazon-card strong,.amazon-card span{display:block}
 .official{margin:14px 0}
 @media(max-width:600px){.amazon-card .btn{width:100%}}
+
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;z-index:9;background:#fff;color:#0B1437;padding:8px 12px;border-radius:8px}

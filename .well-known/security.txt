@@ -1,0 +1,4 @@
+Contact: mailto:hello@fairtag.ca
+Expires: 2027-12-18T00:00:00.000Z
+Preferred-Languages: en, ar
+Canonical: https://fairtag.ca/.well-known/security.txt

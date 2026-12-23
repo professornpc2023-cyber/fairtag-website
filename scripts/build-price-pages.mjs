@@ -72,7 +72,7 @@ function saveHistory(slug, a) {
 
 function render({ file, title, description, body }) {
   return template.replaceAll('{{FILE}}', file).replaceAll('{{TITLE}}', esc(title))
-    .replaceAll('{{DESCRIPTION}}', esc(description)).replace('{{BODY}}', body);
+    .replaceAll('{{DESCRIPTION}}', esc(description)).replace('{{BODY}}', () => body);
 }
 
 // Store search links, so readers can compare new prices at retail stores. Amazon.ca carries FairTag's Amazon

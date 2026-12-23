@@ -240,15 +240,15 @@ ${past.slice().reverse().slice(0, 14).map((r) => `<tr><td style="white-space:now
   const body = `<section class="band"><div class="guide">
 ${crumbs(g)}
 <h1>${esc(g.name)} price in Canada today</h1>
-<p class="muted">Lowest eBay Canada totals with shipping and tax, plus quick links to check stores. Updated daily · last checked ${esc(when(a.checked))}</p>
+<p class="muted">Lowest eBay Canada totals with shipping and tax, plus store links. Last checked ${esc(when(a.checked))}</p>
 ${officialPrice(g)}
 ${dealBox(g)}
+${amazonCard(g)}
 <div class="pricebox">
   <div class="best"><span class="label">Lowest on eBay Canada today</span><strong>${money(total(lowest))}</strong><span class="small muted">${esc(lowest.conditionLabel ?? lowest.condition)} · ${esc(lowest.source?.name ?? '')}</span></div>
   <div><span class="label">New on eBay from</span><strong>${a.newMin ? money(a.newMin) : '—'}</strong>${a.newMin ? '' : '<span class="small muted">No new listings today</span>'}</div>
   <div><span class="label">Used or refurbished on eBay from</span><strong>${a.usedMin ? money(a.usedMin) : '—'}</strong>${a.usedMin ? '' : '<span class="small muted">No used listings today</span>'}</div>
 </div>
-${amazonCard(g)}
 ${storeFirst(g) ? storeFirstBox(g) : ''}
 <p class="small muted">Totals include shipping and estimated BC sales tax. Based on ${a.offers.length} current listings from ${a.sellers} sellers on eBay Canada. Listings priced far below similar ones, listings for parts, and listings with unknown shipping are left out.</p>
 ${g.note ? `<p class="small muted">${esc(g.note)}</p>` : ''}

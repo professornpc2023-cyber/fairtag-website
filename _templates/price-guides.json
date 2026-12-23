@@ -82,7 +82,8 @@
         "cartridge",
         "standee",
         "promotional",
-        "poster"
+        "poster",
+        "japan"
       ],
       "category": "Consoles and gaming",
       "mode": "listings",
@@ -97,7 +98,8 @@
         "note": "Nintendo raised it from $629.99 on September 1, 2026.",
         "checked": "December 22, 2026",
         "url": "https://mobilesyrup.com/2026/05/08/nintendo-switch-2-price-increase-canada/"
-      }
+      },
+      "note": "Consoles sold for Japan are left out, because many of them only work in Japanese."
     },
     {
       "slug": "nintendo-switch-oled",

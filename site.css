@@ -183,3 +183,9 @@ table.offers a{color:var(--brand);font-weight:600;white-space:nowrap}
 
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:8px;top:8px;z-index:9;background:#fff;color:#0B1437;padding:8px 12px;border-radius:8px}
+
+/* Price guides: a maker's time-limited offer, and the questions people ask */
+.deal{margin:16px 0;padding:14px 18px;border:2px solid var(--accent);border-radius:14px;background:var(--accent-soft)}
+.deal p{margin:4px 0 0}
+.guide h3{font-size:18px;margin:20px 0 0}.guide h3+p{margin-top:6px}
+.guide .more,.band>.wrap>p>.more{color:var(--brand);font-weight:600;text-decoration:none}.more:hover{text-decoration:underline}

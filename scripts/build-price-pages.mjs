@@ -14,7 +14,8 @@ import { selectOffers } from './guide-select.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const conf = JSON.parse(readFileSync(join(root, '_templates', 'price-guides.json'), 'utf8'));
-const { siteUrl, guides } = conf;
+const { siteUrl, guides, hubs = [] } = conf;
+const base = (siteUrl || 'https://fairtag.ca').replace(/\/$/, '');
 const apiUrl = (process.env.FAIRTAG_API_URL || conf.apiUrl || 'https://api.fairtag.ca').replace(/\/$/, '');
 const outLink = (o) => new URL(o.outUrl, `${apiUrl}/`).href;
 const template = readFileSync(join(root, '_templates', 'price-page.html'), 'utf8').replace('<meta name="robots" content="noindex">\n', '');
@@ -23,6 +24,7 @@ mkdirSync(historyDir, { recursive: true });
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const money = (minor) => new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' }).format(minor / 100);
+const short = (minor) => money(minor).replace(/\.00$/, ''); // whole dollars in page titles
 const when = (iso) => new Intl.DateTimeFormat('en-CA', { dateStyle: 'long', timeStyle: 'short', timeZone: 'America/Vancouver' }).format(new Date(iso)) + ' PT';
 const day = (iso) => new Intl.DateTimeFormat('en-CA', { month: 'short', day: 'numeric', timeZone: 'America/Vancouver' }).format(new Date(iso));
 const today = new Date().toISOString().slice(0, 10);
@@ -119,10 +121,60 @@ function amazonCard(g) {
 <a class="btn btn-amz" href="${esc(url)}" rel="${rel('amazon')}" target="_blank">See it on Amazon.ca ↗</a></div>`;
 }
 
-/** The maker's own Canadian price, checked by hand, with the date and source. */
+// Sales tax by province (GST/HST/PST/QST), from the Canada Revenue Agency's rate table, checked December 23, 2026.
+const TAX = [
+  ['Alberta, Yukon, NWT, Nunavut', 5], ['British Columbia', 12], ['Manitoba', 12], ['New Brunswick', 15], ['Newfoundland and Labrador', 15],
+  ['Nova Scotia', 14], ['Ontario', 13], ['Prince Edward Island', 15], ['Quebec', 14.975], ['Saskatchewan', 11],
+];
+const withTax = (minor, province) => Math.round(minor * (1 + TAX.find(([p]) => p === province)[1] / 100));
+const officialMin = (g) => (g.official ? Math.min(...g.official.options.map(([, m]) => m)) : null);
+const todayInVancouver = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Vancouver' }).format(new Date());
+
+/** The official Canadian price, checked by hand, with the date and source. */
 function officialPrice(g) {
   if (!g.official) return '';
-  return `<p class="official"><strong>Official price in Canada: ${esc(g.official.price)}</strong> before tax. <span class="small muted">${esc(g.official.note)} Checked ${esc(g.official.checked)}, <a href="${esc(g.official.url)}" rel="noopener" target="_blank">source</a>.</span></p>`;
+  const { options, note, checked, url, source } = g.official;
+  const prices = options.length === 1 ? money(options[0][1]) : options.map(([n, m]) => `${money(m)} (${n})`).join(' or ');
+  const detail = options.length === 1 && options[0][0] !== g.short ? ` <span class="small muted">(${esc(options[0][0])})</span>` : '';
+  return `<p class="official"><strong>Official price in Canada: ${esc(prices)}</strong>${detail} before tax. <span class="small muted">${note ? `${esc(note)} ` : ''}Checked ${esc(checked)}, <a href="${esc(url)}" rel="noopener" target="_blank">${esc(source)}</a>.</span></p>`;
+}
+
+/** A time-limited offer from the maker, checked by hand. It disappears by itself after its last day. */
+function dealBox(g) {
+  if (!g.deal || g.deal.until < todayInVancouver) return '';
+  return `<div class="deal"><strong>Current offer</strong><p>${esc(g.deal.text)} <a href="${esc(g.deal.url)}" rel="noopener" target="_blank">See ${esc(g.deal.source)} ↗</a></p></div>`;
+}
+
+/** What the official price comes to with tax in each province: people search for exactly this. */
+function taxTable(g) {
+  if (!g.official) return '';
+  const { options } = g.official;
+  const heads = options.length === 1 ? '<th>Price with tax</th>' : options.map(([n]) => `<th>${esc(n)}</th>`).join('');
+  return `<h2>${esc(g.short)} price with tax, by province</h2>
+<div class="table-scroll"><table class="offers"><thead><tr><th>Province</th><th${options.length > 1 ? ' class="cond"' : ''}>Tax</th>${heads}</tr></thead><tbody>
+${TAX.map(([p, r]) => `<tr><td>${p}</td><td${options.length > 1 ? ' class="cond"' : ''}>${r}%</td>${options.map(([, m]) => `<td class="num">${money(Math.round(m * (1 + r / 100)))}</td>`).join('')}</tr>`).join('\n')}
+</tbody></table></div>
+<p class="small muted">Worked out from the official price. Some provinces also add a small recycling fee on electronics.</p>`;
+}
+
+/** Structured data for search engines. Every figure in it is also shown on the page. */
+const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+const breadcrumbs = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, file], n) => ({ '@type': 'ListItem', position: n + 1, name, item: `${base}/${file}` })) });
+const hubFor = (g) => hubs.find((h) => h.category === g.category);
+const hubFile = (h) => `${h.slug}.html`;
+function crumbs(g) {
+  const h = hubFor(g);
+  return `<nav class="crumbs small" aria-label="Breadcrumb"><a href="prices.html">Price guides</a> › ${h ? `<a href="${hubFile(h)}">${esc(h.short)}</a> › ` : ''}${esc(g.short)}</nav>`;
+}
+const crumbData = (g) => { const h = hubFor(g); return breadcrumbs([['Price guides', 'prices.html'], ...(h ? [[h.short, hubFile(h)]] : []), [g.short, fileFor(g)]]); };
+
+/** Title and description for guides with an official price, which is the first thing people want to know. */
+function officialMeta(g) {
+  const min = officialMin(g), from = g.official.options.length > 1 ? 'from ' : '';
+  return {
+    title: `${g.short} price in Canada: ${from}${short(min)} + best price today`,
+    description: `The ${g.short} costs ${from}${money(min)} in Canada before tax: ${money(withTax(min, 'British Columbia'))} in BC, ${money(withTax(min, 'Ontario'))} in Ontario, ${money(withTax(min, 'Quebec'))} in Quebec. See today's cheapest new and used listings.`,
+  };
 }
 
 function storeLinks(g) {
@@ -133,10 +185,39 @@ function storeLinks(g) {
   }).join(' · ');
 }
 
-/** Up to eight other guides, same category first, for the links at the bottom of a page. */
+/** Up to eight other guides: the next ones in the same category, so every page gets links from its neighbours. */
 function relatedGuides(g) {
-  const rest = guides.filter((x) => x.slug !== g.slug);
-  return [...rest.filter((x) => x.category === g.category), ...rest.filter((x) => x.category !== g.category)].slice(0, 8);
+  const same = guides.filter((x) => x.category === g.category), at = same.indexOf(g);
+  const rest = guides.filter((x) => x.category !== g.category), from = guides.indexOf(g) % rest.length;
+  return [...same.slice(at + 1), ...same.slice(0, at), ...rest.slice(from), ...rest.slice(0, from)].slice(0, 8);
+}
+
+/** Plain answers to the questions people type into Google, worked out from today's figures. */
+function answers(g, a, history) {
+  const out = [];
+  const sum = (m) => money(m);
+  if (g.official) {
+    const list = g.official.options, one = list.length === 1;
+    out.push([`How much is the ${g.short} in Canada?`, one
+      ? `The official price is ${sum(list[0][1])} before tax. That comes to ${sum(withTax(list[0][1], 'British Columbia'))} in BC, ${sum(withTax(list[0][1], 'Ontario'))} in Ontario, ${sum(withTax(list[0][1], 'Quebec'))} in Quebec and ${sum(Math.round(list[0][1] * 1.05))} in Alberta.`
+      : `The official price is ${list.map(([n, m]) => `${sum(m)} (${n})`).join(' or ')}, before tax. With tax, the cheapest version comes to ${sum(withTax(officialMin(g), 'British Columbia'))} in BC and ${sum(withTax(officialMin(g), 'Ontario'))} in Ontario.`]);
+  } else {
+    const parts = [a.newMin && `new from ${sum(a.newMin)}`, a.usedMin && `used or refurbished from ${sum(a.usedMin)}`].filter(Boolean);
+    out.push([`How much is ${article(g.short)} ${g.short} in Canada?`, `On eBay Canada today it is ${parts.join(' and ')}, with shipping and estimated BC tax included. Stores can be cheaper for a new one.`]);
+  }
+  if (g.official && a.newMin) {
+    const store = withTax(officialMin(g), 'British Columbia'), diff = a.newMin - store;
+    out.push([`Is it cheaper on eBay or at a store?`, diff > 0
+      ? `For a new one, a store selling at the official price is cheaper today, if you can find it in stock. The lowest new listing on eBay Canada is ${sum(a.newMin)} with shipping and tax, about ${sum(diff)} more than the official price${g.official.options.length > 1 ? ' of the cheapest version' : ''} with BC tax${a.usedMin && a.usedMin < store ? `. A used one starts at ${sum(a.usedMin)}` : ''}.`
+      : `Today the lowest new listing on eBay Canada is ${sum(a.newMin)} with shipping and tax, about ${sum(-diff)} less than the official price${g.official.options.length > 1 ? ' of the cheapest version' : ''} with BC tax. Check the seller's rating and the warranty before you buy.`]);
+  }
+  const lowest = (k) => history.filter((r) => r[k]).sort((x, y) => x[k] - y[k])[0];
+  const lowNew = lowest('newMin'), lowUsed = lowest('usedMin');
+  if (history.length >= 7 && (lowNew || lowUsed)) {
+    const bit = (label, r, k, now) => r && `${label} ${sum(r[k])} (${now && now <= r[k] ? 'today' : day(r.date + 'T19:00:00Z')})`;
+    out.push([`What is the lowest price we've seen for the ${g.short}?`, `Since we started checking on ${day(history[0].date + 'T19:00:00Z')}, the lowest eBay Canada totals were ${[bit('new at', lowNew, 'newMin', a.newMin), bit('used or refurbished at', lowUsed, 'usedMin', a.usedMin)].filter(Boolean).join(' and ')}.`]);
+  }
+  return `<h2>${esc(g.short)} price questions</h2>\n${out.map(([q, t]) => `<h3>${esc(q)}</h3>\n<p>${esc(t)}</p>`).join('\n')}`;
 }
 
 function guidePage(g, a, history, others) {
@@ -152,15 +233,16 @@ function guidePage(g, a, history, others) {
   const past = history.slice(-31);
   const historyHtml = past.length >= 2
     ? `<div class="table-scroll"><table class="offers"><thead><tr><th>Date</th><th>Lowest new</th><th>Lowest used or refurbished</th></tr></thead><tbody>
-${past.slice().reverse().slice(0, 14).map((r) => `<tr><td>${esc(day(r.date + 'T19:00:00Z'))}</td><td class="num">${r.newMin ? money(r.newMin) : '—'}</td><td class="num">${r.usedMin ? money(r.usedMin) : '—'}</td></tr>`).join('\n')}
+${past.slice().reverse().slice(0, 14).map((r) => `<tr><td style="white-space:nowrap">${esc(day(r.date + 'T19:00:00Z'))}</td><td class="num">${r.newMin ? money(r.newMin) : '—'}</td><td class="num">${r.usedMin ? money(r.usedMin) : '—'}</td></tr>`).join('\n')}
 </tbody></table></div>`
     : `<p class="muted">We started tracking this price on ${esc(day(past[0].date + 'T19:00:00Z'))}. A day-by-day history will appear here as it builds.</p>`;
 
   const body = `<section class="band"><div class="guide">
-<nav class="crumbs small" aria-label="Breadcrumb"><a href="prices.html">Price guides</a> › ${esc(g.short)}</nav>
+${crumbs(g)}
 <h1>${esc(g.name)} price in Canada today</h1>
 <p class="muted">Lowest eBay Canada totals with shipping and tax, plus quick links to check stores. Updated daily · last checked ${esc(when(a.checked))}</p>
 ${officialPrice(g)}
+${dealBox(g)}
 <div class="pricebox">
   <div class="best"><span class="label">Lowest on eBay Canada today</span><strong>${money(total(lowest))}</strong><span class="small muted">${esc(lowest.conditionLabel ?? lowest.condition)} · ${esc(lowest.source?.name ?? '')}</span></div>
   <div><span class="label">New on eBay from</span><strong>${a.newMin ? money(a.newMin) : '—'}</strong>${a.newMin ? '' : '<span class="small muted">No new listings today</span>'}</div>
@@ -178,11 +260,16 @@ ${rows}
 </tbody></table></div>
 <p style="margin-top:14px"><a class="btn btn-brand" href="${appLink(g.query)}">Compare every ${esc(g.short)} price live</a></p>
 
+${answers(g, a, history)}
+
+${taxTable(g)}
+
 <h2>${esc(g.short)} price history</h2>
 ${historyHtml}
 
 <h2>Tips for buying ${article(g.short)} ${esc(g.short)} in Canada</h2>
 <ul class="tips">
+${(g.tips ?? []).map((t) => `<li>${esc(t)}</li>`).join('\n')}
 ${saving !== null && saving > 0 ? `<li>Buying used or refurbished saves about ${saving}% right now: ${money(a.usedMin)} versus ${money(a.newMin)} for the cheapest new one on eBay.</li>` : ''}
 ${shipTax > 0 ? `<li>Compare the total, not the sticker price. Shipping and estimated tax add ${money(shipTax)} to today's cheapest listing.</li>` : ''}
 <li>Check the seller's rating and return policy before you buy, especially for open-box and used units.</li>
@@ -197,27 +284,36 @@ ${others.map((o) => `<li><a href="${fileFor(o)}"><strong>${esc(o.short)}</strong
 </div></section>`;
 
   const lowestText = `${money(total(lowest))} (${(lowest.conditionLabel ?? lowest.condition).toLowerCase()})`;
+  const data = jsonLd(crumbData(g)) + jsonLd({
+    '@context': 'https://schema.org', '@type': 'Product', name: g.name, category: g.category, url: `${base}/${fileFor(g)}`,
+    offers: { '@type': 'AggregateOffer', priceCurrency: 'CAD', lowPrice: (total(lowest) / 100).toFixed(2), offerCount: a.offers.length },
+  });
   return render({
     file: fileFor(g),
-    title: `${g.short} price in Canada today: from ${money(total(lowest))} | FairTag`,
+    title: `${g.short} price in Canada: best price today from ${short(total(lowest))}`,
     description: `Lowest ${g.short} price on eBay Canada today: ${lowestText}, with shipping and estimated tax included. ${a.newMin ? `New from ${money(a.newMin)}. ` : ''}${a.usedMin ? `Used from ${money(a.usedMin)}. ` : ''}Compare ${a.offers.length} listings and check store prices, updated daily.`,
-    body,
+    ...(g.official ? officialMeta(g) : {}),
+    body: body + data,
   });
 }
 
 function thinPage(g, others) {
   const body = `<section class="band"><div class="guide">
-<nav class="crumbs small" aria-label="Breadcrumb"><a href="prices.html">Price guides</a> › ${esc(g.short)}</nav>
+${crumbs(g)}
 <h1>${esc(g.name)} price in Canada</h1>
 <p class="muted">There aren't enough reliable listings to show a lowest price today. Check again tomorrow, or search live for the latest offers.</p>
+${officialPrice(g)}
+${dealBox(g)}
 <p style="margin-top:18px"><a class="btn btn-brand" href="${appLink(g.query)}">Search ${esc(g.short)} prices live</a></p>
 ${amazonCard(g)}
 <div class="store-note"><p>You can also check new prices at retail stores:</p>
 <p class="store-links">${storeLinks(g)}</p></div>
+${taxTable(g)}
+${g.tips ? `<h2>Tips for buying ${article(g.short)} ${esc(g.short)} in Canada</h2>\n<ul class="tips">${g.tips.map((t) => `<li>${esc(t)}</li>`).join('\n')}</ul>` : ''}
 <h2>Other price guides</h2>
 <ul class="guide-list">${others.map((o) => `<li><a href="${fileFor(o)}"><strong>${esc(o.short)}</strong><span class="small muted">eBay Canada prices today</span></a></li>`).join('\n')}</ul>
 </div></section>`;
-  return render({ file: fileFor(g), title: `${g.short} price in Canada | FairTag`, description: `Compare ${g.short} prices on eBay Canada with shipping and estimated tax included. Updated daily.`, body });
+  return render({ file: fileFor(g), title: `${g.short} price in Canada | FairTag`, description: `Compare ${g.short} prices on eBay Canada with shipping and estimated tax included. Updated daily.`, ...(g.official ? officialMeta(g) : {}), body: body + jsonLd(crumbData(g)) });
 }
 
 /** True when there are no good prices from the last 3 days, so the page would show old prices as current. */
@@ -244,9 +340,9 @@ for (const g of guides) {
       summary.push({ g, lowest: null });
       console.log(`${g.slug}: not enough reliable listings today`);
     } else {
-      const history = saveHistory(g.slug, a);
+      const history = saveHistory(g.slug, a).filter((r) => !g.historyFrom || r.date >= g.historyFrom);
       writeFileSync(join(root, fileFor(g)), guidePage(g, a, history, others));
-      summary.push({ g, lowest: total(a.offers[0]), count: a.offers.length });
+      summary.push({ g, lowest: total(a.offers[0]), newMin: a.newMin, usedMin: a.usedMin, count: a.offers.length });
       ok++;
       console.log(`${g.slug}: ${a.offers.length} listings, lowest ${money(total(a.offers[0]))}`);
     }
@@ -262,15 +358,16 @@ if (ok === 0) { console.error('No price guide could be updated today.'); process
 // Index page, with one section per category in the order the guides are listed.
 function sections(items) {
   const cats = [...new Set(items.map(({ g }) => g.category ?? 'Popular products'))];
+  const more = (c) => { const h = hubs.find((x) => x.category === c); return h ? `\n<p><a class="more" href="${hubFile(h)}">Compare all ${esc(h.short === 'RAM' ? 'RAM' : h.short.toLowerCase())} in one table →</a></p>` : ''; };
   return cats.map((c) => `<h2>${esc(c)}</h2>
 <ul class="guide-list">
 ${items.filter(({ g }) => (g.category ?? 'Popular products') === c).map(({ g, lowest }) => `<li><a href="${fileFor(g)}"><strong>${esc(g.short)}</strong><span class="small muted">${lowest ? `From ${money(lowest)} on eBay today` : 'See today\'s prices'}</span></a></li>`).join('\n')}
-</ul>`).join('\n');
+</ul>${more(c)}`).join('\n');
 }
 const updated = when(new Date().toISOString());
 writeFileSync(join(root, 'prices.html'), render({
   file: 'prices.html',
-  title: 'Price guides: what popular products cost on eBay Canada today | FairTag',
+  title: 'Price guides Canada: what popular products cost today | FairTag',
   description: 'Daily eBay Canada price guides for popular consoles, phones, headphones, graphics cards and RAM, with shipping and estimated tax included.',
   body: `<section class="band"><div class="guide">
 <h1>What popular products cost on eBay Canada today</h1>
@@ -280,11 +377,38 @@ ${sections(summary)}
 </div></section>`,
 }));
 
+// One comparison page per category ("graphics card prices in Canada"), with every guide in that category in one table.
+for (const h of hubs) {
+  const items = summary.filter(({ g }) => g.category === h.category);
+  const officials = items.some(({ g }) => g.official);
+  const cell = (m) => `<td class="num">${m ? money(m) : '—'}</td>`;
+  const rows = items.map(({ g, newMin, usedMin }) => `<tr><td class="t"><a href="${fileFor(g)}">${esc(g.short)}</a></td>${officials ? `<td class="num">${g.official ? `${g.official.options.length > 1 ? 'From ' : ''}${money(officialMin(g))}` : '—'}</td>` : ''}${cell(newMin)}${cell(usedMin)}</tr>`).join('\n');
+  writeFileSync(join(root, hubFile(h)), render({
+    file: hubFile(h), title: h.title, description: h.description,
+    body: `<section class="band"><div class="guide">
+<nav class="crumbs small" aria-label="Breadcrumb"><a href="prices.html">Price guides</a> › ${esc(h.short)}</nav>
+<h1>${esc(h.h1)}</h1>
+<p>${esc(h.intro)}</p>
+<p class="muted small">Updated ${esc(updated)}.</p>
+<div class="table-scroll" style="margin-top:20px"><table class="offers"><thead><tr><th>Product</th>${officials ? '<th>Official price, before tax</th>' : ''}<th>New on eBay from</th><th>Used on eBay from</th></tr></thead><tbody>
+${rows}
+</tbody></table></div>
+<p class="small muted">eBay Canada prices include shipping and estimated BC sales tax${officials ? '; official prices are before tax' : ''}. A dash means ${officials ? "we haven't checked an official price, or " : ''}there were not enough reliable listings today. Tap a product for its listings, price history and buying tips.</p>
+<p style="margin-top:18px"><a class="btn btn-brand" href="app/">Search any other product</a></p>
+<h2>More price guides</h2>
+<ul class="guide-list">
+${hubs.filter((x) => x !== h).map((x) => `<li><a href="${hubFile(x)}"><strong>${esc(x.short)}</strong><span class="small muted">${esc(x.h1)}</span></a></li>`).join('\n')}
+<li><a href="prices.html"><strong>All price guides</strong><span class="small muted">Headphones, watches and more</span></a></li>
+</ul>
+<p class="small muted" style="margin-top:28px">FairTag is independent and may earn a commission when you buy through links. It never changes the order of prices. <a href="affiliate-disclosure.html">How FairTag makes money</a>.</p>
+</div></section>${jsonLd(breadcrumbs([['Price guides', 'prices.html'], [h.short, hubFile(h)]]))}`,
+  }));
+}
+
 // Sitemap: today's date for the pages that were refreshed.
 const sitemapFile = join(root, 'sitemap.xml');
 if (existsSync(sitemapFile) && siteUrl) {
-  const base = siteUrl.replace(/\/$/, '');
-  const fresh = new Set(['prices.html', ...summary.filter((s) => s.lowest).map((s) => fileFor(s.g))]);
+  const fresh = new Set(['prices.html', ...hubs.map(hubFile), ...summary.filter((s) => s.lowest).map((s) => fileFor(s.g))]);
   const xml = readFileSync(sitemapFile, 'utf8').replace(/<url><loc>([^<]+)<\/loc><lastmod>[^<]+<\/lastmod><\/url>/g, (m, loc) =>
     fresh.has(loc.replace(`${base}/`, '')) ? `<url><loc>${loc}</loc><lastmod>${today}</lastmod></url>` : m);
   writeFileSync(sitemapFile, xml);

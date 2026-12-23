@@ -31,6 +31,25 @@
         "walmart",
         "visions",
         "amazon"
+      ],
+      "official": {
+        "options": [
+          [
+            "with disc drive",
+            81999
+          ],
+          [
+            "Digital Edition",
+            74999
+          ]
+        ],
+        "note": "Sony raised both on April 2, 2026.",
+        "checked": "December 23, 2026",
+        "source": "MobileSyrup",
+        "url": "https://mobilesyrup.com/2026/03/27/sony-ps5-ps5-pro-ps-portal-canada-price-increase/"
+      },
+      "tips": [
+        "The Digital Edition can't play discs, but you can add Sony's detachable disc drive later. Add that cost before you call it the cheaper one."
       ]
     },
     {
@@ -60,6 +79,22 @@
         "walmart",
         "visions",
         "amazon"
+      ],
+      "official": {
+        "options": [
+          [
+            "PS5 Pro",
+            109999
+          ]
+        ],
+        "note": "Sony raised it on April 2, 2026.",
+        "checked": "December 23, 2026",
+        "source": "iPhone in Canada",
+        "url": "https://www.iphoneincanada.ca/2026/03/27/sony-to-hike-ps5-and-ps5-pro-prices-now-topping-1099-in-canada/"
+      },
+      "tips": [
+        "The PS5 Pro comes without a disc drive. If you own games on disc, add the price of Sony's detachable drive.",
+        "It has 2TB of storage, so check that a used listing is the Pro and not a Slim with a similar photo."
       ]
     },
     {
@@ -94,12 +129,30 @@
         "amazon"
       ],
       "official": {
-        "price": "$679.99",
+        "options": [
+          [
+            "Nintendo Switch 2",
+            67999
+          ]
+        ],
         "note": "Nintendo raised it from $629.99 on September 1, 2026.",
-        "checked": "December 22, 2026",
+        "checked": "December 23, 2026",
+        "source": "MobileSyrup",
         "url": "https://mobilesyrup.com/2026/05/08/nintendo-switch-2-price-increase-canada/"
       },
-      "note": "Consoles sold for Japan are left out, because many of them only work in Japanese."
+      "note": "Consoles sold for Japan are left out, because many of them only work in Japanese.",
+      "deal": {
+        "until": "2026-12-30",
+        "url": "https://www.nintendo.com/en-ca/retail-offers/",
+        "source": "Nintendo's offer page",
+        "text": "Until December 30, the Nintendo Switch 2 + Nintendo Switch Sports Resort bundle is $679.99 before tax, down $45. That is the same price as the console alone, with the game and 3 months of Nintendo Switch Online included, while supplies last."
+      },
+      "historyFrom": "2026-12-23",
+      "tips": [
+        "It has 256GB of storage and only takes microSD Express cards. Older microSD cards won't store Switch 2 games.",
+        "Most original Switch games work on it, so you can keep your library.",
+        "A bundle often costs only a little more than the console. Compare it with the console plus the game bought separately."
+      ]
     },
     {
       "slug": "nintendo-switch-oled",
@@ -125,6 +178,10 @@
         "walmart",
         "visions",
         "amazon"
+      ],
+      "tips": [
+        "The Switch OLED can't play games made only for Switch 2. If you want new Nintendo releases, compare it with the Switch 2 first.",
+        "Ask about stick drift when buying used, and test both Joy-Con in the console's settings."
       ]
     },
     {
@@ -157,6 +214,21 @@
         "walmart",
         "visions",
         "amazon"
+      ],
+      "official": {
+        "options": [
+          [
+            "Digital Edition, 1TB",
+            94999
+          ]
+        ],
+        "note": "Microsoft listed the model with a disc drive at $999.99 in October. Both have been going in and out of stock there.",
+        "checked": "December 23, 2026",
+        "source": "Microsoft Store Canada",
+        "url": "https://www.microsoft.com/en-ca/store/collections/xboxconsoles"
+      },
+      "tips": [
+        "There are two versions: one with a disc drive and an all-digital one. Only the first plays discs, so check which one a listing is for."
       ]
     },
     {
@@ -189,6 +261,22 @@
         "walmart",
         "visions",
         "amazon"
+      ],
+      "official": {
+        "options": [
+          [
+            "512GB",
+            64999
+          ]
+        ],
+        "note": "The 1TB model was listed at $749.99 in October.",
+        "checked": "December 23, 2026",
+        "source": "Microsoft Store Canada",
+        "url": "https://www.microsoft.com/en-ca/store/collections/xboxconsoles"
+      },
+      "tips": [
+        "The Series S has no disc drive, so every game has to be a download.",
+        "It comes in 512GB and 1TB. Modern games are large, so the storage size matters when you compare prices."
       ]
     },
     {
@@ -213,6 +301,26 @@
         "walmart",
         "visions",
         "amazon"
+      ],
+      "official": {
+        "options": [
+          [
+            "512GB",
+            112900
+          ],
+          [
+            "1TB",
+            134900
+          ]
+        ],
+        "note": "Valve raised both on May 27, 2026.",
+        "checked": "December 23, 2026",
+        "source": "Steam",
+        "url": "https://store.steampowered.com/hardware/steamdeck"
+      },
+      "tips": [
+        "The 1TB model also has anti-glare etched glass. The 512GB model does not.",
+        "Listings that say LCD are the older, cheaper model with a dimmer screen and a smaller battery."
       ]
     },
     {
@@ -254,6 +362,10 @@
         "walmart",
         "visions",
         "amazon"
+      ],
+      "tips": [
+        "A new DualSense doesn't come with a USB-C cable.",
+        "Test both sticks for drift when buying used."
       ]
     },
     {
@@ -288,6 +400,9 @@
         "walmart",
         "visions",
         "amazon"
+      ],
+      "tips": [
+        "Test the microSD slot if you buy used. Some early units had card reader problems, and ASUS extended the warranty for them."
       ]
     },
     {
@@ -325,6 +440,31 @@
         "walmart",
         "visions",
         "amazon"
+      ],
+      "official": {
+        "options": [
+          [
+            "128GB",
+            47999
+          ],
+          [
+            "256GB",
+            62999
+          ]
+        ],
+        "note": "Meta raised both on April 19, 2026.",
+        "checked": "December 23, 2026",
+        "source": "Meta Store Canada",
+        "url": "https://www.meta.com/ca/quest/compare/"
+      },
+      "deal": {
+        "until": "2026-12-27",
+        "url": "https://www.meta.com/ca/quest/compare/",
+        "source": "Meta Store Canada",
+        "text": "On December 23, the Meta Store in Canada had the Quest 3S on sale for $431.99 (128GB) and $566.99 (256GB) before tax. We could not see an end date, so check before you buy."
+      },
+      "tips": [
+        "The Quest 3S runs the same games as the Quest 3. You give up screen sharpness and slimmer lenses, not the library."
       ]
     },
     {
@@ -375,7 +515,23 @@
       "category": "Phones",
       "mode": "listings",
       "note": "Covers the standard iPhone 17 with 256GB. The iPhone Air, 17 Pro and Pro Max are left out.",
-      "singleCapacity": true
+      "singleCapacity": true,
+      "official": {
+        "options": [
+          [
+            "256GB",
+            129900
+          ]
+        ],
+        "note": "",
+        "checked": "December 23, 2026",
+        "source": "Apple Canada",
+        "url": "https://www.apple.com/ca/shop/buy-iphone/iphone-17"
+      },
+      "tips": [
+        "Ask for the battery health percentage, which is in Settings under Battery.",
+        "Make sure Activation Lock is off and the phone is unlocked before you pay."
+      ]
     },
     {
       "slug": "iphone-16-128gb",
@@ -424,7 +580,23 @@
       "category": "Phones",
       "mode": "listings",
       "note": "Covers the standard iPhone 16 with 128GB. The iPhone 16 Plus, 16e, Pro and Pro Max are left out.",
-      "singleCapacity": true
+      "singleCapacity": true,
+      "official": {
+        "options": [
+          [
+            "128GB",
+            114900
+          ]
+        ],
+        "note": "",
+        "checked": "December 23, 2026",
+        "source": "Apple Canada",
+        "url": "https://www.apple.com/ca/iphone/"
+      },
+      "tips": [
+        "Ask for the battery health percentage, which is in Settings under Battery.",
+        "Make sure Activation Lock is off and the phone is unlocked before you pay."
+      ]
     },
     {
       "slug": "iphone-16-pro-256gb",
@@ -469,7 +641,12 @@
       ],
       "category": "Phones",
       "mode": "listings",
-      "singleCapacity": true
+      "singleCapacity": true,
+      "tips": [
+        "Ask for the battery health percentage, which is in Settings under Battery.",
+        "Make sure Activation Lock is off and the phone is unlocked before you pay.",
+        "The 16 Pro and 16 Pro Max look alike in photos. The Pro has the smaller 6.3-inch screen."
+      ]
     },
     {
       "slug": "iphone-16-pro-max-256gb",
@@ -513,7 +690,12 @@
       ],
       "category": "Phones",
       "mode": "listings",
-      "singleCapacity": true
+      "singleCapacity": true,
+      "tips": [
+        "Ask for the battery health percentage, which is in Settings under Battery.",
+        "Make sure Activation Lock is off and the phone is unlocked before you pay.",
+        "256GB is the smallest size the 16 Pro Max comes in, so be wary of a 128GB listing."
+      ]
     },
     {
       "slug": "iphone-15-128gb",
@@ -561,7 +743,11 @@
       "category": "Phones",
       "mode": "listings",
       "note": "Covers the standard iPhone 15 with 128GB. The iPhone 15 Plus, Pro and Pro Max are left out.",
-      "singleCapacity": true
+      "singleCapacity": true,
+      "tips": [
+        "Ask for the battery health percentage, which is in Settings under Battery.",
+        "Make sure Activation Lock is off and the phone is unlocked before you pay."
+      ]
     },
     {
       "slug": "samsung-galaxy-s25",
@@ -608,7 +794,10 @@
       "category": "Phones",
       "mode": "listings",
       "note": "Covers the standard Galaxy S25. The S25+, S25 Ultra, S25 Edge and S25 FE are left out.",
-      "singleCapacity": true
+      "singleCapacity": true,
+      "tips": [
+        "Listings mix storage sizes, so compare the same size."
+      ]
     },
     {
       "slug": "samsung-galaxy-s25-ultra",
@@ -649,7 +838,11 @@
       ],
       "category": "Phones",
       "mode": "listings",
-      "singleCapacity": true
+      "singleCapacity": true,
+      "tips": [
+        "Listings mix 256GB, 512GB and 1TB phones, so compare the same size.",
+        "The S Pen should be in the phone. Ask the seller to confirm it for a used one."
+      ]
     },
     {
       "slug": "google-pixel-9",
@@ -692,7 +885,10 @@
       "category": "Phones",
       "mode": "listings",
       "note": "Covers the standard Pixel 9. The Pixel 9 Pro, Pro XL, Pro Fold and 9a are left out.",
-      "singleCapacity": true
+      "singleCapacity": true,
+      "tips": [
+        "The Pixel 9a is a cheaper model, not a Pixel 9 at a discount. Check the exact name."
+      ]
     },
     {
       "slug": "iphone-14-128gb",
@@ -740,7 +936,11 @@
       "category": "Phones",
       "mode": "listings",
       "note": "Covers the standard iPhone 14 with 128GB. The iPhone 14 Plus, Pro and Pro Max are left out.",
-      "singleCapacity": true
+      "singleCapacity": true,
+      "tips": [
+        "Ask for the battery health percentage, which is in Settings under Battery.",
+        "Make sure Activation Lock is off and the phone is unlocked before you pay."
+      ]
     },
     {
       "slug": "iphone-13-128gb",
@@ -788,7 +988,11 @@
       "category": "Phones",
       "mode": "listings",
       "note": "Covers the standard iPhone 13 with 128GB. The iPhone 13 mini, Pro and Pro Max are left out.",
-      "singleCapacity": true
+      "singleCapacity": true,
+      "tips": [
+        "Ask for the battery health percentage, which is in Settings under Battery.",
+        "Make sure Activation Lock is off and the phone is unlocked before you pay."
+      ]
     },
     {
       "slug": "samsung-galaxy-s24",
@@ -835,7 +1039,10 @@
       ],
       "category": "Phones",
       "note": "Covers the standard Galaxy S24 with 128GB. The S24+, S24 Ultra and S24 FE are left out.",
-      "singleCapacity": true
+      "singleCapacity": true,
+      "tips": [
+        "The Canadian S24 uses a Snapdragon chip, while versions sold in many other countries use Samsung's Exynos chip. The model number ending in W is the Canadian one."
+      ]
     },
     {
       "slug": "sony-wh-1000xm5",
@@ -868,6 +1075,9 @@
         "walmart",
         "visions",
         "amazon"
+      ],
+      "tips": [
+        "The XM5 doesn't fold up like the XM4, so its case is bigger. If you travel a lot, compare both."
       ]
     },
     {
@@ -900,6 +1110,9 @@
         "walmart",
         "visions",
         "amazon"
+      ],
+      "tips": [
+        "The XM4 folds small, and the XM5 doesn't. For travel, the older model can be the better buy."
       ]
     },
     {
@@ -935,6 +1148,9 @@
         "walmart",
         "visions",
         "amazon"
+      ],
+      "tips": [
+        "There is a second-generation model too. Listings don't always say which one they are, so ask before you pay."
       ]
     },
     {
@@ -1001,7 +1217,10 @@
         "memoryexpress",
         "amazon"
       ],
-      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out."
+      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out.",
+      "tips": [
+        "The RTX 5080 has 16GB of memory, and NVIDIA recommends an 850W power supply. Check yours before you buy."
+      ]
     },
     {
       "slug": "rtx-5070-ti",
@@ -1068,7 +1287,11 @@
         "memoryexpress",
         "amazon"
       ],
-      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out."
+      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out.",
+      "tips": [
+        "The RTX 5070 Ti has 16GB of memory, compared with 12GB on the plain RTX 5070. Read the title closely, because sellers mix the two up.",
+        "NVIDIA recommends a 750W power supply for it."
+      ]
     },
     {
       "slug": "rtx-5070",
@@ -1136,7 +1359,11 @@
         "memoryexpress",
         "amazon"
       ],
-      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out."
+      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out.",
+      "tips": [
+        "The RTX 5070 has 12GB of memory. The RTX 5070 Ti is a different, faster card with 16GB.",
+        "NVIDIA recommends a 650W power supply for it."
+      ]
     },
     {
       "slug": "rtx-4070-super",
@@ -1207,7 +1434,10 @@
         "memoryexpress",
         "amazon"
       ],
-      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out."
+      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out.",
+      "tips": [
+        "The RTX 4070 Super has 12GB of memory. NVIDIA recommends a 650W power supply for it."
+      ]
     },
     {
       "slug": "rtx-4060-ti",
@@ -1274,7 +1504,10 @@
         "memoryexpress",
         "amazon"
       ],
-      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out."
+      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out.",
+      "tips": [
+        "The RTX 4060 Ti comes with 8GB or 16GB of memory. The 16GB one is worth more, so check which one you are comparing."
+      ]
     },
     {
       "slug": "rtx-4060",
@@ -1342,7 +1575,10 @@
         "memoryexpress",
         "amazon"
       ],
-      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out."
+      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out.",
+      "tips": [
+        "The RTX 4060 has 8GB of memory and uses little power, so it suits smaller PCs and older power supplies."
+      ]
     },
     {
       "slug": "rtx-3060",
@@ -1410,7 +1646,10 @@
         "memoryexpress",
         "amazon"
       ],
-      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out."
+      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out.",
+      "tips": [
+        "Look for the 12GB version. There is also a slower 8GB RTX 3060, and listings don't always say which it is."
+      ]
     },
     {
       "slug": "rx-9070-xt",
@@ -1477,7 +1716,10 @@
         "memoryexpress",
         "amazon"
       ],
-      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out."
+      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out.",
+      "tips": [
+        "The RX 9070 XT has 16GB of memory. AMD recommends a 750W power supply for it."
+      ]
     },
     {
       "slug": "rx-7800-xt",
@@ -1544,7 +1786,10 @@
         "memoryexpress",
         "amazon"
       ],
-      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out."
+      "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out.",
+      "tips": [
+        "The RX 7800 XT has 16GB of memory. AMD recommends a 700W power supply for it."
+      ]
     },
     {
       "slug": "ddr5-32gb",
@@ -1602,7 +1847,11 @@
         "memoryexpress",
         "amazon"
       ],
-      "note": "Covers desktop RAM from every brand (Corsair, G.Skill, Kingston, Crucial, TeamGroup and others), as single sticks or kits that add up to this size. Laptop (SO-DIMM) and server memory are left out."
+      "note": "Covers desktop RAM from every brand (Corsair, G.Skill, Kingston, Crucial, TeamGroup and others), as single sticks or kits that add up to this size. Laptop (SO-DIMM) and server memory are left out.",
+      "tips": [
+        "DDR5 doesn't fit DDR4 motherboards. Check your motherboard's memory type first.",
+        "Two 16GB sticks usually run faster than one 32GB stick."
+      ]
     },
     {
       "slug": "ddr4-32gb",
@@ -1659,7 +1908,11 @@
         "memoryexpress",
         "amazon"
       ],
-      "note": "Covers desktop RAM from every brand (Corsair, G.Skill, Kingston, Crucial, TeamGroup and others), as single sticks or kits that add up to this size. Laptop (SO-DIMM) and server memory are left out."
+      "note": "Covers desktop RAM from every brand (Corsair, G.Skill, Kingston, Crucial, TeamGroup and others), as single sticks or kits that add up to this size. Laptop (SO-DIMM) and server memory are left out.",
+      "tips": [
+        "DDR4 doesn't fit DDR5 motherboards. Check your motherboard's memory type first.",
+        "Two 16GB sticks usually run faster than one 32GB stick."
+      ]
     },
     {
       "slug": "ddr4-16gb",
@@ -1717,7 +1970,11 @@
         "memoryexpress",
         "amazon"
       ],
-      "note": "Covers desktop RAM from every brand (Corsair, G.Skill, Kingston, Crucial, TeamGroup and others), as single sticks or kits that add up to this size. Laptop (SO-DIMM) and server memory are left out."
+      "note": "Covers desktop RAM from every brand (Corsair, G.Skill, Kingston, Crucial, TeamGroup and others), as single sticks or kits that add up to this size. Laptop (SO-DIMM) and server memory are left out.",
+      "tips": [
+        "DDR4 doesn't fit DDR5 motherboards. Check your motherboard's memory type first.",
+        "Two 8GB sticks usually run faster than one 16GB stick."
+      ]
     },
     {
       "slug": "airpods-4",
@@ -1760,6 +2017,10 @@
         "walmart",
         "visions",
         "amazon"
+      ],
+      "tips": [
+        "Apple.ca now lists AirPods 5 from $179 and no longer shows AirPods 4 on its AirPods page (checked December 23, 2026). Don't pay more than that for AirPods 4.",
+        "There are two AirPods 4 models. Only one has noise cancelling, so check the title."
       ]
     },
     {
@@ -1800,6 +2061,9 @@
         "walmart",
         "visions",
         "amazon"
+      ],
+      "tips": [
+        "The older Beats Studio3 looks similar and costs less. Check for the USB-C port, which the Studio Pro has."
       ]
     },
     {
@@ -1840,6 +2104,22 @@
         "bestbuy",
         "walmart",
         "amazon"
+      ],
+      "official": {
+        "options": [
+          [
+            "Apple Watch SE 3, starting price",
+            32900
+          ]
+        ],
+        "note": "",
+        "checked": "December 23, 2026",
+        "source": "Apple Canada",
+        "url": "https://www.apple.com/ca/watch/"
+      },
+      "tips": [
+        "You need an iPhone to set one up.",
+        "Ask which generation a used one is. The SE 3 is the newest."
       ]
     },
     {
@@ -1880,6 +2160,21 @@
         "bestbuy",
         "walmart",
         "amazon"
+      ],
+      "official": {
+        "options": [
+          [
+            "Apple Pencil Pro",
+            16900
+          ]
+        ],
+        "note": "",
+        "checked": "December 23, 2026",
+        "source": "Apple Canada",
+        "url": "https://www.apple.com/ca/shop/product/MX2D3AM/A/apple-pencil-pro"
+      },
+      "tips": [
+        "It only works with newer iPads: iPad Pro (M4 or later), iPad Air (M2 or later) and iPad mini (A17 Pro). Check your iPad model first."
       ]
     },
     {
@@ -1929,6 +2224,21 @@
         "walmart",
         "visions",
         "amazon"
+      ],
+      "official": {
+        "options": [
+          [
+            "512GB",
+            82999
+          ]
+        ],
+        "note": "Meta raised it on April 19, 2026.",
+        "checked": "December 23, 2026",
+        "source": "Meta Store Canada",
+        "url": "https://www.meta.com/ca/quest/compare/"
+      },
+      "tips": [
+        "The Quest 3 has sharper screens and slimmer lenses than the Quest 3S, but both run the same games."
       ]
     },
     {
@@ -1987,6 +2297,9 @@
         "walmart",
         "visions",
         "amazon"
+      ],
+      "tips": [
+        "The standard controller runs on AA batteries. A rechargeable battery pack is sold separately."
       ]
     },
     {
@@ -2038,7 +2351,48 @@
         "bestbuy",
         "walmart",
         "amazon"
+      ],
+      "tips": [
+        "Ask about the battery when buying used. A worn one shortens cleaning time, and a replacement adds to the price."
       ]
+    }
+  ],
+  "hubs": [
+    {
+      "slug": "gaming-console-prices-canada",
+      "category": "Consoles and gaming",
+      "short": "Consoles",
+      "h1": "Gaming console prices in Canada",
+      "title": "Gaming console prices in Canada: PS5, Xbox, Switch 2 compared",
+      "description": "What a PS5, Xbox, Nintendo Switch 2, Steam Deck and Meta Quest cost in Canada today: official prices next to the cheapest new and used listings.",
+      "intro": "Console prices went up in Canada several times in 2026: PS5 on April 2, Meta Quest on April 19, Steam Deck on May 27, Xbox on August 1 and Switch 2 on September 1. Compare the official price with the cheapest listing before you buy, because eBay sellers often ask for more than stores do."
+    },
+    {
+      "slug": "graphics-card-prices-canada",
+      "category": "Graphics cards",
+      "short": "Graphics cards",
+      "h1": "Graphics card prices in Canada",
+      "title": "Graphics card prices in Canada today: RTX and Radeon compared",
+      "description": "Cheapest new and used graphics cards in Canada today, from the RTX 3060 to the RTX 5080 and RX 9070 XT, with shipping and estimated tax included.",
+      "intro": "These are the cheapest cards from any brand, with laptops, pre-built PCs and parts left out. Check that your power supply and case can take the card before you compare prices."
+    },
+    {
+      "slug": "phone-prices-canada",
+      "category": "Phones",
+      "short": "Phones",
+      "h1": "Phone prices in Canada: iPhone, Galaxy and Pixel",
+      "title": "Phone prices in Canada today: iPhone, Galaxy, Pixel, new and used",
+      "description": "Cheapest new and used iPhone, Samsung Galaxy and Google Pixel prices in Canada today, with shipping and estimated tax included.",
+      "intro": "Each price is for one exact model and storage size, so a Plus or Pro never gets mixed in with the standard phone. A used phone one or two generations old is often the best value."
+    },
+    {
+      "slug": "ram-prices-canada",
+      "category": "Computer memory (RAM)",
+      "short": "RAM",
+      "h1": "RAM prices in Canada",
+      "title": "RAM prices in Canada today: DDR5 and DDR4, new and used",
+      "description": "Cheapest DDR5 and DDR4 desktop RAM in Canada today, new and used, with shipping and estimated tax included. Checked every day.",
+      "intro": "A shortage of memory chips pushed prices up in 2026, and used RAM can be much cheaper than new. DDR4 and DDR5 are not interchangeable, so check what your motherboard takes first."
     }
   ]
 }

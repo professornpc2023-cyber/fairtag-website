@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-80ofbpsye0RNkcTEFvDqHq3xSd0cOvHLcTBGJxztXWk=' https://www.googletagmanager.com https://connect.facebook.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.fairtag.ca https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://www.googletagmanager.com https://www.facebook.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){var off=false;try{off=localStorage.getItem('ft-analytics')==='off';}catch(e){}
+if(off)return;
+var ads={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
+gtag('consent','default',Object.assign({analytics_storage:'denied',region:['CA-QC']},ads));
+gtag('consent','default',Object.assign({analytics_storage:'granted'},ads));
+gtag('set','ads_data_redaction',true);
+gtag('js',new Date());
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-WJ2M3DW3';document.head.appendChild(s);
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'1028563483085288');fbq('init','1028563483085288');fbq('track','PageView');
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="amazon.ca"]');if(!a)return;
+try{fbq('trackCustom','AmazonClick');}catch(x){}
+if(location.pathname.indexOf('/app')!==0){try{gtag('event','amazon_search_click',{link_domain:'amazon.ca',page_type:location.pathname==='/'||location.pathname==='/index.html'?'home':'price_page'});}catch(x){}}},true);
+})();
+</script>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>FairTag</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <meta name="theme-color" content="#2F4BFF">
+<meta name="description" content="One search. Every marketplace. The best deal.">
+<link rel="icon" href="/app/favicon.ico"/></head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/app/_expo/static/js/web/__expo-metro-runtime-b6df207378fad70f7d5676de945fdb11.js" defer></script><script src="/app/_expo/static/js/web/__common-0ffa3599eee7fa9596e514a284aea2ee.js" defer></script><script src="/app/_expo/static/js/web/entry-8f19596047310664162f3326e245cd23.js" defer></script>
+</body>
+</html>

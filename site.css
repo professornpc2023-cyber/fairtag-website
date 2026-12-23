@@ -174,3 +174,9 @@ table.offers a{color:var(--brand);font-weight:600;white-space:nowrap}
 .hero .ctas:has(.btn-amz){margin-top:14px}
 .amz-note{margin:12px 0 0;font-size:14px;color:#fff;line-height:1.4}
 @media(max-width:600px){.hero-search .btn{width:100%}.hero .ctas .btn-amz{order:-1;width:100%}.hero .ctas:has(.btn-amz){margin-top:10px}}
+
+/* Price guides: Amazon.ca button (store link with a commission note) and the maker's official price */
+.amazon-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin:16px 0;padding:14px 18px;border:1px solid #E5C94F;border-radius:14px;background:#FFF9E3;color:#0B1437}
+.amazon-card strong,.amazon-card span{display:block}
+.official{margin:14px 0}
+@media(max-width:600px){.amazon-card .btn{width:100%}}

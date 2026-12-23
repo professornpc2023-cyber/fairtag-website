@@ -79,7 +79,10 @@
         "screen protector",
         "carrying case",
         "game card",
-        "cartridge"
+        "cartridge",
+        "standee",
+        "promotional",
+        "poster"
       ],
       "category": "Consoles and gaming",
       "mode": "listings",
@@ -88,7 +91,13 @@
         "walmart",
         "visions",
         "amazon"
-      ]
+      ],
+      "official": {
+        "price": "$679.99",
+        "note": "Nintendo raised it from $629.99 on September 1, 2026.",
+        "checked": "December 22, 2026",
+        "url": "https://mobilesyrup.com/2026/05/08/nintendo-switch-2-price-increase-canada/"
+      }
     },
     {
       "slug": "nintendo-switch-oled",

@@ -50,7 +50,8 @@
       },
       "tips": [
         "The Digital Edition can't play discs, but you can add Sony's detachable disc drive later. Add that cost before you call it the cheaper one."
-      ]
+      ],
+      "note": "Covers both the version with a disc drive and the Digital Edition, which usually costs less. Check which one a listing is for before you compare it."
     },
     {
       "slug": "ps5-pro",
@@ -229,7 +230,8 @@
       },
       "tips": [
         "There are two versions: one with a disc drive and an all-digital one. Only the first plays discs, so check which one a listing is for."
-      ]
+      ],
+      "note": "Covers both the version with a disc drive and the all-digital one, which usually costs less. Check which one a listing is for before you compare it."
     },
     {
       "slug": "xbox-series-s",

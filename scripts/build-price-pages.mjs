@@ -220,6 +220,19 @@ ${amazonCard(g)}
   return render({ file: fileFor(g), title: `${g.short} price in Canada | FairTag`, description: `Compare ${g.short} prices on eBay Canada with shipping and estimated tax included. Updated daily.`, body });
 }
 
+/** True when there are no good prices from the last 3 days, so the page would show old prices as current. */
+function isStale(slug) {
+  const f = join(historyDir, `${slug}.json`);
+  if (!existsSync(f)) return true;
+  const last = JSON.parse(readFileSync(f, 'utf8')).at(-1)?.date;
+  return !last || Date.now() - Date.parse(last) > 3 * 86_400_000;
+}
+
+/** No fresh prices for this guide: keep a recent page, but replace an old one with the honest "not enough data" page. */
+function retireIfStale(g, others) {
+  if (!existsSync(join(root, fileFor(g))) || isStale(g.slug)) writeFileSync(join(root, fileFor(g)), thinPage(g, others));
+}
+
 const summary = [];
 let ok = 0;
 for (const g of guides) {
@@ -227,8 +240,7 @@ for (const g of guides) {
   try {
     const a = analyse(g, await search(g.query));
     if (!a || a.thin) {
-      // Not enough reliable listings today: publish an honest "not enough data" page only if no page exists yet.
-      if (!existsSync(join(root, fileFor(g)))) writeFileSync(join(root, fileFor(g)), thinPage(g, others));
+      retireIfStale(g, others);
       summary.push({ g, lowest: null });
       console.log(`${g.slug}: not enough reliable listings today`);
     } else {
@@ -239,7 +251,8 @@ for (const g of guides) {
       console.log(`${g.slug}: ${a.offers.length} listings, lowest ${money(total(a.offers[0]))}`);
     }
   } catch (e) {
-    console.log(`${g.slug}: search failed (${e.message}); keeping the previous page`);
+    retireIfStale(g, others);
+    console.log(`${g.slug}: search failed (${e.message})`);
     summary.push({ g, lowest: null, failed: true });
   }
   await new Promise((r) => setTimeout(r, 1500));

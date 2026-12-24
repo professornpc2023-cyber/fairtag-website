@@ -249,8 +249,8 @@ ${crumbs(g)}
 <h1>${esc(g.name)} price in Canada today</h1>
 <p class="muted">Lowest eBay Canada totals with shipping and tax, plus store links. Last checked ${esc(when(a.checked))}</p>
 ${officialPrice(g)}
-${dealBox(g)}
 ${amazonCard(g)}
+${dealBox(g)}
 <div class="pricebox">
   <div class="best"><span class="label">Lowest on eBay Canada today</span><strong>${money(total(lowest))}</strong><span class="small muted">${esc(lowest.conditionLabel ?? lowest.condition)} · ${esc(lowest.source?.name ?? '')}</span></div>
   <div><span class="label">New on eBay from</span><strong>${a.newMin ? money(a.newMin) : '—'}</strong>${a.newMin ? '' : '<span class="small muted">No new listings today</span>'}</div>
@@ -310,9 +310,9 @@ ${crumbs(g)}
 <h1>${esc(g.name)} price in Canada</h1>
 <p class="muted">There aren't enough reliable listings to show a lowest price today. Check again tomorrow, or search live for the latest offers.</p>
 ${officialPrice(g)}
+${amazonCard(g)}
 ${dealBox(g)}
 <p style="margin-top:18px"><a class="btn btn-brand" href="${appLink(g.query)}">Search ${esc(g.short)} prices live</a></p>
-${amazonCard(g)}
 <div class="store-note"><p>You can also check new prices at retail stores:</p>
 <p class="store-links">${storeLinks(g)}</p></div>
 ${taxTable(g)}

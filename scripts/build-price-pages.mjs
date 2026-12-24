@@ -286,7 +286,7 @@ ${others.map((o) => `<li><a href="${fileFor(o)}"><strong>${esc(o.short)}</strong
   const lowestText = `${money(total(lowest))} (${(lowest.conditionLabel ?? lowest.condition).toLowerCase()})`;
   const data = jsonLd(crumbData(g)) + jsonLd({
     '@context': 'https://schema.org', '@type': 'Product', name: g.name, category: g.category, url: `${base}/${fileFor(g)}`,
-    offers: { '@type': 'AggregateOffer', priceCurrency: 'CAD', lowPrice: (total(lowest) / 100).toFixed(2), offerCount: a.offers.length },
+    offers: { '@type': 'AggregateOffer', priceCurrency: 'CAD', lowPrice: (total(lowest) / 100).toFixed(2), highPrice: (total(a.offers.at(-1)) / 100).toFixed(2), offerCount: a.offers.length },
   });
   return render({
     file: fileFor(g),

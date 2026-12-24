@@ -74,7 +74,7 @@
  {
   "date": "2026-12-24",
   "newMin": 30419,
-  "usedMin": 32988,
-  "listings": 4
+  "usedMin": null,
+  "listings": 3
  }
 ]

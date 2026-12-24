@@ -133,10 +133,17 @@ const todayInVancouver = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/V
 /** The official Canadian price, checked by hand, with the date and source. */
 function officialPrice(g) {
   if (!g.official) return '';
-  const { options, note, checked, url, source } = g.official;
+  const { options, note, checked } = g.official;
   const prices = options.length === 1 ? money(options[0][1]) : options.map(([n, m]) => `${money(m)} (${n})`).join(' or ');
   const detail = options.length === 1 && options[0][0] !== g.short ? ` <span class="small muted">(${esc(options[0][0])})</span>` : '';
-  return `<p class="official"><strong>Official price in Canada: ${esc(prices)}</strong>${detail} before tax. <span class="small muted">${note ? `${esc(note)} ` : ''}Checked ${esc(checked)}, <a href="${esc(url)}" rel="noopener" target="_blank">${esc(source)}</a>.</span></p>`;
+  return `<p class="official"><strong>Official price in Canada: ${esc(prices)}</strong>${detail} before tax. <span class="small muted">${note ? `${esc(note)} ` : ''}Checked ${esc(checked)}.</span></p>`;
+}
+
+/** Where the official price comes from. It sits at the end of the page, so the first links people meet are the stores. */
+function officialSource(g) {
+  if (!g.official) return '';
+  const { checked, url, source } = g.official;
+  return `Official price source: <a href="${esc(url)}" rel="noopener" target="_blank">${esc(source)}</a>, checked ${esc(checked)}. `;
 }
 
 /** A time-limited offer from the maker, checked by hand. It disappears by itself after its last day. */
@@ -280,7 +287,7 @@ ${shipTax > 0 ? `<li>Compare the total, not the sticker price. Shipping and esti
 <ul class="guide-list">
 ${others.map((o) => `<li><a href="${fileFor(o)}"><strong>${esc(o.short)}</strong><span class="small muted">eBay Canada prices today</span></a></li>`).join('\n')}
 </ul>
-<p class="small muted" style="margin-top:28px">Prices come from eBay Canada sellers and change often, so always confirm the final price on the seller's page. FairTag is independent and not affiliated with the brands or sellers shown, and may earn a commission when you buy through links. As an Amazon Associate, FairTag earns from qualifying purchases. <a href="affiliate-disclosure.html">How FairTag makes money</a>.</p>
+<p class="small muted" style="margin-top:28px">${officialSource(g)}Prices come from eBay Canada sellers and change often, so always confirm the final price on the seller's page. FairTag is independent and not affiliated with the brands or sellers shown, and may earn a commission when you buy through links. As an Amazon Associate, FairTag earns from qualifying purchases. <a href="affiliate-disclosure.html">How FairTag makes money</a>.</p>
 </div></section>`;
 
   const lowestText = `${money(total(lowest))} (${(lowest.conditionLabel ?? lowest.condition).toLowerCase()})`;
@@ -312,6 +319,7 @@ ${taxTable(g)}
 ${g.tips ? `<h2>Tips for buying ${article(g.short)} ${esc(g.short)} in Canada</h2>\n<ul class="tips">${g.tips.map((t) => `<li>${esc(t)}</li>`).join('\n')}</ul>` : ''}
 <h2>Other price guides</h2>
 <ul class="guide-list">${others.map((o) => `<li><a href="${fileFor(o)}"><strong>${esc(o.short)}</strong><span class="small muted">eBay Canada prices today</span></a></li>`).join('\n')}</ul>
+${g.official ? `<p class="small muted" style="margin-top:28px">${officialSource(g)}</p>` : ''}
 </div></section>`;
   return render({ file: fileFor(g), title: `${g.short} price in Canada | FairTag`, description: `Compare ${g.short} prices on eBay Canada with shipping and estimated tax included. Updated daily.`, ...(g.official ? officialMeta(g) : {}), body: body + jsonLd(crumbData(g)) });
 }

@@ -81,7 +81,7 @@ function render({ file, title, description, body }) {
 // Store search links, so readers can compare new prices at retail stores. Amazon.ca carries FairTag's Amazon
 // Associates tag (joined 2026-12-14); the others are plain links. Search address formats are the ones FairTag's
 // app uses (backend/src/connectors/retailers.ts).
-const AMAZON_TAG = 'fairtag-20'; // tracking ID for the price guides
+const AMAZON_TAG = 'fairtagguides-20'; // tracking ID for the price guides
 const AFFILIATE_STORES = new Set(['amazon']);
 const rel = (id) => (AFFILIATE_STORES.has(id) ? 'sponsored nofollow noopener' : 'nofollow noopener');
 const STORES = {

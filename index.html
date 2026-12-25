@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-CA">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CUSt7DZBFmKOEQmpgybuSQ/EPOvMitqLLuV7qHecRiE=' 'sha256-80ofbpsye0RNkcTEFvDqHq3xSd0cOvHLcTBGJxztXWk=' 'sha256-GFZreX++JF9kushWUnoEFa6hIOm2Qq1JGZuSGNMZ+x8=' 'sha256-Bak+nVPIVZAsXUVtEBkWR29mJY5gaAyUzApTE39BMyY=' 'sha256-AxhFezktfoFc6nvuwTXfr/8Ce3AviulF3rDvDrBczoE=' https://www.googletagmanager.com https://connect.facebook.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.fairtag.ca https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://www.googletagmanager.com https://www.facebook.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CUSt7DZBFmKOEQmpgybuSQ/EPOvMitqLLuV7qHecRiE=' 'sha256-80ofbpsye0RNkcTEFvDqHq3xSd0cOvHLcTBGJxztXWk=' 'sha256-12x+H8IHIEyjPUsMS/MgBc3duHTTcNthoEWAnTh8VCc=' 'sha256-Bak+nVPIVZAsXUVtEBkWR29mJY5gaAyUzApTE39BMyY=' 'sha256-AxhFezktfoFc6nvuwTXfr/8Ce3AviulF3rDvDrBczoE=' https://www.googletagmanager.com https://connect.facebook.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.fairtag.ca https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://www.googletagmanager.com https://www.facebook.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta charset="utf-8">
 <meta name="fo-verify" content="eb02b151-1554-4fd9-aeba-5f8172fa687b">
@@ -174,7 +174,7 @@ if(location.pathname.indexOf('/app')!==0){try{gtag('event','amazon_search_click'
 <script>{
   // "Search Amazon.ca" sends whatever is in the search box to Amazon.ca. With an empty box it just points back to the box.
   const q = document.getElementById('hero-q'), a = document.getElementById('hero-amz'), note = document.getElementById('amz-note');
-  const text = note.textContent, TAG = 'fairtag-20'; // Amazon tracking ID for the homepage
+  const text = note.textContent, TAG = 'fairtaghome-20'; // Amazon tracking ID for the homepage
   const sync = () => {
     const v = q.value.trim();
     if (v.length > 1) { a.href = 'https://www.amazon.ca/s?k=' + encodeURIComponent(v) + '&tag=' + TAG; a.target = '_blank'; note.textContent = text; }

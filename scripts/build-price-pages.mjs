@@ -48,13 +48,17 @@ async function search(q) {
 
 /** Picks the listings that are really this product, then works out the figures for the page. */
 function analyse(g, data) {
-  const offers = selectOffers(g, data);
-  if (!offers) return null;
-  if (offers.length < 3) return { offers, thin: true };
+  const all = selectOffers(g, data);
+  if (!all) return null;
+  // Every "eBay" figure on the page, and the price history, is eBay only. Other stores get their own labelled box
+  // (eBay's licence asks for its listings to be shown apart, and the page must not call a store's price eBay's).
+  const offers = all.filter((o) => o.source?.id === 'ebay');
+  const stores = [...Map.groupBy(all.filter((o) => o.source?.id !== 'ebay' && isNew(o)), (o) => o.source?.name ?? 'Store')].map(([name, list]) => ({ name, offers: list }));
+  if (offers.length < 3) return { offers, stores, thin: true };
   const minOf = (list) => (list.length ? total(list[0]) : null);
   const checked = offers.map((o) => o.lastCheckedAt).filter(Boolean).sort().at(-1) ?? new Date().toISOString();
   return {
-    offers, thin: false, checked,
+    offers, stores, thin: false, checked,
     newMin: minOf(offers.filter(isNew)), usedMin: minOf(offers.filter(isUsed)),
     sellers: new Set(offers.map((o) => `${o.source?.id}|${o.seller?.name ?? ''}`)).size,
   };
@@ -106,7 +110,7 @@ function storeButtons(g) {
 function storeFirstBox(g) {
   return `<div class="store-first">
 <h2>Buying new? Check store prices first</h2>
-<p>New ${esc(g.short)} units can cost less at stores than from eBay sellers. FairTag doesn't compare store prices yet, so these buttons open each store's own search:</p>
+<p>New ${esc(g.short)} units can cost less at stores than from eBay sellers. FairTag doesn't compare these stores' prices yet, so these buttons open each store's own search:</p>
 <p class="store-buttons">${storeButtons(g)}</p>
 </div>`;
 }
@@ -228,7 +232,25 @@ function answers(g, a, history) {
   return `<h2>${esc(g.short)} price questions</h2>\n${out.map(([q, t]) => `<h3>${esc(q)}</h3>\n<p>${esc(t)}</p>`).join('\n')}`;
 }
 
+/** Other stores' own prices for the same product, each store in its own box. */
+function storeBoxes(g, a) {
+  return a.stores.map(({ name, offers }) => {
+    const low = total(offers[0]), diff = a.newMin ? a.newMin - low : 0;
+    return `<h2>${esc(g.short)} at ${esc(name)} Canada</h2>
+<p class="muted">New from <strong>${money(low)}</strong> at ${esc(name)}'s own store, with shipping and estimated BC tax.${diff > 0 ? ` That is ${money(diff)} less than the lowest new listing on eBay today.` : ''}</p>
+<div class="table-scroll"><table class="offers"><thead><tr><th>Sold by ${esc(name)}</th><th>Total</th><th><span class="sr-only">Link</span></th></tr></thead><tbody>
+${offers.slice(0, 5).map((o) => `<tr>
+  <td class="t">${esc(o.title)}<div class="small muted">Brand new</div></td>
+  <td class="num">${money(total(o))}</td>
+  <td><a href="${esc(outLink(o))}" rel="nofollow sponsored noopener" target="_blank">View ↗</a></td>
+</tr>`).join('\n')}
+</tbody></table></div>`;
+  }).join('\n');
+}
+
 function guidePage(g, a, history, others) {
+  const names = a.stores.map((s) => `${s.name} Canada`);
+  const cheaper = a.stores.some((s) => a.newMin === null || total(s.offers[0]) < a.newMin);
   const lowest = a.offers[0];
   const shipTax = lowest.price?.currency === 'CAD' ? total(lowest) - lowest.price.amountMinor : 0;
   const saving = a.newMin && a.usedMin && a.usedMin < a.newMin ? Math.round((1 - a.usedMin / a.newMin) * 100) : null;
@@ -257,16 +279,18 @@ ${dealBox(g)}
   <div><span class="label">New on eBay from</span><strong>${a.newMin ? money(a.newMin) : '—'}</strong>${a.newMin ? '' : '<span class="small muted">No new listings today</span>'}</div>
   <div><span class="label">Used or refurbished on eBay from</span><strong>${a.usedMin ? money(a.usedMin) : '—'}</strong>${a.usedMin ? '' : '<span class="small muted">No used listings today</span>'}</div>
 </div>
+${cheaper ? storeBoxes(g, a) : ''}
 ${storeFirst(g) ? storeFirstBox(g) : ''}
 <p class="small muted">Totals include shipping and estimated BC sales tax. Based on ${a.offers.length} current listings from ${a.sellers} sellers on eBay Canada. Listings priced far below similar ones, listings for parts, and listings with unknown shipping are left out.</p>
 ${g.note ? `<p class="small muted">${esc(g.note)}</p>` : ''}
-${storeFirst(g) ? '' : `<div class="store-note"><p><strong>This page covers eBay Canada only for now.</strong> Retail stores can sell new units for less than eBay sellers, so check them before you buy new:</p>
+${storeFirst(g) ? '' : `<div class="store-note"><p><strong>This page covers ${esc(names.length ? `eBay Canada and ${names.join(' and ')}` : 'eBay Canada only')} for now.</strong> Retail stores can sell new units for less than eBay sellers, so check them before you buy new:</p>
 <p class="store-links">${storeLinks(g)}</p></div>`}
-<h2>Cheapest ${esc(g.short)} listings right now</h2>
+<h2>Cheapest ${esc(g.short)} listings on eBay right now</h2>
 <div class="table-scroll"><table class="offers"><thead><tr><th>Listing</th><th class="cond">Condition</th><th>Total</th><th><span class="sr-only">Link</span></th></tr></thead><tbody>
 ${rows}
 </tbody></table></div>
 <p style="margin-top:14px"><a class="btn btn-brand" href="${appLink(g.query)}">Compare every ${esc(g.short)} price live</a></p>
+${cheaper ? '' : storeBoxes(g, a)}
 
 ${answers(g, a, history)}
 
@@ -289,7 +313,7 @@ ${shipTax > 0 ? `<li>Compare the total, not the sticker price. Shipping and esti
 <ul class="guide-list">
 ${others.map((o) => `<li><a href="${fileFor(o)}"><strong>${esc(o.short)}</strong><span class="small muted">eBay Canada prices today</span></a></li>`).join('\n')}
 </ul>
-<p class="small muted" style="margin-top:28px">${officialSource(g)}Prices come from eBay Canada sellers and change often, so always confirm the final price on the seller's page. FairTag is independent and not affiliated with the brands or sellers shown, and may earn a commission when you buy through links. As an Amazon Associate I earn from qualifying purchases. <a href="affiliate-disclosure.html">How FairTag makes money</a>.</p>
+<p class="small muted" style="margin-top:28px">${officialSource(g)}Prices come from eBay Canada sellers${esc(names.map((n) => ` and ${n}`).join(''))} and change often, so always confirm the final price on the seller's page. FairTag is independent and not affiliated with the brands or sellers shown, and may earn a commission when you buy through links. As an Amazon Associate I earn from qualifying purchases. <a href="affiliate-disclosure.html">How FairTag makes money</a>.</p>
 </div></section>`;
 
   const lowestText = `${money(total(lowest))} (${(lowest.conditionLabel ?? lowest.condition).toLowerCase()})`;
@@ -336,7 +360,9 @@ function isStale(slug) {
 
 /** No fresh prices for this guide: keep a recent page, but replace an old one with the honest "not enough data" page. */
 function retireIfStale(g, others) {
-  if (!existsSync(join(root, fileFor(g))) || isStale(g.slug)) writeFileSync(join(root, fileFor(g)), thinPage(g, others));
+  // Pages from before December 25, 2026 that listed a store's own price among eBay's are replaced too.
+  const page = join(root, fileFor(g));
+  if (!existsSync(page) || isStale(g.slug) || readFileSync(page, 'utf8').includes('</span>ASUS ·')) writeFileSync(join(root, fileFor(g)), thinPage(g, others));
 }
 
 const summary = [];
@@ -381,7 +407,7 @@ writeFileSync(join(root, 'prices.html'), render({
   description: 'Daily eBay Canada price guides for popular consoles, phones, headphones, graphics cards and RAM, with shipping and estimated tax included.',
   body: `<section class="band"><div class="guide">
 <h1>What popular products cost on eBay Canada today</h1>
-<p class="muted">Lowest eBay Canada prices with shipping and estimated BC tax included, checked every morning. Updated ${esc(updated)}. We cover eBay only for now, and retail stores can be cheaper for new items.</p>
+<p class="muted">Lowest eBay Canada prices with shipping and estimated BC tax included, checked every morning. Updated ${esc(updated)}. The prices in this list are eBay's, and retail stores can be cheaper for new items.</p>
 ${sections(summary)}
 <p class="small muted" style="margin-top:28px">Want something else? <a href="app/">Search any product on FairTag</a>.</p>
 </div></section>`,

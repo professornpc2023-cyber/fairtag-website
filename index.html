@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-CA">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CUSt7DZBFmKOEQmpgybuSQ/EPOvMitqLLuV7qHecRiE=' 'sha256-80ofbpsye0RNkcTEFvDqHq3xSd0cOvHLcTBGJxztXWk=' 'sha256-OxH9ZugprDATRxibmqx2bhL728NYCo20PcykJ4i0U4U=' 'sha256-Bak+nVPIVZAsXUVtEBkWR29mJY5gaAyUzApTE39BMyY=' 'sha256-AxhFezktfoFc6nvuwTXfr/8Ce3AviulF3rDvDrBczoE=' https://www.googletagmanager.com https://connect.facebook.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.fairtag.ca https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://www.googletagmanager.com https://www.facebook.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CUSt7DZBFmKOEQmpgybuSQ/EPOvMitqLLuV7qHecRiE=' 'sha256-80ofbpsye0RNkcTEFvDqHq3xSd0cOvHLcTBGJxztXWk=' 'sha256-GFZreX++JF9kushWUnoEFa6hIOm2Qq1JGZuSGNMZ+x8=' 'sha256-Bak+nVPIVZAsXUVtEBkWR29mJY5gaAyUzApTE39BMyY=' 'sha256-AxhFezktfoFc6nvuwTXfr/8Ce3AviulF3rDvDrBczoE=' https://www.googletagmanager.com https://connect.facebook.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.fairtag.ca https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://www.googletagmanager.com https://www.facebook.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta charset="utf-8">
 <meta name="fo-verify" content="eb02b151-1554-4fd9-aeba-5f8172fa687b">
@@ -64,7 +64,7 @@ if(location.pathname.indexOf('/app')!==0){try{gtag('event','amazon_search_click'
         <a class="btn btn-ghost" href="#how">See how it works</a>
         <a class="btn btn-amz" id="hero-amz" href="#hero-q" target="_self" rel="noopener noreferrer sponsored">Search Amazon.ca</a>
       </div>
-      <p class="amz-note" id="amz-note" role="status" aria-live="polite">Search Amazon.ca uses the same search box. FairTag may earn a commission.</p>
+      <p class="amz-note" id="amz-note" role="status" aria-live="polite">Search Amazon.ca uses the same search box (affiliate link). As an Amazon Associate I earn from qualifying purchases.</p>
       <p class="popular">Popular: <a href="/app/results?q=ps5%20slim">PS5 Slim</a> · <a href="/app/results?q=iphone%2016%20128gb">iPhone 16</a> · <a href="/app/results?q=nintendo%20switch%202">Switch 2</a> · <a href="/app/results?q=rtx%205060">RTX 5060</a></p>
       <p class="note">Free for shoppers in Canada. Live prices from eBay Canada, ASUS Canada and partner stores, plus one-tap searches at 25+ Canadian stores.</p>
     </div>
@@ -92,7 +92,7 @@ if(location.pathname.indexOf('/app')!==0){try{gtag('event','amazon_search_click'
     <div class="grid3">
       <div class="step"><span class="n">1</span><h3>Search the way you talk</h3><p>"Used iPhone 15 under $700 near me" or "65 inch TV". FairTag understands models, storage, condition, budget and location — and fixes typos.</p></div>
       <div class="step"><span class="n">2</span><h3>See every price side by side</h3><p>The same product from each store and seller, with shipping and estimated tax added. New, refurbished and used are compared separately, with the lowest total on top.</p></div>
-      <div class="step"><span class="n">3</span><h3>Buy where it's cheapest</h3><p>Tap through to the store to buy. Save a product and FairTag alerts you when the price drops below your target.</p></div>
+      <div class="step"><span class="n">3</span><h3>Buy where it's cheapest</h3><p>Tap through to the store to buy. Save a product to find it again later.</p></div>
     </div>
   </div>
 </section>
@@ -174,10 +174,10 @@ if(location.pathname.indexOf('/app')!==0){try{gtag('event','amazon_search_click'
 <script>{
   // "Search Amazon.ca" sends whatever is in the search box to Amazon.ca. With an empty box it just points back to the box.
   const q = document.getElementById('hero-q'), a = document.getElementById('hero-amz'), note = document.getElementById('amz-note');
-  const text = note.textContent;
+  const text = note.textContent, TAG = 'fairtag-20'; // Amazon tracking ID for the homepage
   const sync = () => {
     const v = q.value.trim();
-    if (v.length > 1) { a.href = 'https://www.amazon.ca/s?k=' + encodeURIComponent(v) + '&tag=fairtag-20'; a.target = '_blank'; note.textContent = text; }
+    if (v.length > 1) { a.href = 'https://www.amazon.ca/s?k=' + encodeURIComponent(v) + '&tag=' + TAG; a.target = '_blank'; note.textContent = text; }
     else { a.href = '#hero-q'; a.target = '_self'; }
   };
   q.addEventListener('input', sync);
@@ -231,7 +231,7 @@ if(location.pathname.indexOf('/app')!==0){try{gtag('event','amazon_search_click'
   <nav aria-label="Footer">
     <a href="prices.html">Price guides</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="affiliate-disclosure.html">Affiliate disclosure</a><a href="business.html">For business</a><a href="support.html">Support</a><a href="about.html">About &amp; contact</a><a href="#" id="ft-analytics">Turn off analytics</a><script>(function(){var a=document.getElementById('ft-analytics');function off(){try{return localStorage.getItem('ft-analytics')==='off';}catch(e){return false;}}a.textContent=off()?'Turn on analytics':'Turn off analytics';a.addEventListener('click',function(e){e.preventDefault();try{if(off())localStorage.removeItem('ft-analytics');else localStorage.setItem('ft-analytics','off');}catch(x){}location.reload();});})();</script>
   </nav>
-  <span>FairTag is independent and not affiliated with the stores it lists. We may earn a commission when you buy through our links. As an Amazon Associate, FairTag earns from qualifying purchases.</span>
+  <span>FairTag is independent and not affiliated with the stores it lists. We may earn a commission when you buy through our links. As an Amazon Associate I earn from qualifying purchases.</span>
 </div></footer>
 </body>
 </html>

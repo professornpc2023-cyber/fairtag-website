@@ -19,6 +19,7 @@ const base = (siteUrl || 'https://fairtag.ca').replace(/\/$/, '');
 const apiUrl = (process.env.FAIRTAG_API_URL || conf.apiUrl || 'https://api.fairtag.ca').replace(/\/$/, '');
 const outLink = (o) => new URL(o.outUrl, `${apiUrl}/`).href;
 const template = readFileSync(join(root, '_templates', 'price-page.html'), 'utf8').replace('<meta name="robots" content="noindex">\n', '');
+// Kept for our own checks. Not shown on the pages: Amazon's Associates rules (6(y)) do not allow price tracking on the site.
 const historyDir = join(root, '_data', 'price-history');
 mkdirSync(historyDir, { recursive: true });
 
@@ -80,7 +81,7 @@ function render({ file, title, description, body }) {
 // Store search links, so readers can compare new prices at retail stores. Amazon.ca carries FairTag's Amazon
 // Associates tag (joined 2026-12-14); the others are plain links. Search address formats are the ones FairTag's
 // app uses (backend/src/connectors/retailers.ts).
-const AMAZON_TAG = 'fairtag-20';
+const AMAZON_TAG = 'fairtag-20'; // tracking ID for the price guides
 const AFFILIATE_STORES = new Set(['amazon']);
 const rel = (id) => (AFFILIATE_STORES.has(id) ? 'sponsored nofollow noopener' : 'nofollow noopener');
 const STORES = {
@@ -117,7 +118,7 @@ function storeFirstBox(g) {
 function amazonCard(g) {
   if (!(g.stores ?? ['amazon']).includes('amazon')) return '';
   const url = STORES.amazon[1](encodeURIComponent(g.storeQuery ?? g.query));
-  return `<div class="amazon-card"><div><strong>Check the ${esc(g.short)} price on Amazon.ca</strong><span class="small">We don't have Amazon's live price here. FairTag may earn a commission.</span></div>
+  return `<div class="amazon-card"><div><strong>Check the ${esc(g.short)} price on Amazon.ca</strong><span class="small">Affiliate link. We don't have Amazon's live price here. As an Amazon Associate I earn from qualifying purchases.</span></div>
 <a class="btn btn-amz" href="${esc(url)}" rel="${rel('amazon')}" target="_blank">See it on Amazon.ca ↗</a></div>`;
 }
 
@@ -200,7 +201,7 @@ function relatedGuides(g) {
 }
 
 /** Plain answers to the questions people type into Google, worked out from today's figures. */
-function answers(g, a, history) {
+function answers(g, a) {
   const out = [];
   const sum = (m) => money(m);
   if (g.official) {
@@ -218,16 +219,10 @@ function answers(g, a, history) {
       ? `For a new one, a store selling at the official price is cheaper today, if you can find it in stock. The lowest new listing on eBay Canada is ${sum(a.newMin)} with shipping and tax, about ${sum(diff)} more than the official price${g.official.options.length > 1 ? ' of the cheapest version' : ''} with BC tax${a.usedMin && a.usedMin < store ? `. A used one starts at ${sum(a.usedMin)}` : ''}.`
       : `Today the lowest new listing on eBay Canada is ${sum(a.newMin)} with shipping and tax, about ${sum(-diff)} less than the official price${g.official.options.length > 1 ? ' of the cheapest version' : ''} with BC tax. Check the seller's rating and the warranty before you buy.`]);
   }
-  const lowest = (k) => history.filter((r) => r[k]).sort((x, y) => x[k] - y[k])[0];
-  const lowNew = lowest('newMin'), lowUsed = lowest('usedMin');
-  if (history.length >= 7 && (lowNew || lowUsed)) {
-    const bit = (label, r, k, now) => r && `${label} ${sum(r[k])} (${now && now <= r[k] ? 'today' : day(r.date + 'T19:00:00Z')})`;
-    out.push([`What is the lowest price we've seen for the ${g.short}?`, `Since we started checking on ${day(history[0].date + 'T19:00:00Z')}, the lowest eBay Canada totals were ${[bit('new at', lowNew, 'newMin', a.newMin), bit('used or refurbished at', lowUsed, 'usedMin', a.usedMin)].filter(Boolean).join(' and ')}.`]);
-  }
   return `<h2>${esc(g.short)} price questions</h2>\n${out.map(([q, t]) => `<h3>${esc(q)}</h3>\n<p>${esc(t)}</p>`).join('\n')}`;
 }
 
-function guidePage(g, a, history, others) {
+function guidePage(g, a, others) {
   const lowest = a.offers[0];
   const shipTax = lowest.price?.currency === 'CAD' ? total(lowest) - lowest.price.amountMinor : 0;
   const saving = a.newMin && a.usedMin && a.usedMin < a.newMin ? Math.round((1 - a.usedMin / a.newMin) * 100) : null;
@@ -237,13 +232,6 @@ function guidePage(g, a, history, others) {
   <td class="num">${money(total(o))}</td>
   <td><a href="${esc(outLink(o))}" rel="nofollow sponsored noopener" target="_blank">View ↗</a></td>
 </tr>`).join('\n');
-  const past = history.slice(-31);
-  const historyHtml = past.length >= 2
-    ? `<div class="table-scroll"><table class="offers"><thead><tr><th>Date</th><th>Lowest new</th><th>Lowest used or refurbished</th></tr></thead><tbody>
-${past.slice().reverse().slice(0, 14).map((r) => `<tr><td style="white-space:nowrap">${esc(day(r.date + 'T19:00:00Z'))}</td><td class="num">${r.newMin ? money(r.newMin) : '—'}</td><td class="num">${r.usedMin ? money(r.usedMin) : '—'}</td></tr>`).join('\n')}
-</tbody></table></div>`
-    : `<p class="muted">We started tracking this price on ${esc(day(past[0].date + 'T19:00:00Z'))}. A day-by-day history will appear here as it builds.</p>`;
-
   const body = `<section class="band"><div class="guide">
 ${crumbs(g)}
 <h1>${esc(g.name)} price in Canada today</h1>
@@ -267,12 +255,9 @@ ${rows}
 </tbody></table></div>
 <p style="margin-top:14px"><a class="btn btn-brand" href="${appLink(g.query)}">Compare every ${esc(g.short)} price live</a></p>
 
-${answers(g, a, history)}
+${answers(g, a)}
 
 ${taxTable(g)}
-
-<h2>${esc(g.short)} price history</h2>
-${historyHtml}
 
 <h2>Tips for buying ${article(g.short)} ${esc(g.short)} in Canada</h2>
 <ul class="tips">
@@ -287,7 +272,7 @@ ${shipTax > 0 ? `<li>Compare the total, not the sticker price. Shipping and esti
 <ul class="guide-list">
 ${others.map((o) => `<li><a href="${fileFor(o)}"><strong>${esc(o.short)}</strong><span class="small muted">eBay Canada prices today</span></a></li>`).join('\n')}
 </ul>
-<p class="small muted" style="margin-top:28px">${officialSource(g)}Prices come from eBay Canada sellers and change often, so always confirm the final price on the seller's page. FairTag is independent and not affiliated with the brands or sellers shown, and may earn a commission when you buy through links. As an Amazon Associate, FairTag earns from qualifying purchases. <a href="affiliate-disclosure.html">How FairTag makes money</a>.</p>
+<p class="small muted" style="margin-top:28px">${officialSource(g)}Prices come from eBay Canada sellers and change often, so always confirm the final price on the seller's page. FairTag is independent and not affiliated with the brands or sellers shown, and may earn a commission when you buy through links. As an Amazon Associate I earn from qualifying purchases. <a href="affiliate-disclosure.html">How FairTag makes money</a>.</p>
 </div></section>`;
 
   const lowestText = `${money(total(lowest))} (${(lowest.conditionLabel ?? lowest.condition).toLowerCase()})`;
@@ -348,8 +333,8 @@ for (const g of guides) {
       summary.push({ g, lowest: null });
       console.log(`${g.slug}: not enough reliable listings today`);
     } else {
-      const history = saveHistory(g.slug, a).filter((r) => !g.historyFrom || r.date >= g.historyFrom);
-      writeFileSync(join(root, fileFor(g)), guidePage(g, a, history, others));
+      saveHistory(g.slug, a);
+      writeFileSync(join(root, fileFor(g)), guidePage(g, a, others));
       summary.push({ g, lowest: total(a.offers[0]), newMin: a.newMin, usedMin: a.usedMin, count: a.offers.length });
       ok++;
       console.log(`${g.slug}: ${a.offers.length} listings, lowest ${money(total(a.offers[0]))}`);
@@ -401,7 +386,7 @@ for (const h of hubs) {
 <div class="table-scroll" style="margin-top:20px"><table class="offers"><thead><tr><th>Product</th>${officials ? '<th>Official price, before tax</th>' : ''}<th>New on eBay from</th><th>Used on eBay from</th></tr></thead><tbody>
 ${rows}
 </tbody></table></div>
-<p class="small muted">eBay Canada prices include shipping and estimated BC sales tax${officials ? '; official prices are before tax' : ''}. A dash means ${officials ? "we haven't checked an official price, or " : ''}there were not enough reliable listings today. Tap a product for its listings, price history and buying tips.</p>
+<p class="small muted">eBay Canada prices include shipping and estimated BC sales tax${officials ? '; official prices are before tax' : ''}. A dash means ${officials ? "we haven't checked an official price, or " : ''}there were not enough reliable listings today. Tap a product for its listings and buying tips.</p>
 <p style="margin-top:18px"><a class="btn btn-brand" href="app/">Search any other product</a></p>
 <h2>More price guides</h2>
 <ul class="guide-list">

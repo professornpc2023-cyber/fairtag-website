@@ -43,7 +43,9 @@ async function search(q) {
     headers: { 'User-Agent': 'FairTag price guides (+https://fairtag.ca)' },
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.json();
+  const data = await res.json();
+  // Prices from these stores may not be kept for longer than 10 minutes, so they never go on a page built once a day.
+  return { ...data, offers: (data.offers ?? []).filter((o) => !o.liveOnly) };
 }
 
 /** Picks the listings that are really this product, then works out the figures for the page. */

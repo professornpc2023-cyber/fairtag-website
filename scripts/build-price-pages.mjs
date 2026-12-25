@@ -45,7 +45,8 @@ async function search(q) {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const data = await res.json();
   // Prices from these stores may not be kept for longer than 10 minutes, so they never go on a page built once a day.
-  return { ...data, offers: (data.offers ?? []).filter((o) => !o.liveOnly) };
+  // Sold-out listings are not a price anyone can pay.
+  return { ...data, offers: (data.offers ?? []).filter((o) => !o.liveOnly && o.availability !== 'out_of_stock') };
 }
 
 /** Picks the listings that are really this product, then works out the figures for the page. */

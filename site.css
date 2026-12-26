@@ -208,6 +208,7 @@ table.offers a{color:var(--brand);font-weight:600;white-space:nowrap}
 .lrow .medal.m2{background:#CBD2DC}.lrow .medal.m3{background:#DDA27A}.lrow .medal.m4{background:transparent;color:var(--muted);border:1.5px solid var(--line)}
 .lrow .where{grid-area:where;font-size:16px;line-height:1.35}
 .lrow .what{grid-area:what;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lrow .what:has(.stock-note){display:block}.lrow .stock-note{display:block;color:light-dark(#8A5200,#F3B451)}
 .lrow .price{grid-area:price;text-align:right;display:flex;flex-direction:column}
 .lrow .price strong{font:800 22px/1.2 "Plus Jakarta Sans",Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lrow.best .price strong{color:light-dark(#0B7A3B,#3DDC84)}

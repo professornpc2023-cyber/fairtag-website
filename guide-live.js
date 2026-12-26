@@ -8,6 +8,8 @@ const api = String(window.FAIRTAG_API || '').replace(/\/$/, '');
 const money = (minor) => new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' }).format(minor / 100);
 const total = (o) => o.total.total.amountMinor;
 const isNew = (o) => o.condition === 'new';
+/** The store's price is live, but whether it has the item could not be confirmed. */
+const unsure = (o) => o.availability === 'unknown';
 const isUsed = (o) => !isNew(o) && o.condition !== 'for_parts' && o.condition !== 'unknown';
 
 function el(tag, cls, text) {
@@ -35,20 +37,24 @@ function row(o, { heading, detail, medal, best }) {
   if (medal !== undefined) { const m = el('span', medal <= 3 ? `medal m${medal}` : 'medal m4', String(medal)); m.setAttribute('aria-label', `Rank ${medal}`); a.append(m); }
   const price = el('span', 'price');
   price.append(el('strong', '', money(total(o))), el('span', 'small muted', storePrice(o)));
-  a.append(el('strong', 'where', heading), el('span', 'what small', detail), price, el('span', 'go', 'View deal'));
+  const what = el('span', 'what small', detail);
+  if (unsure(o)) what.prepend(el('strong', 'stock-note', `Stock not confirmed, check at ${o.source.name}`));
+  a.append(el('strong', 'where', heading), what, price, el('span', 'go', 'View deal'));
   return a;
 }
 
 function render(g, data, province) {
   const stores = storeOffers(g, data);
   const ebay = (selectOffers(g, data) ?? []).filter((o) => o.source?.id === 'ebay');
-  const fresh = stores.filter(isNew).slice(0, 5), used = stores.filter(isUsed)[0];
+  // Only stores with confirmed stock are ranked. The others follow, with a note and no medal.
+  const fresh = stores.filter((o) => isNew(o) && !unsure(o)).slice(0, 5), maybe = stores.filter((o) => isNew(o) && unsure(o)).slice(0, 3);
+  const used = stores.filter((o) => isUsed(o) && !unsure(o))[0] ?? stores.filter(isUsed)[0];
   const ebayNew = ebay.find(isNew), ebayUsed = ebay.find(isUsed);
   const lowest = Math.min(...[fresh[0], ebayNew].filter(Boolean).map(total));
 
   const storeBox = box.querySelector('[data-part=stores]');
   storeBox.replaceChildren();
-  if (fresh.length || used) {
+  if (fresh.length || used || maybe.length) {
     storeBox.append(el('h2', '', 'Stores'));
     const steps = [...new Set(fresh.map(total))];
     for (const o of fresh) {
@@ -56,6 +62,7 @@ function render(g, data, province) {
       storeBox.append(row(o, { heading: o.source.name, detail: plainTitle(o.title), medal: rank, best: total(o) === lowest }));
     }
     if (used) storeBox.append(row(used, { heading: `${used.source.name}, used`, detail: `${plainTitle(used.title)} · ${used.conditionLabel ?? used.condition}` }));
+    for (const o of maybe) storeBox.append(row(o, { heading: o.source.name, detail: plainTitle(o.title) }));
   }
   storeBox.hidden = !storeBox.childElementCount;
 
@@ -66,10 +73,11 @@ function render(g, data, province) {
     if (ebayUsed) ebayBox.append(row(ebayUsed, { heading: 'Used or refurbished from', detail: `${ebayUsed.title} · ${ebayUsed.conditionLabel ?? ebayUsed.condition}` }));
   }
   // Whoever has the lowest new price comes first. Commission plays no part.
-  if (ebayNew && (!fresh.length || total(ebayNew) < total(fresh[0]))) storeBox.before(ebayBox); else ebayBox.before(storeBox);
+  const ebayFirst = fresh.length ? ebayNew && total(ebayNew) < total(fresh[0]) : ebayNew || (ebayUsed && maybe.length);
+  if (ebayFirst) storeBox.before(ebayBox); else ebayBox.before(storeBox);
 
   const time = new Intl.DateTimeFormat('en-CA', { hour: 'numeric', minute: '2-digit' }).format(new Date());
-  box.querySelector('[data-part=status]').textContent = fresh.length || used || ebayNew || ebayUsed
+  box.querySelector('[data-part=status]').textContent = fresh.length || maybe.length || used || ebayNew || ebayUsed
     ? `Checked just now (${time}). Totals include shipping and estimated ${province} sales tax.`
     : 'No reliable listings right now. The prices below are from our last daily check.';
 }

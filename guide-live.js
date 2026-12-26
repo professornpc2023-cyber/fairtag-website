@@ -20,11 +20,12 @@ function el(tag, cls, text) {
 }
 const saved = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
 
-/** "$679.99 + tax", as the store's own page shows it. */
+/** "$679.99 + free shipping + tax": the store's own price and what comes on top. Free is always said, so it never looks forgotten. */
 function storePrice(o) {
-  const ship = o.total.shipping?.amountMinor ?? 0, tax = o.total.tax?.amountMinor ?? 0;
+  const cost = o.total.shipping?.amountMinor, tax = o.total.tax?.amountMinor ?? 0;
+  const ship = cost === undefined ? '' : cost ? `${money(cost)} shipping` : o.total.notes?.includes('Local pickup') ? 'local pickup' : 'free shipping';
   if (!ship && !tax) return '';
-  return `(${[o.priceText, ship ? `${money(ship)} shipping` : '', tax ? 'tax' : ''].filter(Boolean).join(' + ')})`;
+  return `(${[o.priceText, ship, tax ? 'tax' : ''].filter(Boolean).join(' + ')})`;
 }
 
 /** One listing. The whole row is the link, so it is easy to tap. */

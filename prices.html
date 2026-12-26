@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-CA">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CUSt7DZBFmKOEQmpgybuSQ/EPOvMitqLLuV7qHecRiE=' 'sha256-80ofbpsye0RNkcTEFvDqHq3xSd0cOvHLcTBGJxztXWk=' 'sha256-AxhFezktfoFc6nvuwTXfr/8Ce3AviulF3rDvDrBczoE=' https://www.googletagmanager.com https://connect.facebook.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.fairtag.ca https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://www.googletagmanager.com https://www.facebook.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CUSt7DZBFmKOEQmpgybuSQ/EPOvMitqLLuV7qHecRiE=' 'sha256-jHduYQhvcJiCF6lO6PEJmD1BpWkaO8THmLPMAaDMzoU=' 'sha256-AxhFezktfoFc6nvuwTXfr/8Ce3AviulF3rDvDrBczoE=' https://www.googletagmanager.com https://connect.facebook.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.fairtag.ca https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://www.googletagmanager.com https://www.facebook.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta charset="utf-8">
 <meta name="fo-verify" content="eb02b151-1554-4fd9-aeba-5f8172fa687b">
@@ -15,7 +15,7 @@
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@800&display=swap">
-<link rel="stylesheet" href="site.css?v=e1748f53">
+<link rel="stylesheet" href="site.css?v=56176d3b">
 <script>window.FAIRTAG_API="https://api.fairtag.ca";</script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -27,6 +27,8 @@ gtag('consent','default',Object.assign({analytics_storage:'granted'},ads));
 gtag('set','ads_data_redaction',true);
 gtag('js',new Date());
 var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-WJ2M3DW3';document.head.appendChild(s);
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="/v1/out/"]');if(!a)return;
+var id=decodeURIComponent(a.href.split('/v1/out/')[1]||'');try{gtag('event','store_click',{store:a.getAttribute('data-store')||id.split(':')[0],page_type:location.pathname.indexOf('/app')===0?'app':location.pathname==='/'?'home':'price_page'});}catch(x){}},true);
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('set','autoConfig',false,'1028563483085288');fbq('init','1028563483085288');fbq('track','PageView');
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="amazon.ca"]');if(!a)return;
@@ -51,32 +53,35 @@ if(location.pathname.indexOf('/app')!==0){try{gtag('event','amazon_search_click'
 <main id="main">
 <section class="band"><div class="guide">
 <h1>What popular products cost on eBay Canada today</h1>
-<p class="muted">Lowest eBay Canada prices with shipping and estimated BC tax included, checked every morning. Updated December 25, 2026 at 11:47 a.m. PT. The prices in this list are eBay's, and retail stores can be cheaper for new items.</p>
+<p class="muted">Lowest eBay Canada prices with shipping and estimated BC tax included, checked every morning. Updated December 25, 2026 at 11:34 p.m. PT. The prices in this list are eBay's, and retail stores can be cheaper for new items.</p>
 <h2>Consoles and gaming</h2>
 <ul class="guide-list">
-<li><a href="ps5-slim-price-canada.html"><strong>PS5 Slim</strong><span class="small muted">From $1,086.40 on eBay today</span></a></li>
-<li><a href="ps5-pro-price-canada.html"><strong>PS5 Pro</strong><span class="small muted">From $2,042.15 on eBay today</span></a></li>
+<li><a href="ps5-slim-price-canada.html"><strong>PS5 Slim</strong><span class="small muted">From $1,041.49 on eBay today</span></a></li>
+<li><a href="ps5-digital-edition-price-canada.html"><strong>PS5 Digital Edition</strong><span class="small muted">From $1,041.49 on eBay today</span></a></li>
+<li><a href="ps5-pro-price-canada.html"><strong>PS5 Pro</strong><span class="small muted">From $2,041.21 on eBay today</span></a></li>
 <li><a href="nintendo-switch-2-price-canada.html"><strong>Nintendo Switch 2</strong><span class="small muted">From $745.40 on eBay today</span></a></li>
-<li><a href="nintendo-switch-oled-price-canada.html"><strong>Nintendo Switch OLED</strong><span class="small muted">From $248.89 on eBay today</span></a></li>
+<li><a href="nintendo-switch-oled-price-canada.html"><strong>Nintendo Switch OLED</strong><span class="small muted">From $249.08 on eBay today</span></a></li>
 <li><a href="xbox-series-x-price-canada.html"><strong>Xbox Series X</strong><span class="small muted">From $1,192.80 on eBay today</span></a></li>
 <li><a href="xbox-series-s-price-canada.html"><strong>Xbox Series S</strong><span class="small muted">From $823.19 on eBay today</span></a></li>
 <li><a href="steam-deck-oled-price-canada.html"><strong>Steam Deck OLED</strong><span class="small muted">From $1,131.19 on eBay today</span></a></li>
-<li><a href="dualsense-controller-price-canada.html"><strong>DualSense controller</strong><span class="small muted">From $61.59 on eBay today</span></a></li>
-<li><a href="rog-ally-price-canada.html"><strong>ROG Ally</strong><span class="small muted">See today's prices</span></a></li>
+<li><a href="dualsense-controller-price-canada.html"><strong>DualSense controller</strong><span class="small muted">From $64.96 on eBay today</span></a></li>
+<li><a href="rog-ally-price-canada.html"><strong>ROG Ally</strong><span class="small muted">From $843.16 on eBay today</span></a></li>
 <li><a href="meta-quest-3s-price-canada.html"><strong>Meta Quest 3S</strong><span class="small muted">From $403.19 on eBay today</span></a></li>
-<li><a href="meta-quest-3-price-canada.html"><strong>Meta Quest 3</strong><span class="small muted">From $823.64 on eBay today</span></a></li>
-<li><a href="xbox-series-controller-price-canada.html"><strong>Xbox controller</strong><span class="small muted">From $51.50 on eBay today</span></a></li>
+<li><a href="meta-quest-3-price-canada.html"><strong>Meta Quest 3</strong><span class="small muted">From $917.81 on eBay today</span></a></li>
+<li><a href="xbox-series-controller-price-canada.html"><strong>Xbox controller</strong><span class="small muted">From $83.14 on eBay today</span></a></li>
 </ul>
 <p><a class="more" href="gaming-console-prices-canada.html">Compare all consoles in one table →</a></p>
 <h2>Phones</h2>
 <ul class="guide-list">
-<li><a href="iphone-17-256gb-price-canada.html"><strong>iPhone 17 256GB</strong><span class="small muted">From $1,161.92 on eBay today</span></a></li>
+<li><a href="iphone-17-256gb-price-canada.html"><strong>iPhone 17 256GB</strong><span class="small muted">From $1,162.82 on eBay today</span></a></li>
+<li><a href="iphone-18-pro-256gb-price-canada.html"><strong>iPhone 18 Pro 256GB</strong><span class="small muted">From $2,044.55 on eBay today</span></a></li>
 <li><a href="iphone-16-128gb-price-canada.html"><strong>iPhone 16 128GB</strong><span class="small muted">From $694.34 on eBay today</span></a></li>
 <li><a href="iphone-16-pro-256gb-price-canada.html"><strong>iPhone 16 Pro 256GB</strong><span class="small muted">From $1,075.19 on eBay today</span></a></li>
 <li><a href="iphone-16-pro-max-256gb-price-canada.html"><strong>iPhone 16 Pro Max 256GB</strong><span class="small muted">From $838.88 on eBay today</span></a></li>
 <li><a href="iphone-15-128gb-price-canada.html"><strong>iPhone 15 128GB</strong><span class="small muted">From $470.34 on eBay today</span></a></li>
 <li><a href="samsung-galaxy-s25-price-canada.html"><strong>Galaxy S25</strong><span class="small muted">See today's prices</span></a></li>
 <li><a href="samsung-galaxy-s25-ultra-price-canada.html"><strong>Galaxy S25 Ultra</strong><span class="small muted">From $821.78 on eBay today</span></a></li>
+<li><a href="samsung-galaxy-s26-price-canada.html"><strong>Galaxy S26</strong><span class="small muted">From $1,097.54 on eBay today</span></a></li>
 <li><a href="google-pixel-9-price-canada.html"><strong>Pixel 9</strong><span class="small muted">From $386.40 on eBay today</span></a></li>
 <li><a href="iphone-14-128gb-price-canada.html"><strong>iPhone 14 128GB</strong><span class="small muted">From $447.94 on eBay today</span></a></li>
 <li><a href="iphone-13-128gb-price-canada.html"><strong>iPhone 13 128GB</strong><span class="small muted">From $347.19 on eBay today</span></a></li>
@@ -85,35 +90,37 @@ if(location.pathname.indexOf('/app')!==0){try{gtag('event','amazon_search_click'
 <p><a class="more" href="phone-prices-canada.html">Compare all phones in one table →</a></p>
 <h2>Headphones</h2>
 <ul class="guide-list">
-<li><a href="sony-wh-1000xm5-price-canada.html"><strong>Sony WH-1000XM5</strong><span class="small muted">From $170.74 on eBay today</span></a></li>
-<li><a href="sony-wh-1000xm4-price-canada.html"><strong>Sony WH-1000XM4</strong><span class="small muted">From $162.88 on eBay today</span></a></li>
-<li><a href="bose-quietcomfort-ultra-price-canada.html"><strong>Bose QuietComfort Ultra</strong><span class="small muted">From $228.51 on eBay today</span></a></li>
-<li><a href="airpods-4-price-canada.html"><strong>AirPods 4</strong><span class="small muted">From $111.08 on eBay today</span></a></li>
-<li><a href="beats-studio-pro-price-canada.html"><strong>Beats Studio Pro</strong><span class="small muted">From $145.59 on eBay today</span></a></li>
+<li><a href="sony-wh-1000xm5-price-canada.html"><strong>Sony WH-1000XM5</strong><span class="small muted">From $170.88 on eBay today</span></a></li>
+<li><a href="sony-wh-1000xm6-price-canada.html"><strong>Sony WH-1000XM6</strong><span class="small muted">From $363.99 on eBay today</span></a></li>
+<li><a href="sony-wh-1000xm4-price-canada.html"><strong>Sony WH-1000XM4</strong><span class="small muted">From $164.90 on eBay today</span></a></li>
+<li><a href="bose-quietcomfort-ultra-price-canada.html"><strong>Bose QuietComfort Ultra</strong><span class="small muted">From $228.68 on eBay today</span></a></li>
+<li><a href="airpods-4-price-canada.html"><strong>AirPods 4</strong><span class="small muted">From $111.17 on eBay today</span></a></li>
+<li><a href="beats-studio-pro-price-canada.html"><strong>Beats Studio Pro</strong><span class="small muted">From $196.43 on eBay today</span></a></li>
 </ul>
 <h2>Graphics cards</h2>
 <ul class="guide-list">
-<li><a href="rtx-5080-price-canada.html"><strong>RTX 5080</strong><span class="small muted">From $2,969.99 on eBay today</span></a></li>
+<li><a href="rtx-5080-price-canada.html"><strong>RTX 5080</strong><span class="small muted">From $2,972.27 on eBay today</span></a></li>
 <li><a href="rtx-5070-ti-price-canada.html"><strong>RTX 5070 Ti</strong><span class="small muted">From $2,184.00 on eBay today</span></a></li>
-<li><a href="rtx-5070-price-canada.html"><strong>RTX 5070</strong><span class="small muted">From $1,529.29 on eBay today</span></a></li>
-<li><a href="rtx-4070-super-price-canada.html"><strong>RTX 4070 Super</strong><span class="small muted">From $1,444.69 on eBay today</span></a></li>
-<li><a href="rtx-4060-ti-price-canada.html"><strong>RTX 4060 Ti</strong><span class="small muted">From $619.93 on eBay today</span></a></li>
+<li><a href="rtx-5070-price-canada.html"><strong>RTX 5070</strong><span class="small muted">From $1,541.98 on eBay today</span></a></li>
+<li><a href="rtx-4070-super-price-canada.html"><strong>RTX 4070 Super</strong><span class="small muted">From $1,445.80 on eBay today</span></a></li>
+<li><a href="rtx-5060-ti-price-canada.html"><strong>RTX 5060 Ti</strong><span class="small muted">From $862.39 on eBay today</span></a></li>
+<li><a href="rtx-4060-ti-price-canada.html"><strong>RTX 4060 Ti</strong><span class="small muted">From $619.65 on eBay today</span></a></li>
 <li><a href="rtx-4060-price-canada.html"><strong>RTX 4060</strong><span class="small muted">From $554.40 on eBay today</span></a></li>
-<li><a href="rtx-3060-price-canada.html"><strong>RTX 3060</strong><span class="small muted">From $592.68 on eBay today</span></a></li>
-<li><a href="rx-9070-xt-price-canada.html"><strong>RX 9070 XT</strong><span class="small muted">From $1,675.35 on eBay today</span></a></li>
-<li><a href="rx-7800-xt-price-canada.html"><strong>RX 7800 XT</strong><span class="small muted">From $1,173.24 on eBay today</span></a></li>
+<li><a href="rtx-3060-price-canada.html"><strong>RTX 3060</strong><span class="small muted">From $604.79 on eBay today</span></a></li>
+<li><a href="rx-9070-xt-price-canada.html"><strong>RX 9070 XT</strong><span class="small muted">From $1,676.64 on eBay today</span></a></li>
+<li><a href="rx-7800-xt-price-canada.html"><strong>RX 7800 XT</strong><span class="small muted">From $1,190.15 on eBay today</span></a></li>
 </ul>
 <p><a class="more" href="graphics-card-prices-canada.html">Compare all graphics cards in one table →</a></p>
 <h2>Computer memory (RAM)</h2>
 <ul class="guide-list">
-<li><a href="ddr5-32gb-price-canada.html"><strong>32GB DDR5 RAM</strong><span class="small muted">From $713.48 on eBay today</span></a></li>
-<li><a href="ddr4-32gb-price-canada.html"><strong>32GB DDR4 RAM</strong><span class="small muted">From $287.67 on eBay today</span></a></li>
+<li><a href="ddr5-32gb-price-canada.html"><strong>32GB DDR5 RAM</strong><span class="small muted">From $806.38 on eBay today</span></a></li>
+<li><a href="ddr4-32gb-price-canada.html"><strong>32GB DDR4 RAM</strong><span class="small muted">See today's prices</span></a></li>
 <li><a href="ddr4-16gb-price-canada.html"><strong>16GB DDR4 RAM</strong><span class="small muted">From $100.79 on eBay today</span></a></li>
 </ul>
 <p><a class="more" href="ram-prices-canada.html">Compare all RAM in one table →</a></p>
 <h2>Watches and wearables</h2>
 <ul class="guide-list">
-<li><a href="apple-watch-se-price-canada.html"><strong>Apple Watch SE</strong><span class="small muted">From $128.80 on eBay today</span></a></li>
+<li><a href="apple-watch-se-price-canada.html"><strong>Apple Watch SE</strong><span class="small muted">From $125.68 on eBay today</span></a></li>
 </ul>
 <h2>Tablets and accessories</h2>
 <ul class="guide-list">
@@ -121,7 +128,7 @@ if(location.pathname.indexOf('/app')!==0){try{gtag('event','amazon_search_click'
 </ul>
 <h2>Home</h2>
 <ul class="guide-list">
-<li><a href="dyson-v15-detect-price-canada.html"><strong>Dyson V15 Detect</strong><span class="small muted">From $788.20 on eBay today</span></a></li>
+<li><a href="dyson-v15-detect-price-canada.html"><strong>Dyson V15 Detect</strong><span class="small muted">From $788.80 on eBay today</span></a></li>
 </ul>
 <p class="small muted" style="margin-top:28px">Want something else? <a href="app/">Search any product on FairTag</a>.</p>
 </div></section>

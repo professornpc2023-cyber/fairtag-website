@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-80ofbpsye0RNkcTEFvDqHq3xSd0cOvHLcTBGJxztXWk=' https://www.googletagmanager.com https://connect.facebook.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.fairtag.ca https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://www.googletagmanager.com https://www.facebook.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jHduYQhvcJiCF6lO6PEJmD1BpWkaO8THmLPMAaDMzoU=' https://www.googletagmanager.com https://connect.facebook.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.fairtag.ca https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://www.googletagmanager.com https://www.facebook.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -13,6 +13,8 @@ gtag('consent','default',Object.assign({analytics_storage:'granted'},ads));
 gtag('set','ads_data_redaction',true);
 gtag('js',new Date());
 var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-WJ2M3DW3';document.head.appendChild(s);
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="/v1/out/"]');if(!a)return;
+var id=decodeURIComponent(a.href.split('/v1/out/')[1]||'');try{gtag('event','store_click',{store:a.getAttribute('data-store')||id.split(':')[0],page_type:location.pathname.indexOf('/app')===0?'app':location.pathname==='/'?'home':'price_page'});}catch(x){}},true);
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('set','autoConfig',false,'1028563483085288');fbq('init','1028563483085288');fbq('track','PageView');
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="amazon.ca"]');if(!a)return;
@@ -51,6 +53,6 @@ if(location.pathname.indexOf('/app')!==0){try{gtag('event','amazon_search_click'
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/app/_expo/static/js/web/__expo-metro-runtime-b6df207378fad70f7d5676de945fdb11.js" defer></script><script src="/app/_expo/static/js/web/__common-493793d14fa69a0783de222e1f123991.js" defer></script><script src="/app/_expo/static/js/web/entry-4cbe8e56fd9a2126ec7d200680206be6.js" defer></script>
+  <script src="/app/_expo/static/js/web/__expo-metro-runtime-b6df207378fad70f7d5676de945fdb11.js" defer></script><script src="/app/_expo/static/js/web/__common-51766b5b14d60655ef110055b9f5e08a.js" defer></script><script src="/app/_expo/static/js/web/entry-bb54a91f7b4c0799cf8bf850de267833.js" defer></script>
 </body>
 </html>

@@ -1,4 +1,5 @@
-// Picks the listings a price guide can stand behind. Shared by build-price-pages.mjs and its tests.
+// Picks the listings a price guide can stand behind. Shared by build-price-pages.mjs (daily), the live
+// box on each guide (guide-live.js, in the visitor's browser) and the tests.
 //
 // Two modes:
 // - "group" (default): uses the one product group FairTag built for the search whose title matches the guide,
@@ -48,4 +49,35 @@ export function selectOffers(g, data) {
     offers = group.offerIds.map((id) => byId.get(id)).filter(Boolean).filter(clean);
   }
   return offers.sort((a, b) => total(a) - total(b));
+}
+
+// A store's search also returns things that go with the product, or that only contain it.
+const EXTRAS = {
+  Phones: ['case', 'étui', 'etui', 'coque', 'housse', 'cover', 'protector', 'protecteur', 'skin', 'holster', 'lens', 'mount', 'charger', 'cable'],
+  'Graphics cards': ['laptop', 'notebook', 'portable', 'desktop', 'gaming pc', 'tower', 'workstation', 'windows 11', 'ryzen', 'core i', 'core ultra', 'core™', 'motherboard', 'monitor', 'mini pc', 'nuc', 'rog gr70'],
+  'Computer memory (RAM)': ['laptop', 'desktop', 'copilot', 'expertbook', 'notebook', 'mini pc'],
+  'Consoles and gaming': ['controller for', 'manette', 'stereo headset', 'wired headset', 'wireless headset', 'gaming headset', 'casque', 'case', 'étui', 'charging', 'charge kit', 'dock', 'skin', 'stand', 'grip', 'cable', 'adapter', 'memory card', 'microsd', 'gift card', 'camera', 'faceplate'],
+};
+
+/** Other stores' own listings of this product (never eBay's), cheapest first. */
+export function storeOffers(g, data) {
+  const extras = EXTRAS[g.category] ?? [];
+  const word = (t, w) => new RegExp(`(^|[^a-zà-ÿ])${w}([^a-zà-ÿ]|$)`, 'i').test(t);
+  const own = String(g.name).toLowerCase();
+  const fits = (o) => titleMatches({ ...g, mode: 'listings', exclude: g.storeExclude ?? g.exclude }, o.title) && !extras.some((w) => !own.includes(w) && word(o.title.toLowerCase(), w));
+  const all = (data.offers ?? []).filter(clean);
+  const stores = all.filter((o) => o.source?.id !== 'ebay' && fits(o));
+  if (!stores.length) return [];
+  // Compared with every listing of the product, eBay's included: far below is an accessory, far above is a bundle or a whole PC.
+  const totals = [...stores, ...(selectOffers(g, data) ?? []).filter((o) => o.source?.id === 'ebay')].map(total).sort((a, b) => a - b);
+  const median = totals[Math.floor(totals.length / 2)];
+  return stores.filter((o) => total(o) >= 0.4 * median && total(o) <= 2.5 * median).sort((a, b) => total(a) - total(b));
+}
+
+/** "Nintendo | Switch 2 System | 045496885816" → "Switch 2 System": store codes and repeated brands help nobody. */
+export function plainTitle(title) {
+  const parts = String(title).replace(/^[/\s]+/, '').split(/\s*\|\s*/).map((x) => x.replace(/\s*\((?:\d{4,})\)/g, '').trim()).filter(Boolean);
+  const longest = parts.slice(0, 2).reduce((a, b) => (b.length > a.length ? b : a), '');
+  const brand = parts[0] ?? '', known = longest.toLowerCase().includes(brand.toLowerCase()) || brand.length > 14 || brand.length < 3;
+  return parts.length < 2 ? parts[0] ?? '' : known ? longest : `${brand} ${longest}`;
 }

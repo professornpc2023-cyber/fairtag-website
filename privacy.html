@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-CA">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CUSt7DZBFmKOEQmpgybuSQ/EPOvMitqLLuV7qHecRiE=' 'sha256-80ofbpsye0RNkcTEFvDqHq3xSd0cOvHLcTBGJxztXWk=' 'sha256-AxhFezktfoFc6nvuwTXfr/8Ce3AviulF3rDvDrBczoE=' https://www.googletagmanager.com https://connect.facebook.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.fairtag.ca https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://www.googletagmanager.com https://www.facebook.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CUSt7DZBFmKOEQmpgybuSQ/EPOvMitqLLuV7qHecRiE=' 'sha256-jHduYQhvcJiCF6lO6PEJmD1BpWkaO8THmLPMAaDMzoU=' 'sha256-AxhFezktfoFc6nvuwTXfr/8Ce3AviulF3rDvDrBczoE=' https://www.googletagmanager.com https://connect.facebook.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.fairtag.ca https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://www.googletagmanager.com https://www.facebook.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta charset="utf-8">
 <meta name="fo-verify" content="eb02b151-1554-4fd9-aeba-5f8172fa687b">
@@ -15,7 +15,7 @@
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@800&display=swap">
-<link rel="stylesheet" href="site.css?v=e1748f53">
+<link rel="stylesheet" href="site.css?v=56176d3b">
 <script>window.FAIRTAG_API="https://api.fairtag.ca";</script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -27,6 +27,8 @@ gtag('consent','default',Object.assign({analytics_storage:'granted'},ads));
 gtag('set','ads_data_redaction',true);
 gtag('js',new Date());
 var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-WJ2M3DW3';document.head.appendChild(s);
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="/v1/out/"]');if(!a)return;
+var id=decodeURIComponent(a.href.split('/v1/out/')[1]||'');try{gtag('event','store_click',{store:a.getAttribute('data-store')||id.split(':')[0],page_type:location.pathname.indexOf('/app')===0?'app':location.pathname==='/'?'home':'price_page'});}catch(x){}},true);
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('set','autoConfig',false,'1028563483085288');fbq('init','1028563483085288');fbq('track','PageView');
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="amazon.ca"]');if(!a)return;
@@ -50,7 +52,7 @@ if(location.pathname.indexOf('/app')!==0){try{gtag('event','amazon_search_click'
 </div></header>
 <main id="main">
 <section class="band"><div class="doc"><h1>Privacy Policy</h1>
-<p><em>Last updated: 2026-12-24</em> · Contact: Privacy Officer, <a href="mailto:privacy@fairtag.ca">privacy@fairtag.ca</a></p>
+<p><em>Last updated: 2026-12-25</em> · Contact: Privacy Officer, <a href="mailto:privacy@fairtag.ca">privacy@fairtag.ca</a></p>
 <p><strong>Who we are.</strong> 1576597 B.C. LTD., operating as FairTag, British Columbia, Canada (&quot;we&quot;). We run the FairTag website, app and ChatGPT connection, which compare offers from online stores and marketplaces. We do not sell products or process payments.</p>
 <p><strong>What we collect and why</strong></p>
 <ul>
@@ -61,6 +63,7 @@ if(location.pathname.indexOf('/app')!==0){try{gtag('event','amazon_search_click'
 <li><strong>Search history</strong> (optional, you can turn it off and clear it; deleted after 180 days).</li>
 <li><strong>Push notification token</strong> — to send alerts you created.</li>
 <li><strong>Prices from Shopify stores:</strong> to find live prices at some Canadian stores, our server sends the product you searched for (and any price limit) to Shopify&#39;s product catalog. We do not send your name, account, address or IP address. When you open one of these stores, Shopify and the store handle your visit under their own privacy policies.</li>
+<li><strong>Price-drop email:</strong> if you sign up on a price page, we keep your email address, when you agreed and when you confirmed it. We use it only to send that email, once a week at most. Every message has an unsubscribe link. Addresses that are never confirmed are deleted after 30 days. After you unsubscribe, we keep a record of your consent for up to 3 years, because Canada&#39;s anti-spam law asks senders to be able to prove it.</li>
 <li><strong>Clicks to stores</strong> — to measure which stores are useful and to receive affiliate commissions. Stores may set their own cookies when you visit them; their policies apply.</li>
 <li><strong>Aggregated, anonymous search statistics</strong> (no account link) — to improve search.</li>
 <li><strong>Website and web-app visits (Google Analytics):</strong> pages viewed, searches typed on the site, links clicked, approximate region, and device and browser type — to count visitors and improve FairTag. Google Analytics uses cookies. We turned off Google&#39;s advertising features and sharing of this data for Google&#39;s own purposes. Visitors in Quebec start with analytics cookies off. You can turn analytics off at any time with the &quot;Turn off analytics&quot; link at the bottom of every page of fairtag.ca.</li>

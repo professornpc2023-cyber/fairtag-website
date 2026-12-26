@@ -7,10 +7,11 @@
 //   or pre-built PCs), and listings that FairTag flags as priced far below similar ones, listings for parts, and
 //   listings with unknown shipping are left out.
 // - If a search fails, the previous page stays as it was rather than being blanked or filled with guesses.
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { selectOffers } from './guide-select.mjs';
+import { plainTitle, selectOffers } from './guide-select.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const conf = JSON.parse(readFileSync(join(root, '_templates', 'price-guides.json'), 'utf8'));
@@ -100,24 +101,13 @@ const STORES = {
   memoryexpress: ['Memory Express', (q) => `https://www.memoryexpress.com/Search/Products?Search=${q}`],
   visions: ['Visions', (q) => `https://www.visions.ca/catalogsearch/result/?q=${q}`],
 };
-// Products people usually buy new, where store prices are often lower than eBay sellers' asking prices.
-const STORE_FIRST = new Set(['Consoles and gaming', 'Graphics cards', 'Computer memory (RAM)']);
-const storeFirst = (g) => g.storeFirst ?? STORE_FIRST.has(g.category);
 function storeButtons(g) {
   const q = encodeURIComponent(g.storeQuery ?? g.query);
   return (g.stores ?? ['bestbuy', 'walmart', 'amazon']).filter((id) => STORES[id] && id !== 'amazon').map((id) => {
     const [name, url] = STORES[id];
     return `<a href="${esc(url(q))}" rel="${rel(id)}" target="_blank">${name} ↗</a>`;
-  }).join('\n');
+  }).join(' ');
 }
-function storeFirstBox(g) {
-  return `<div class="store-first">
-<h2>Buying new? Check store prices first</h2>
-<p>New ${esc(g.short)} units can cost less at stores than from eBay sellers. FairTag doesn't compare these stores' prices yet, so these buttons open each store's own search:</p>
-<p class="store-buttons">${storeButtons(g)}</p>
-</div>`;
-}
-
 /**
  * A clearly labelled Amazon.ca button. It is a store link with a commission note, kept apart from the compared listings:
  * it never changes their order, and it shows no Amazon price because we don't have a live one.
@@ -166,6 +156,7 @@ function taxTable(g) {
   const { options } = g.official;
   const heads = options.length === 1 ? '<th>Price with tax</th>' : options.map(([n]) => `<th>${esc(n)}</th>`).join('');
   return `<h2>${esc(g.short)} price with tax, by province</h2>
+${officialPrice(g)}
 <div class="table-scroll"><table class="offers"><thead><tr><th>Province</th><th${options.length > 1 ? ' class="cond"' : ''}>Tax</th>${heads}</tr></thead><tbody>
 ${TAX.map(([p, r]) => `<tr><td>${p}</td><td${options.length > 1 ? ' class="cond"' : ''}>${r}%</td>${options.map(([, m]) => `<td class="num">${money(Math.round(m * (1 + r / 100)))}</td>`).join('')}</tr>`).join('\n')}
 </tbody></table></div>
@@ -187,17 +178,9 @@ const crumbData = (g) => { const h = hubFor(g); return breadcrumbs([['Price guid
 function officialMeta(g) {
   const min = officialMin(g), from = g.official.options.length > 1 ? 'from ' : '';
   return {
-    title: `${g.short} price in Canada: ${from}${short(min)} + best price today`,
-    description: `The ${g.short} costs ${from}${money(min)} in Canada before tax: ${money(withTax(min, 'British Columbia'))} in BC, ${money(withTax(min, 'Ontario'))} in Ontario, ${money(withTax(min, 'Quebec'))} in Quebec. See today's cheapest new and used listings.`,
+    title: `Best ${g.short} price in Canada today (${from}${short(min)})`,
+    description: `Compare ${g.short} prices at Canadian stores and eBay, with tax for your province. Official price ${from}${money(min)}: ${money(withTax(min, 'British Columbia'))} in BC, ${money(withTax(min, 'Ontario'))} in Ontario with tax.`,
   };
-}
-
-function storeLinks(g) {
-  const q = encodeURIComponent(g.storeQuery ?? g.query);
-  return (g.stores ?? ['bestbuy', 'walmart', 'amazon']).filter((id) => STORES[id] && id !== 'amazon').map((id) => {
-    const [name, url] = STORES[id];
-    return `<a href="${esc(url(q))}" rel="${rel(id)}" target="_blank">Search ${name} ↗</a>`;
-  }).join(' · ');
 }
 
 /** Up to eight other guides: the next ones in the same category, so every page gets links from its neighbours. */
@@ -222,7 +205,7 @@ function answers(g, a, history) {
   }
   if (g.official && a.newMin) {
     const store = withTax(officialMin(g), 'British Columbia'), diff = a.newMin - store;
-    out.push([`Is it cheaper on eBay or at a store?`, diff > 0
+    out.push([`Where is the best place to buy the ${g.short} in Canada?`, diff > 0
       ? `For a new one, a store selling at the official price is cheaper today, if you can find it in stock. The lowest new listing on eBay Canada is ${sum(a.newMin)} with shipping and tax, about ${sum(diff)} more than the official price${g.official.options.length > 1 ? ' of the cheapest version' : ''} with BC tax${a.usedMin && a.usedMin < store ? `. A used one starts at ${sum(a.usedMin)}` : ''}.`
       : `Today the lowest new listing on eBay Canada is ${sum(a.newMin)} with shipping and tax, about ${sum(-diff)} less than the official price${g.official.options.length > 1 ? ' of the cheapest version' : ''} with BC tax. Check the seller's rating and the warranty before you buy.`]);
   }
@@ -251,13 +234,70 @@ ${offers.slice(0, 5).map((o) => `<tr>
   }).join('\n');
 }
 
+// Changes with the live script, so returning visitors never run an old saved copy with a new page.
+const liveV = ['guide-live.js', 'scripts/guide-select.mjs'].reduce((h, f) => (existsSync(join(root, f)) ? h.update(readFileSync(join(root, f))) : h), createHash('sha256')).digest('hex').slice(0, 8);
+const PROVINCES = [['BC', 'BC'], ['AB', 'Alberta'], ['MB', 'Manitoba'], ['NB', 'New Brunswick'], ['NL', 'Newfoundland'], ['NS', 'Nova Scotia'], ['NT', 'NWT'], ['NU', 'Nunavut'], ['ON', 'Ontario'], ['PE', 'PEI'], ['QC', 'Quebec'], ['SK', 'Saskatchewan'], ['YT', 'Yukon']];
+
+/** One listing in the box at the top; guide-live.js builds the same row from live prices. */
+function liveRow(o, heading, best = false) {
+  const used = isNew(o) ? '' : ` · ${o.conditionLabel ?? o.condition}`;
+  return `<a class="lrow plain${best ? ' best' : ''}" href="${esc(outLink(o))}" target="_blank" rel="nofollow sponsored noopener" data-store="${esc(o.source?.id ?? '')}"><strong class="where">${esc(heading)}</strong><span class="what small">${esc(plainTitle(o.title))}${esc(used)}</span><span class="price"><strong>${money(total(o))}</strong></span><span class="go">View deal</span></a>`;
+}
+
+/**
+ * The first thing on every guide: where to buy it now, ranked by total. Built once a day from prices we may keep, then
+ * refreshed in the visitor's browser with today's prices and stock from every store we compare.
+ * eBay stands in its own box, as its licence asks. Amazon is a link without a price, because we don't have a live one.
+ */
+function liveBox(g, a) {
+  const guide = { query: g.query, name: g.name, category: g.category, match: g.match, exclude: g.exclude, storeExclude: g.storeExclude, mode: g.mode, singleCapacity: g.singleCapacity };
+  const ebay = a?.offers ?? [], eNew = ebay.find(isNew), eUsed = ebay.find(isUsed);
+  const stores = (a?.stores ?? []).map((s) => s.offers[0]).sort((x, y) => total(x) - total(y)).slice(0, 3);
+  // A store selling at the official price often beats eBay; while store prices load, eBay's is then not called the best.
+  const official = g.official ? withTax(officialMin(g), 'British Columbia') : Infinity;
+  const low = Math.min(official, ...[stores[0], eNew].filter(Boolean).map(total));
+  const storePart = `<div data-part="stores"${stores.length ? '' : ' hidden'}>${stores.length ? `<h2>Stores</h2>${stores.map((o) => liveRow(o, o.source.name, total(o) === low)).join('')}` : ''}</div>`;
+  const ebayPart = `<div data-part="ebay">${eNew || eUsed ? `<h2>eBay Canada</h2>${eNew ? liveRow(eNew, 'New from', total(eNew) === low) : ''}${eUsed ? liveRow(eUsed, 'Used or refurbished from') : ''}` : ''}</div>`;
+  const ebayFirst = eNew && total(eNew) < Math.min(official, stores.length ? total(stores[0]) : Infinity);
+  const others = storeButtons(g);
+  return `<section class="live" id="live" aria-label="Best prices now" data-guide="${esc(JSON.stringify(guide))}">
+<div class="live-head"><p class="small" data-part="status" role="status">${a?.checked ? `Checked ${esc(when(a.checked))}. Totals include shipping and estimated BC sales tax.` : 'Prices load here when a store has it.'}</p>
+<label class="province small" hidden>Tax for <select>${PROVINCES.map(([c, n]) => `<option value="${c}">${n}</option>`).join('')}</select></label></div>
+${ebayFirst ? ebayPart + storePart : storePart + ebayPart}
+${amazonCard(g)}
+${others ? `<p class="also small muted">We can't compare these stores' prices yet. Search them yourself: ${others}</p>` : ''}
+</section>`;
+}
+const liveScript = `<script type="module" src="guide-live.js?v=${liveV}"></script>`;
+
+/** Sign-up for the weekly price-drop email. Shown only when the live script runs, because it needs the API. */
+const emailForm = (g) => `<form id="deals-email" class="deals-email" hidden>
+<h2>Get real price drops by email</h2>
+<p>At most one email a week, with drops we checked ourselves on products like the ${esc(g.short)}.</p>
+<label>Email<input type="email" name="email" required autocomplete="email" maxlength="254"></label>
+<label class="consent"><input type="checkbox" name="consent" required><span>Yes, FairTag may email me price drops once a week at most. I can unsubscribe at any time.</span></label>
+<button class="btn btn-brand" type="submit">Sign me up</button>
+<p class="msg" role="status"></p>
+<p class="small muted">Sent by 1576597 B.C. LTD., operating as FairTag, #155 - 2851 Simpson Road, Richmond, BC V6X 2R2, hello@fairtag.ca. See our <a href="privacy.html">privacy policy</a>.</p>
+</form>`;
+
+/** One sentence that answers "how much is it, with tax?" before anything else. */
+function answerLine(g, a) {
+  if (g.official) {
+    const min = officialMin(g), more = g.official.options.length > 1;
+    return `<p class="answer">The official price ${more ? 'starts at' : 'is'} <strong>${money(min)}</strong> before tax. With tax that is ${money(withTax(min, 'British Columbia'))} in BC, ${money(withTax(min, 'Ontario'))} in Ontario, ${money(withTax(min, 'Quebec'))} in Quebec and ${money(Math.round(min * 1.05))} in Alberta.</p>`;
+  }
+  if (!a?.newMin && !a?.usedMin) return '';
+  const parts = [a.newMin && `<strong>${money(a.newMin)}</strong> new`, a.usedMin && `<strong>${money(a.usedMin)}</strong> used or refurbished`].filter(Boolean);
+  return `<p class="answer">On eBay Canada it starts at ${parts.join(' and ')}, with shipping and BC tax. Stores can be cheaper for a new one, so compare both.</p>`;
+}
+
 function guidePage(g, a, history, others) {
   const names = a.stores.map((s) => `${s.name} Canada`);
-  const cheaper = a.stores.some((s) => a.newMin === null || total(s.offers[0]) < a.newMin);
   const lowest = a.offers[0];
   const shipTax = lowest.price?.currency === 'CAD' ? total(lowest) - lowest.price.amountMinor : 0;
   const saving = a.newMin && a.usedMin && a.usedMin < a.newMin ? Math.round((1 - a.usedMin / a.newMin) * 100) : null;
-  const rows = a.offers.slice(0, 8).map((o) => `<tr>
+  const rows = a.offers.slice(0, 6).map((o) => `<tr>
   <td class="t">${esc(o.title)}<div class="small muted"><span class="cond-inline">${esc(o.conditionLabel ?? o.condition)} · </span>${esc(o.source?.name ?? '')} · ${esc(o.seller?.name ?? 'Seller')}</div></td>
   <td class="cond">${esc(o.conditionLabel ?? o.condition)}</td>
   <td class="num">${money(total(o))}</td>
@@ -272,28 +312,20 @@ ${past.slice().reverse().slice(0, 14).map((r) => `<tr><td style="white-space:now
 
   const body = `<section class="band"><div class="guide">
 ${crumbs(g)}
-<h1>${esc(g.name)} price in Canada today</h1>
-<p class="muted">Lowest eBay Canada totals with shipping and tax, plus store links. Last checked ${esc(when(a.checked))}</p>
-${officialPrice(g)}
-${amazonCard(g)}
+<h1>Best ${esc(g.name)} price in Canada today</h1>
+${answerLine(g, a)}
+${liveBox(g, a)}
 ${dealBox(g)}
-<div class="pricebox">
-  <div class="best"><span class="label">Lowest on eBay Canada today</span><strong>${money(total(lowest))}</strong><span class="small muted">${esc(lowest.conditionLabel ?? lowest.condition)} · ${esc(lowest.source?.name ?? '')}</span></div>
-  <div><span class="label">New on eBay from</span><strong>${a.newMin ? money(a.newMin) : '—'}</strong>${a.newMin ? '' : '<span class="small muted">No new listings today</span>'}</div>
-  <div><span class="label">Used or refurbished on eBay from</span><strong>${a.usedMin ? money(a.usedMin) : '—'}</strong>${a.usedMin ? '' : '<span class="small muted">No used listings today</span>'}</div>
-</div>
-${cheaper ? storeBoxes(g, a) : ''}
-${storeFirst(g) ? storeFirstBox(g) : ''}
-<p class="small muted">Totals include shipping and estimated BC sales tax. Based on ${a.offers.length} current listings from ${a.sellers} sellers on eBay Canada. Listings priced far below similar ones, listings for parts, and listings with unknown shipping are left out.</p>
+<p class="small muted">Today's eBay figures come from ${a.offers.length} listings by ${a.sellers} sellers, checked ${esc(when(a.checked))}. Listings priced far below similar ones, listings for parts, and listings with unknown shipping are left out.</p>
 ${g.note ? `<p class="small muted">${esc(g.note)}</p>` : ''}
-${storeFirst(g) ? '' : `<div class="store-note"><p><strong>This page covers ${esc(names.length ? `eBay Canada and ${names.join(' and ')}` : 'eBay Canada only')} for now.</strong> Retail stores can sell new units for less than eBay sellers, so check them before you buy new:</p>
-<p class="store-links">${storeLinks(g)}</p></div>`}
-<h2>Cheapest ${esc(g.short)} listings on eBay right now</h2>
+<h2>Cheapest ${esc(g.short)} listings on eBay Canada</h2>
 <div class="table-scroll"><table class="offers"><thead><tr><th>Listing</th><th class="cond">Condition</th><th>Total</th><th><span class="sr-only">Link</span></th></tr></thead><tbody>
 ${rows}
 </tbody></table></div>
-<p style="margin-top:14px"><a class="btn btn-brand" href="${appLink(g.query)}">Compare every ${esc(g.short)} price live</a></p>
-${cheaper ? '' : storeBoxes(g, a)}
+<p style="margin-top:14px"><a class="btn btn-brand" href="${appLink(g.query)}">Compare every listing live</a></p>
+${storeBoxes(g, a)}
+
+${emailForm(g)}
 
 ${answers(g, a, history)}
 
@@ -326,31 +358,28 @@ ${others.map((o) => `<li><a href="${fileFor(o)}"><strong>${esc(o.short)}</strong
   });
   return render({
     file: fileFor(g),
-    title: `${g.short} price in Canada: best price today from ${short(total(lowest))}`,
+    title: `Best ${g.short} price in Canada today (from ${short(total(lowest))})`,
     description: `Lowest ${g.short} price on eBay Canada today: ${lowestText}, with shipping and estimated tax included. ${a.newMin ? `New from ${money(a.newMin)}. ` : ''}${a.usedMin ? `Used from ${money(a.usedMin)}. ` : ''}Compare ${a.offers.length} listings and check store prices, updated daily.`,
     ...(g.official ? officialMeta(g) : {}),
-    body: body + data,
+    body: body + data + liveScript,
   });
 }
 
 function thinPage(g, others) {
   const body = `<section class="band"><div class="guide">
 ${crumbs(g)}
-<h1>${esc(g.name)} price in Canada</h1>
-<p class="muted">There aren't enough reliable listings to show a lowest price today. Check again tomorrow, or search live for the latest offers.</p>
-${officialPrice(g)}
-${amazonCard(g)}
+<h1>Best ${esc(g.name)} price in Canada today</h1>
+${answerLine(g, null)}
+${liveBox(g, null)}
 ${dealBox(g)}
 <p style="margin-top:18px"><a class="btn btn-brand" href="${appLink(g.query)}">Search ${esc(g.short)} prices live</a></p>
-<div class="store-note"><p>You can also check new prices at retail stores:</p>
-<p class="store-links">${storeLinks(g)}</p></div>
 ${taxTable(g)}
 ${g.tips ? `<h2>Tips for buying ${article(g.short)} ${esc(g.short)} in Canada</h2>\n<ul class="tips">${g.tips.map((t) => `<li>${esc(t)}</li>`).join('\n')}</ul>` : ''}
 <h2>Other price guides</h2>
 <ul class="guide-list">${others.map((o) => `<li><a href="${fileFor(o)}"><strong>${esc(o.short)}</strong><span class="small muted">eBay Canada prices today</span></a></li>`).join('\n')}</ul>
 ${g.official ? `<p class="small muted" style="margin-top:28px">${officialSource(g)}</p>` : ''}
 </div></section>`;
-  return render({ file: fileFor(g), title: `${g.short} price in Canada | FairTag`, description: `Compare ${g.short} prices on eBay Canada with shipping and estimated tax included. Updated daily.`, ...(g.official ? officialMeta(g) : {}), body: body + jsonLd(crumbData(g)) });
+  return render({ file: fileFor(g), title: `Best ${g.short} price in Canada | FairTag`, description: `Compare ${g.short} prices on eBay Canada with shipping and estimated tax included. Updated daily.`, ...(g.official ? officialMeta(g) : {}), body: body + jsonLd(crumbData(g)) + liveScript });
 }
 
 /** True when there are no good prices from the last 3 days, so the page would show old prices as current. */

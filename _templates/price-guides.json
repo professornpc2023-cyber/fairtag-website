@@ -51,7 +51,71 @@
       "tips": [
         "The Digital Edition can't play discs, but you can add Sony's detachable disc drive later. Add that cost before you call it the cheaper one."
       ],
-      "note": "Covers both the version with a disc drive and the Digital Edition, which usually costs less. Check which one a listing is for before you compare it."
+      "note": "Covers both the version with a disc drive and the Digital Edition, which usually costs less. Check which one a listing is for before you compare it.",
+      "storeExclude": [
+        "pro",
+        "faceplate",
+        "cover plate",
+        "skin",
+        "controller only"
+      ]
+    },
+    {
+      "slug": "ps5-digital-edition",
+      "short": "PS5 Digital Edition",
+      "name": "Sony PlayStation 5 Digital Edition",
+      "query": "ps5 digital edition",
+      "mode": "listings",
+      "match": [
+        [
+          "ps5",
+          "playstation 5",
+          "playstation5"
+        ],
+        [
+          "digital"
+        ]
+      ],
+      "exclude": [
+        "pro",
+        "disc drive",
+        "faceplate",
+        "cover plate",
+        "skin",
+        "controller only",
+        "disc edition"
+      ],
+      "storeExclude": [
+        "pro",
+        "faceplate",
+        "cover plate",
+        "skin",
+        "controller only"
+      ],
+      "category": "Consoles and gaming",
+      "stores": [
+        "bestbuy",
+        "walmart",
+        "visions",
+        "amazon"
+      ],
+      "official": {
+        "options": [
+          [
+            "PS5 Digital Edition",
+            74999
+          ]
+        ],
+        "note": "Sony raised it on April 2, 2026.",
+        "checked": "December 23, 2026",
+        "source": "MobileSyrup",
+        "url": "https://mobilesyrup.com/2026/03/27/sony-ps5-ps5-pro-ps-portal-canada-price-increase/"
+      },
+      "note": "Covers the Digital Edition, older and newer versions, new and used. The version with a disc drive has its own guide.",
+      "tips": [
+        "It can't play discs. On the slim version you can add Sony's detachable disc drive later, so add that cost before you call it the cheaper console.",
+        "Used and older versions show up in the same search. Ask the seller for the storage size and how old the console is."
+      ]
     },
     {
       "slug": "ps5-pro",
@@ -536,6 +600,74 @@
       ]
     },
     {
+      "slug": "iphone-18-pro-256gb",
+      "short": "iPhone 18 Pro 256GB",
+      "name": "Apple iPhone 18 Pro 256GB",
+      "query": "iphone 18 pro 256gb",
+      "mode": "listings",
+      "singleCapacity": true,
+      "match": [
+        [
+          "iphone 18 pro"
+        ],
+        [
+          "256gb",
+          "256 gb"
+        ]
+      ],
+      "exclude": [
+        "case only",
+        "cover only",
+        "screen protector",
+        "charger only",
+        "cable only",
+        "strap only",
+        "stand only",
+        "service pack",
+        "chassis",
+        "screen assembly",
+        "lcd",
+        "display assembly",
+        "housing",
+        "back glass",
+        "back cover",
+        "frame only",
+        "camera lens",
+        "charging port",
+        "sim tray",
+        "logic board",
+        "motherboard",
+        "no face id",
+        "face id not",
+        "faceid not",
+        "max"
+      ],
+      "category": "Phones",
+      "stores": [
+        "bestbuy",
+        "walmart",
+        "visions",
+        "amazon"
+      ],
+      "official": {
+        "options": [
+          [
+            "256GB",
+            174900
+          ]
+        ],
+        "note": "512GB costs $2,049, 1TB costs $2,649 and 2TB costs $3,549.",
+        "checked": "December 25, 2026",
+        "source": "iPhone in Canada",
+        "url": "https://www.iphoneincanada.ca/2026/09/18/iphone-18-pro-launch-canada/"
+      },
+      "note": "Covers the iPhone 18 Pro with 256GB. The Pro Max and other sizes are left out.",
+      "tips": [
+        "In Canada the iPhone 18 Pro only takes an eSIM. There is no SIM card tray, so check that your carrier supports eSIM first.",
+        "Imported versions show up on eBay, so ask the seller where the phone was first sold."
+      ]
+    },
+    {
       "slug": "iphone-16-128gb",
       "short": "iPhone 16 128GB",
       "name": "Apple iPhone 16 128GB",
@@ -847,6 +979,79 @@
       ]
     },
     {
+      "slug": "samsung-galaxy-s26",
+      "short": "Galaxy S26",
+      "name": "Samsung Galaxy S26",
+      "query": "samsung galaxy s26",
+      "mode": "listings",
+      "match": [
+        [
+          "s26"
+        ]
+      ],
+      "exclude": [
+        "case only",
+        "cover only",
+        "screen protector",
+        "charger only",
+        "cable only",
+        "strap only",
+        "stand only",
+        "service pack",
+        "chassis",
+        "screen assembly",
+        "lcd",
+        "display assembly",
+        "housing",
+        "back glass",
+        "back cover",
+        "frame only",
+        "camera lens",
+        "charging port",
+        "sim tray",
+        "logic board",
+        "motherboard",
+        "no face id",
+        "face id not",
+        "faceid not",
+        "ultra",
+        "plus",
+        "s26+",
+        "s26 +",
+        " fe",
+        "no phone",
+        "without phone"
+      ],
+      "category": "Phones",
+      "stores": [
+        "bestbuy",
+        "walmart",
+        "visions",
+        "amazon"
+      ],
+      "official": {
+        "options": [
+          [
+            "256GB",
+            139999
+          ],
+          [
+            "512GB",
+            167999
+          ]
+        ],
+        "note": "Samsung raised it from $1,249.99 (256GB) around October 1, 2026.",
+        "checked": "December 25, 2026",
+        "source": "MobileSyrup",
+        "url": "https://mobilesyrup.com/2026/10/01/samsung-canada-just-raised-the-price-of-the-galaxy-s26-series/"
+      },
+      "note": "Covers the standard Galaxy S26. The S26+, S26 Ultra and S26 FE are left out.",
+      "tips": [
+        "It comes with 256GB or 512GB, so compare the same size.",
+        "For a phone sold as Canadian, look for a W at the end of the model number: SM-S942W."
+      ]
+    },
+    {
       "slug": "google-pixel-9",
       "short": "Pixel 9",
       "name": "Google Pixel 9",
@@ -1083,6 +1288,45 @@
       ]
     },
     {
+      "slug": "sony-wh-1000xm6",
+      "short": "Sony WH-1000XM6",
+      "name": "Sony WH-1000XM6 headphones",
+      "query": "sony wh-1000xm6",
+      "mode": "listings",
+      "match": [
+        [
+          "1000xm6",
+          "1000 xm6"
+        ]
+      ],
+      "exclude": [
+        "xm5",
+        "xm4",
+        "wf-",
+        "pad",
+        "cushion",
+        "headband",
+        "case only",
+        "cover only",
+        "screen protector",
+        "charger only",
+        "cable only",
+        "strap only",
+        "stand only"
+      ],
+      "category": "Headphones",
+      "stores": [
+        "bestbuy",
+        "walmart",
+        "visions",
+        "amazon"
+      ],
+      "tips": [
+        "The XM6 folds up, which the XM5 does not, so its case is smaller.",
+        "It launched at $599.99 in Canada, so a price close to that is not a sale."
+      ]
+    },
+    {
       "slug": "sony-wh-1000xm4",
       "short": "Sony WH-1000XM4",
       "name": "Sony WH-1000XM4 headphones",
@@ -1223,6 +1467,36 @@
       "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out.",
       "tips": [
         "The RTX 5080 has 16GB of memory, and NVIDIA recommends an 850W power supply. Check yours before you buy."
+      ],
+      "storeExclude": [
+        "laptop",
+        "notebook",
+        "gaming pc",
+        "pc build",
+        "prebuilt",
+        "pre-built",
+        "legion",
+        "alienware",
+        "backplate",
+        "waterblock",
+        "water block",
+        "sticker",
+        "fan only",
+        "riser",
+        "gaming computer",
+        "desktop computer",
+        "desktop pc",
+        "motherboard",
+        "mainboard",
+        "hx_",
+        "suitable for",
+        "compatible with",
+        "x870",
+        "b850",
+        "b650",
+        "x670",
+        "z790",
+        "z890"
       ]
     },
     {
@@ -1295,6 +1569,36 @@
       "tips": [
         "The RTX 5070 Ti has 16GB of memory, compared with 12GB on the plain RTX 5070. Read the title closely, because sellers mix the two up.",
         "NVIDIA recommends a 750W power supply for it."
+      ],
+      "storeExclude": [
+        "laptop",
+        "notebook",
+        "gaming pc",
+        "pc build",
+        "prebuilt",
+        "pre-built",
+        "legion",
+        "alienware",
+        "backplate",
+        "waterblock",
+        "water block",
+        "sticker",
+        "fan only",
+        "riser",
+        "gaming computer",
+        "desktop computer",
+        "desktop pc",
+        "motherboard",
+        "mainboard",
+        "hx_",
+        "suitable for",
+        "compatible with",
+        "x870",
+        "b850",
+        "b650",
+        "x670",
+        "z790",
+        "z890"
       ]
     },
     {
@@ -1368,6 +1672,38 @@
       "tips": [
         "The RTX 5070 has 12GB of memory. The RTX 5070 Ti is a different, faster card with 16GB.",
         "NVIDIA recommends a 650W power supply for it."
+      ],
+      "storeExclude": [
+        "5070 ti",
+        "5070ti",
+        "laptop",
+        "notebook",
+        "gaming pc",
+        "pc build",
+        "prebuilt",
+        "pre-built",
+        "legion",
+        "alienware",
+        "backplate",
+        "waterblock",
+        "water block",
+        "sticker",
+        "fan only",
+        "riser",
+        "gaming computer",
+        "desktop computer",
+        "desktop pc",
+        "motherboard",
+        "mainboard",
+        "hx_",
+        "suitable for",
+        "compatible with",
+        "x870",
+        "b850",
+        "b650",
+        "x670",
+        "z790",
+        "z890"
       ]
     },
     {
@@ -1442,6 +1778,140 @@
       "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out.",
       "tips": [
         "The RTX 4070 Super has 12GB of memory. NVIDIA recommends a 650W power supply for it."
+      ],
+      "storeExclude": [
+        "ti super",
+        "4070 ti",
+        "4070ti",
+        "laptop",
+        "notebook",
+        "gaming pc",
+        "pc build",
+        "prebuilt",
+        "pre-built",
+        "legion",
+        "alienware",
+        "backplate",
+        "waterblock",
+        "water block",
+        "sticker",
+        "fan only",
+        "riser",
+        "gaming computer",
+        "desktop computer",
+        "desktop pc",
+        "motherboard",
+        "mainboard",
+        "hx_",
+        "suitable for",
+        "compatible with",
+        "x870",
+        "b850",
+        "b650",
+        "x670",
+        "z790",
+        "z890"
+      ]
+    },
+    {
+      "slug": "rtx-5060-ti",
+      "short": "RTX 5060 Ti",
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "query": "rtx 5060 ti",
+      "mode": "listings",
+      "match": [
+        [
+          "5060 ti",
+          "5060ti"
+        ],
+        [
+          "rtx",
+          "geforce",
+          "radeon",
+          "gpu",
+          "graphics"
+        ]
+      ],
+      "exclude": [
+        "laptop",
+        "notebook",
+        "gaming pc",
+        "pc build",
+        "prebuilt",
+        "pre-built",
+        "ryzen",
+        "core i",
+        "legion",
+        "alienware",
+        "tower",
+        "backplate",
+        "bracket",
+        "cooler",
+        "waterblock",
+        "water block",
+        "cable",
+        "sticker",
+        "fan only",
+        "heatsink",
+        "shroud",
+        "riser",
+        "gaming computer",
+        "desktop computer",
+        "desktop pc",
+        "motherboard",
+        "mainboard",
+        "hx_",
+        "suitable for",
+        "compatible with",
+        "combo",
+        "x870",
+        "b850",
+        "b650",
+        "x670",
+        "z790",
+        "z890"
+      ],
+      "storeExclude": [
+        "laptop",
+        "notebook",
+        "gaming pc",
+        "pc build",
+        "prebuilt",
+        "pre-built",
+        "legion",
+        "alienware",
+        "backplate",
+        "waterblock",
+        "water block",
+        "sticker",
+        "fan only",
+        "riser",
+        "gaming computer",
+        "desktop computer",
+        "desktop pc",
+        "motherboard",
+        "mainboard",
+        "hx_",
+        "suitable for",
+        "compatible with",
+        "x870",
+        "b850",
+        "b650",
+        "x670",
+        "z790",
+        "z890"
+      ],
+      "category": "Graphics cards",
+      "stores": [
+        "newegg",
+        "canadacomputers",
+        "memoryexpress",
+        "amazon"
+      ],
+      "note": "Covers every brand of this card, new and used, with 8GB or 16GB of memory. Laptops, pre-built PCs and parts are left out.",
+      "tips": [
+        "It comes with 8GB or 16GB of memory. The cheapest ones are nearly always 8GB, so read the title before you compare two prices.",
+        "NVIDIA recommends a 600W power supply for it."
       ]
     },
     {
@@ -1512,6 +1982,36 @@
       "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out.",
       "tips": [
         "The RTX 4060 Ti comes with 8GB or 16GB of memory. The 16GB one is worth more, so check which one you are comparing."
+      ],
+      "storeExclude": [
+        "laptop",
+        "notebook",
+        "gaming pc",
+        "pc build",
+        "prebuilt",
+        "pre-built",
+        "legion",
+        "alienware",
+        "backplate",
+        "waterblock",
+        "water block",
+        "sticker",
+        "fan only",
+        "riser",
+        "gaming computer",
+        "desktop computer",
+        "desktop pc",
+        "motherboard",
+        "mainboard",
+        "hx_",
+        "suitable for",
+        "compatible with",
+        "x870",
+        "b850",
+        "b650",
+        "x670",
+        "z790",
+        "z890"
       ]
     },
     {
@@ -1583,6 +2083,38 @@
       "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out.",
       "tips": [
         "The RTX 4060 has 8GB of memory and uses little power, so it suits smaller PCs and older power supplies."
+      ],
+      "storeExclude": [
+        "4060 ti",
+        "4060ti",
+        "laptop",
+        "notebook",
+        "gaming pc",
+        "pc build",
+        "prebuilt",
+        "pre-built",
+        "legion",
+        "alienware",
+        "backplate",
+        "waterblock",
+        "water block",
+        "sticker",
+        "fan only",
+        "riser",
+        "gaming computer",
+        "desktop computer",
+        "desktop pc",
+        "motherboard",
+        "mainboard",
+        "hx_",
+        "suitable for",
+        "compatible with",
+        "x870",
+        "b850",
+        "b650",
+        "x670",
+        "z790",
+        "z890"
       ]
     },
     {
@@ -1654,6 +2186,38 @@
       "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out.",
       "tips": [
         "Look for the 12GB version. There is also a slower 8GB RTX 3060, and listings don't always say which it is."
+      ],
+      "storeExclude": [
+        "3060 ti",
+        "3060ti",
+        "laptop",
+        "notebook",
+        "gaming pc",
+        "pc build",
+        "prebuilt",
+        "pre-built",
+        "legion",
+        "alienware",
+        "backplate",
+        "waterblock",
+        "water block",
+        "sticker",
+        "fan only",
+        "riser",
+        "gaming computer",
+        "desktop computer",
+        "desktop pc",
+        "motherboard",
+        "mainboard",
+        "hx_",
+        "suitable for",
+        "compatible with",
+        "x870",
+        "b850",
+        "b650",
+        "x670",
+        "z790",
+        "z890"
       ]
     },
     {
@@ -1725,6 +2289,36 @@
       "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out.",
       "tips": [
         "The RX 9070 XT has 16GB of memory. AMD recommends a 750W power supply for it."
+      ],
+      "storeExclude": [
+        "laptop",
+        "notebook",
+        "gaming pc",
+        "pc build",
+        "prebuilt",
+        "pre-built",
+        "legion",
+        "alienware",
+        "backplate",
+        "waterblock",
+        "water block",
+        "sticker",
+        "fan only",
+        "riser",
+        "gaming computer",
+        "desktop computer",
+        "desktop pc",
+        "motherboard",
+        "mainboard",
+        "hx_",
+        "suitable for",
+        "compatible with",
+        "x870",
+        "b850",
+        "b650",
+        "x670",
+        "z790",
+        "z890"
       ]
     },
     {
@@ -1795,6 +2389,36 @@
       "note": "Covers every brand of this card (ASUS, MSI, Gigabyte, Zotac, PNY and others), new and used. Laptops, pre-built PCs and parts are left out.",
       "tips": [
         "The RX 7800 XT has 16GB of memory. AMD recommends a 700W power supply for it."
+      ],
+      "storeExclude": [
+        "laptop",
+        "notebook",
+        "gaming pc",
+        "pc build",
+        "prebuilt",
+        "pre-built",
+        "legion",
+        "alienware",
+        "backplate",
+        "waterblock",
+        "water block",
+        "sticker",
+        "fan only",
+        "riser",
+        "gaming computer",
+        "desktop computer",
+        "desktop pc",
+        "motherboard",
+        "mainboard",
+        "hx_",
+        "suitable for",
+        "compatible with",
+        "x870",
+        "b850",
+        "b650",
+        "x670",
+        "z790",
+        "z890"
       ]
     },
     {

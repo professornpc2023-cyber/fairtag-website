@@ -118,5 +118,11 @@
   "newMin": 124296,
   "usedMin": 77467,
   "listings": 7
+ },
+ {
+  "date": "2026-12-31",
+  "newMin": 124160,
+  "usedMin": 77552,
+  "listings": 10
  }
 ]
